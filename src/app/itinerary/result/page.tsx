@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { addDoc, collection } from 'firebase/firestore';
+import { addDoc, collection, doc, getDoc } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
 import {
   Calendar,
@@ -12,7 +12,6 @@ import {
   DollarSign,
   FileText,
   Info,
-  Lock,
   MapPin,
   Moon,
   PlusCircle,
@@ -28,6 +27,7 @@ import { useUser, useFirestore } from '@/firebase/provider';
 import { useToast } from '@/hooks/use-toast';
 import type { GenerateSmartItineraryOutput } from '@/ai/flows/generate-smart-itineraries';
 import { SignupSaveDialog } from '@/components/signup-save-dialog';
+import PremiumTripMap from '@/components/premium-trip-map';
 import TripIntelligence from '@/components/trip-intelligence';
 import { getDestinationImage } from '@/lib/getDestinationImage';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -51,8 +51,11 @@ interface StoredItineraryData {
   createdAsGuest?: boolean;
 }
 
-type ParsedTrip = GenerateSmartItineraryOutput;
+interface UserProfileData {
+  subscriptionStatus?: string;
+}
 
+type ParsedTrip = GenerateSmartItineraryOutput;
 
 function parseItinerary(raw: string | null): ParsedTrip | null {
   if (!raw) return null;
@@ -83,20 +86,6 @@ function getInterestList(interests: string) {
     .split(',')
     .map((interest) => interest.trim())
     .filter(Boolean);
-}
-
-function collectPlaces(trip: ParsedTrip | null) {
-  if (!trip?.days) return [];
-
-  const places = new Set<string>();
-
-  trip.days.forEach((day) => {
-    [...day.morning, ...day.afternoon, ...day.evening].forEach((activity) => {
-      if (activity.location) places.add(activity.location);
-    });
-  });
-
-  return Array.from(places).slice(0, 10);
 }
 
 function TripSummaryCard({
@@ -131,6 +120,7 @@ function TripSummaryCard({
             <CardTitle className="text-4xl font-bold tracking-tight sm:text-6xl">
               {data.destination}
             </CardTitle>
+
             <CardDescription className="mt-3 text-base text-slate-200 sm:text-lg">
               {data.duration} days ·{' '}
               {getInterestList(data.interests).join(' + ') || 'Personalized'} ·{' '}
@@ -193,6 +183,7 @@ function DayItineraryAccordion({ trip }: { trip: ParsedTrip | null }) {
         <h2 className="text-2xl font-bold tracking-tight">
           Day-by-day itinerary
         </h2>
+
         <p className="mt-2 text-sm text-muted-foreground">
           Open each day to see your morning, afternoon, and evening plan.
         </p>
@@ -200,11 +191,13 @@ function DayItineraryAccordion({ trip }: { trip: ParsedTrip | null }) {
 
       {trip.days.map((day) => {
         const isOpen = openDay === day.day;
+
         const allActivities = [
           ...day.morning,
           ...day.afternoon,
           ...day.evening,
         ];
+
         const estimatedCost = allActivities.reduce(
           (sum, activity) => sum + (Number(activity.cost) || 0),
           0
@@ -221,7 +214,9 @@ function DayItineraryAccordion({ trip }: { trip: ParsedTrip | null }) {
                 <p className="text-xs font-semibold uppercase tracking-wide text-sky-500">
                   Day {day.day}
                 </p>
+
                 <h3 className="mt-1 text-lg font-semibold">{day.title}</h3>
+
                 <p className="mt-1 text-sm text-muted-foreground">
                   Estimated spend:{' '}
                   {estimatedCost > 0 ? formatUsd(estimatedCost) : 'Flexible'} ·
@@ -241,11 +236,13 @@ function DayItineraryAccordion({ trip }: { trip: ParsedTrip | null }) {
                   icon={<Sunrise className="h-5 w-5" />}
                   activities={day.morning}
                 />
+
                 <ActivityBlock
                   title="Afternoon"
                   icon={<Sun className="h-5 w-5" />}
                   activities={day.afternoon}
                 />
+
                 <ActivityBlock
                   title="Evening"
                   icon={<Moon className="h-5 w-5" />}
@@ -286,11 +283,16 @@ function ActivityBlock({
       </h4>
 
       {activities.map((activity, index) => (
-        <div key={`${title}-${index}`} className="rounded-xl border bg-card p-4">
+        <div
+          key={`${title}-${index}`}
+          className="rounded-xl border bg-card p-4"
+        >
           <div className="flex items-start gap-3">
             <Sparkles className="mt-1 h-4 w-4 text-sky-500" />
+
             <div>
               <p className="font-semibold">{activity.activity}</p>
+
               <p className="mt-1 text-sm leading-6 text-muted-foreground">
                 {activity.description}
               </p>
@@ -302,6 +304,7 @@ function ActivityBlock({
                     {activity.location}
                   </Badge>
                 )}
+
                 {activity.cost != null && (
                   <Badge variant="secondary">
                     <DollarSign className="mr-1 h-3 w-3" />
@@ -314,53 +317,6 @@ function ActivityBlock({
         </div>
       ))}
     </div>
-  );
-}
-
-function PlacesPreviewCard({
-  places,
-  onUnlock,
-}: {
-  places: string[];
-  onUnlock: () => void;
-}) {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Places in this trip</CardTitle>
-        <CardDescription>
-          {places.length || 0} places detected from your itinerary.
-        </CardDescription>
-      </CardHeader>
-
-      <CardContent className="space-y-5">
-        <div className="rounded-2xl border bg-gradient-to-br from-sky-50 to-slate-100 p-6 text-center dark:from-slate-900 dark:to-slate-800">
-          <MapPin className="mx-auto h-8 w-8 text-sky-500" />
-          <p className="mt-3 font-medium">
-            Interactive map available after signup
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Save your trip to keep places, routes, and map planning in one
-            dashboard.
-          </p>
-
-          <Button onClick={onUnlock} className="mt-4">
-            <Lock className="mr-2 h-4 w-4" />
-            Unlock Map View
-          </Button>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {(places.length ? places : ['More places available after signup']).map(
-            (place) => (
-              <Badge key={place} variant="secondary">
-                {place}
-              </Badge>
-            )
-          )}
-        </div>
-      </CardContent>
-    </Card>
   );
 }
 
@@ -395,9 +351,7 @@ function HotelRecommendationsCard({
                 >
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0 flex-1">
-                      <Badge className="w-fit">
-                        {hotel.category}
-                      </Badge>
+                      <Badge className="w-fit">{hotel.category}</Badge>
 
                       <h3 className="mt-3 text-base font-semibold leading-6">
                         {hotel.area}
@@ -456,6 +410,7 @@ function FoodHiddenGemsCard({ interests }: { interests: string[] }) {
       <CardContent className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl bg-muted/50 p-4">
           <h3 className="font-semibold">Local food ideas</h3>
+
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li>Try a classic breakfast at a neighborhood café.</li>
             <li>Choose one market or food hall for casual local variety.</li>
@@ -465,11 +420,14 @@ function FoodHiddenGemsCard({ interests }: { interests: string[] }) {
 
         <div className="rounded-2xl bg-muted/50 p-4">
           <h3 className="font-semibold">Hidden gem ideas</h3>
+
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li>
               Explore one quieter side street away from the busiest landmarks.
             </li>
+
             <li>Add a local viewpoint or park for a slower travel moment.</li>
+
             <li>
               Use your interests:{' '}
               {interests.slice(0, 3).join(', ') ||
@@ -518,7 +476,10 @@ function SaveTripPrompt({ onSave }: { onSave: () => void }) {
     <Card className="border-sky-500/30 bg-sky-50 dark:bg-sky-950/20">
       <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-semibold">Want to keep this itinerary?</h2>
+          <h2 className="text-xl font-semibold">
+            Want to keep this itinerary?
+          </h2>
+
           <p className="mt-1 text-sm text-muted-foreground">
             Create a free account to save, revisit, and organize your trip
             anytime.
@@ -530,7 +491,10 @@ function SaveTripPrompt({ onSave }: { onSave: () => void }) {
             <Save className="mr-2 h-4 w-4" />
             Save My Trip
           </Button>
-          <Button variant="outline">Continue exploring</Button>
+
+          <Button asChild variant="outline">
+            <Link href="/itinerary-builder">Continue exploring</Link>
+          </Button>
         </div>
       </CardContent>
     </Card>
@@ -575,7 +539,10 @@ function PremiumUpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
         </div>
 
         <div className="rounded-2xl bg-sky-500/10 p-4">
-          <p className="text-sm font-medium">Premium helps when you want to:</p>
+          <p className="text-sm font-medium">
+            Premium helps when you want to:
+          </p>
+
           <p className="mt-1 text-sm text-muted-foreground">
             save trips, compare options, ask follow-up questions, export your
             plan, and organize everything in one dashboard.
@@ -585,6 +552,7 @@ function PremiumUpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
         <div className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-3xl font-bold">£9.99/month</p>
+
             <p className="text-xs text-muted-foreground">
               Start free. Upgrade only when you need more.
             </p>
@@ -597,7 +565,10 @@ function PremiumUpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
             >
               Upgrade to Premium
             </Button>
-            <Button variant="outline">Maybe later</Button>
+
+            <Button asChild variant="outline">
+              <Link href="/itinerary-builder">Maybe later</Link>
+            </Button>
           </div>
         </div>
       </CardContent>
@@ -609,14 +580,20 @@ function StickyActionBar({
   onSave,
   onShare,
   onUpgrade,
+  isPremium,
 }: {
   onSave: () => void;
   onShare: () => void;
   onUpgrade: () => void;
+  isPremium: boolean;
 }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 shadow-2xl backdrop-blur md:hidden">
-      <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
+      <div
+        className={`mx-auto grid max-w-md gap-2 ${
+          isPremium ? 'grid-cols-2' : 'grid-cols-3'
+        }`}
+      >
         <Button size="sm" onClick={onSave}>
           <Save className="mr-1 h-4 w-4" />
           Save
@@ -627,10 +604,12 @@ function StickyActionBar({
           Share
         </Button>
 
-        <Button size="sm" variant="outline" onClick={onUpgrade}>
-          <Crown className="mr-1 h-4 w-4" />
-          Upgrade
-        </Button>
+        {!isPremium && (
+          <Button size="sm" variant="outline" onClick={onUpgrade}>
+            <Crown className="mr-1 h-4 w-4" />
+            Upgrade
+          </Button>
+        )}
       </div>
     </div>
   );
@@ -651,6 +630,7 @@ function DetailRow({
         {icon}
         {label}
       </span>
+
       <span className="font-semibold">{value}</span>
     </div>
   );
@@ -677,18 +657,76 @@ function ItineraryResultContent() {
 
   const [itineraryData, setItineraryData] =
     useState<StoredItineraryData | null>(null);
+
   const [isSignupOpen, setIsSignupOpen] = useState(false);
+  const [isPremium, setIsPremium] = useState(false);
+  const [isPremiumLoading, setIsPremiumLoading] = useState(true);
 
   const id = searchParams.get('id');
 
   useEffect(() => {
     if (!id) return;
 
-    const storedData = sessionStorage.getItem(id);
-    if (storedData) {
-      setItineraryData(JSON.parse(storedData));
+    try {
+      const storedData = sessionStorage.getItem(id);
+
+      if (storedData) {
+        setItineraryData(JSON.parse(storedData));
+      }
+    } catch (error) {
+      console.error('Error loading itinerary from session storage:', error);
     }
   }, [id]);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadSubscriptionStatus = async () => {
+      if (!user || !firestore) {
+        if (active) {
+          setIsPremium(false);
+          setIsPremiumLoading(false);
+        }
+
+        return;
+      }
+
+      setIsPremiumLoading(true);
+
+      try {
+        const profileRef = doc(firestore, 'users', user.uid);
+        const profileSnapshot = await getDoc(profileRef);
+
+        if (!active) return;
+
+        const profileData = profileSnapshot.exists()
+          ? (profileSnapshot.data() as UserProfileData)
+          : undefined;
+
+        const premium =
+          Boolean(profileData?.subscriptionStatus) &&
+          profileData?.subscriptionStatus !== 'free';
+
+        setIsPremium(premium);
+      } catch (error) {
+        console.error('Error loading subscription status:', error);
+
+        if (active) {
+          setIsPremium(false);
+        }
+      } finally {
+        if (active) {
+          setIsPremiumLoading(false);
+        }
+      }
+    };
+
+    void loadSubscriptionStatus();
+
+    return () => {
+      active = false;
+    };
+  }, [user, firestore]);
 
   const parsedTrip = useMemo(
     () => parseItinerary(itineraryData?.generatedItinerary || null),
@@ -699,8 +737,6 @@ function ItineraryResultContent() {
     () => getInterestList(itineraryData?.interests || ''),
     [itineraryData]
   );
-
-  const places = useMemo(() => collectPlaces(parsedTrip), [parsedTrip]);
 
   const saveTripToFirestore = async (uid: string) => {
     if (!itineraryData || !firestore) return;
@@ -739,6 +775,7 @@ function ItineraryResultContent() {
       });
     } catch (e) {
       console.error('Error saving itinerary:', e);
+
       toast({
         title: 'Error Saving Itinerary',
         description:
@@ -757,7 +794,8 @@ function ItineraryResultContent() {
   };
 
   const handleShare = async () => {
-    const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
+    const shareUrl =
+      typeof window !== 'undefined' ? window.location.href : '';
 
     try {
       if (navigator.share) {
@@ -766,10 +804,12 @@ function ItineraryResultContent() {
           text: 'Check out this AI-generated trip plan from Wanderwise AI.',
           url: shareUrl,
         });
+
         return;
       }
 
       await navigator.clipboard.writeText(shareUrl);
+
       toast({
         title: 'Link copied',
         description: 'The itinerary link was copied to your clipboard.',
@@ -787,7 +827,9 @@ function ItineraryResultContent() {
       <div className="container mx-auto max-w-3xl py-12">
         <Alert>
           <FileText className="h-4 w-4" />
+
           <AlertTitle>No Itinerary Found</AlertTitle>
+
           <AlertDescription>
             It looks like no itinerary data was provided or the session has
             expired. Please go back and generate a new one.
@@ -814,6 +856,12 @@ function ItineraryResultContent() {
           <div className="space-y-8">
             <DayItineraryAccordion trip={parsedTrip} />
 
+            <PremiumTripMap
+              destination={itineraryData.destination}
+              trip={parsedTrip}
+              isPremium={isPremium}
+            />
+
             <TripIntelligence
               destination={itineraryData.destination}
               duration={itineraryData.duration}
@@ -822,9 +870,14 @@ function ItineraryResultContent() {
             />
 
             <SaveTripPrompt onSave={handleSave} />
+
             <FoodHiddenGemsCard interests={interestsArray} />
+
             <TravelTipsCard />
-            <PremiumUpgradeCard onUpgrade={handleUpgrade} />
+
+            {!isPremiumLoading && !isPremium && (
+              <PremiumUpgradeCard onUpgrade={handleUpgrade} />
+            )}
           </div>
 
           <aside className="space-y-8">
@@ -839,6 +892,7 @@ function ItineraryResultContent() {
                   label="Duration"
                   value={`${itineraryData.duration} days`}
                 />
+
                 <DetailRow
                   icon={<DollarSign className="h-4 w-4" />}
                   label="Budget"
@@ -862,7 +916,6 @@ function ItineraryResultContent() {
               </CardContent>
             </Card>
 
-            <PlacesPreviewCard places={places} onUnlock={handleSave} />
             <HotelRecommendationsCard
               destination={itineraryData.destination}
               trip={parsedTrip}
@@ -875,6 +928,7 @@ function ItineraryResultContent() {
         onSave={handleSave}
         onShare={handleShare}
         onUpgrade={handleUpgrade}
+        isPremium={isPremium}
       />
 
       <SignupSaveDialog
