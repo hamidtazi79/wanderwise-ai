@@ -92,6 +92,10 @@ const DAY_COLORS = [
   '#4f46e5',
 ];
 
+function getDayColor(day: number) {
+  return DAY_COLORS[Math.max(0, day - 1) % DAY_COLORS.length];
+}
+
 function getGoogleMapsUrl(place: string, destination: string) {
   const query = [place, destination].filter(Boolean).join(', ');
 
@@ -217,10 +221,7 @@ function createMarkerIcon(
   point: MapPoint
 ): import('leaflet').DivIcon {
   const isHotel = point.type === 'hotel';
-  const dayIndex = Math.max(0, (point.day ?? 1) - 1);
-  const markerColor = isHotel
-    ? '#f59e0b'
-    : DAY_COLORS[dayIndex % DAY_COLORS.length];
+  const markerColor = isHotel ? '#f59e0b' : getDayColor(point.day ?? 1);
 
   const markerLabel = isHotel ? 'H' : String(point.day ?? '•');
 
@@ -317,7 +318,7 @@ function InteractiveMapCanvas({
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   const markersRef = useRef<LeafletMarker[]>([]);
-  const routeRef = useRef<LeafletPolyline | null>(null);
+  const routesRef = useRef<LeafletPolyline[]>([]);
 
   const [isLoading, setIsLoading] = useState(true);
   const [isMapReady, setIsMapReady] = useState(false);
@@ -396,8 +397,8 @@ function InteractiveMapCanvas({
       markersRef.current.forEach((marker) => marker.remove());
       markersRef.current = [];
 
-      routeRef.current?.remove();
-      routeRef.current = null;
+      routesRef.current.forEach((route) => route.remove());
+      routesRef.current = [];
 
       mapRef.current?.remove();
       mapRef.current = null;
@@ -425,11 +426,11 @@ function InteractiveMapCanvas({
         markersRef.current.forEach((marker) => marker.remove());
         markersRef.current = [];
 
-        routeRef.current?.remove();
-        routeRef.current = null;
+        routesRef.current.forEach((route) => route.remove());
+        routesRef.current = [];
 
         const bounds: [number, number][] = [];
-        const activityRoute: [number, number][] = [];
+        const dayRoutes: Record<number, [number, number][]> = {};
 
         coordinatePoints.forEach((point) => {
           if (point.latitude == null || point.longitude == null) {
@@ -456,21 +457,26 @@ function InteractiveMapCanvas({
           markersRef.current.push(marker);
           bounds.push(position);
 
-          if (point.type === 'activity') {
-            activityRoute.push(position);
+          if (point.type === 'activity' && point.day != null) {
+            (dayRoutes[point.day] ??= []).push(position);
           }
         });
 
-        if (activityRoute.length >= 2) {
-          const route = L.polyline(activityRoute, {
-            color: '#0284c7',
-            weight: 3,
-            opacity: 0.7,
-            dashArray: '7 8',
-          }).addTo(map);
+        // One line per day, in the same color as that day's pins.
+        Object.entries(dayRoutes).forEach(([day, positions]) => {
+          if (positions.length < 2) {
+            return;
+          }
 
-          routeRef.current = route;
-        }
+          routesRef.current.push(
+            L.polyline(positions, {
+              color: getDayColor(Number(day)),
+              weight: 3,
+              opacity: 0.75,
+              dashArray: '7 8',
+            }).addTo(map)
+          );
+        });
 
         if (bounds.length === 1) {
           map.setView(bounds[0], 14);
@@ -679,8 +685,8 @@ export default function PremiumTripMap({
           <Badge
             className={
               isPremium
-                ? 'w-fit bg-amber-400 text-slate-950 hover:bg-amber-400'
-                : 'w-fit'
+                ? 'w-fit shrink-0 whitespace-nowrap bg-amber-400 text-slate-950 hover:bg-amber-400'
+                : 'w-fit shrink-0 whitespace-nowrap'
             }
             variant={isPremium ? 'default' : 'secondary'}
           >
@@ -779,7 +785,7 @@ export default function PremiumTripMap({
               </p>
             </div>
 
-            <Badge variant="secondary">
+            <Badge variant="secondary" className="shrink-0 whitespace-nowrap">
               {visibleActivities.length + visibleHotels.length} places
             </Badge>
           </div>
@@ -838,8 +844,8 @@ export default function PremiumTripMap({
             <Navigation className="mt-0.5 h-4 w-4 shrink-0" />
 
             <p>
-              Route lines connect available activity coordinates in itinerary
-              order. They are a visual planning guide, not turn-by-turn
+              Each colored line connects one day&apos;s places in itinerary
+              order. The lines are a visual planning guide, not turn-by-turn
               navigation. Use Google Maps for live directions and traffic.
             </p>
           </div>

@@ -602,8 +602,14 @@ export default function SavedItineraryPage() {
       />
 
       <div className="grid gap-8 lg:grid-cols-[1.35fr_0.85fr]">
-        <div className="space-y-8">
+        <div className="min-w-0 space-y-8">
           <DayAccordion trip={parsedTrip} />
+
+          <PremiumTripMap
+            destination={data.destination}
+            trip={parsedTrip}
+            isPremium={isSubscribed}
+          />
 
           <TripIntelligence
             destination={data.destination}
@@ -654,11 +660,6 @@ export default function SavedItineraryPage() {
             </CardContent>
           </Card>
 
-          <PremiumTripMap
-            destination={data.destination}
-            trip={parsedTrip}
-            isPremium={isSubscribed}
-          />
           <HotelRecommendations
             destination={data.destination}
             recommendations={parsedTrip?.hotelRecommendations}
