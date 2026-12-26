@@ -57,7 +57,7 @@ const formSchema = z.object({
     .number()
     .int()
     .min(1, 'Duration must be at least 1 day.')
-    .max(30, 'Duration cannot exceed 30 days.'),
+    .max(14, 'Duration cannot exceed 14 days.'),
 
   interests: z.string().min(3, {
     message: 'Please list at least one interest.',
@@ -144,7 +144,14 @@ export function ItineraryForm() {
     setError(null);
 
     try {
-      const result = await generateSmartItinerary(values);
+      const response = await generateSmartItinerary(values);
+
+      if (!response.ok) {
+        setError(response.message);
+        return;
+      }
+
+      const result = response.itinerary;
       const resultId = `itinerary_${Date.now()}`;
 
       const storedData = {
@@ -192,23 +199,9 @@ export function ItineraryForm() {
         caughtError
       );
 
-      const message =
-        caughtError instanceof Error
-          ? caughtError.message
-          : '';
-
-      if (
-        message.includes('503') ||
-        message.toLowerCase().includes('overloaded')
-      ) {
-        setError(
-          'The AI service is currently busy. Please wait a moment and try again.'
-        );
-      } else {
-        setError(
-          'An unexpected error occurred while generating the itinerary. Please try again.'
-        );
-      }
+      setError(
+        'We could not reach the trip planner. Please check your connection and try again.'
+      );
     } finally {
       setIsLoading(false);
     }
@@ -312,7 +305,7 @@ export function ItineraryForm() {
                       <Input
                         type="number"
                         min={1}
-                        max={30}
+                        max={14}
                         inputMode="numeric"
                         placeholder="e.g., 4"
                         {...field}

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import 'leaflet/dist/leaflet.css';
 import {
   BedDouble,
   Crown,
@@ -319,6 +320,7 @@ function InteractiveMapCanvas({
   const routeRef = useRef<LeafletPolyline | null>(null);
 
   const [isLoading, setIsLoading] = useState(true);
+  const [isMapReady, setIsMapReady] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
 
   const coordinatePoints = useMemo(
@@ -365,6 +367,7 @@ function InteractiveMapCanvas({
         }).addTo(map);
 
         mapRef.current = map;
+        setIsMapReady(true);
 
         window.setTimeout(() => {
           map.invalidateSize();
@@ -388,6 +391,7 @@ function InteractiveMapCanvas({
 
     return () => {
       isCancelled = true;
+      setIsMapReady(false);
 
       markersRef.current.forEach((marker) => marker.remove());
       markersRef.current = [];
@@ -498,11 +502,11 @@ function InteractiveMapCanvas({
     return () => {
       isCancelled = true;
     };
-  }, [coordinatePoints, destination]);
+  }, [coordinatePoints, destination, isMapReady]);
 
   return (
     <div className="space-y-3">
-      <div className="relative overflow-hidden rounded-2xl border bg-muted">
+      <div className="relative isolate z-0 overflow-hidden rounded-2xl border bg-muted">
         <div
           ref={mapContainerRef}
           className="h-[420px] w-full"
@@ -510,7 +514,7 @@ function InteractiveMapCanvas({
         />
 
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-background/80 backdrop-blur-sm">
+          <div className="absolute inset-0 z-[1100] flex items-center justify-center bg-background/80 backdrop-blur-sm">
             <div className="flex items-center gap-2 text-sm font-medium">
               <Loader2 className="h-4 w-4 animate-spin text-sky-500" />
               Loading interactive map…

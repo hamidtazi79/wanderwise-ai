@@ -14,6 +14,9 @@ import { ItineraryForm } from './itinerary-form';
 import ExpediaWidget from '@/components/ExpediaWidget';
 import { Skeleton } from '@/components/ui/skeleton';
 
+// Give the AI up to 60 seconds to generate a trip on Vercel.
+export const maxDuration = 60;
+
 export const metadata: Metadata = {
   title: 'AI Itinerary Builder & Custom Trip Planner',
   description:

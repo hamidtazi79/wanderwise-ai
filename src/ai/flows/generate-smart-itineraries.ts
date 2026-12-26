@@ -9,7 +9,7 @@
  * - GenerateSmartItineraryOutput - Output type for itinerary generation.
  */
 
-import { ai } from '@/ai/genkit';
+import { ai, FALLBACK_MODEL, PRIMARY_MODEL } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const GenerateSmartItineraryInputSchema = z.object({
@@ -57,23 +57,18 @@ const ActivitySchema = z.object({
 
   latitude: z
     .number()
-    .min(-90)
-    .max(90)
     .describe(
       'The approximate latitude of the activity location as a decimal number.'
     ),
 
   longitude: z
     .number()
-    .min(-180)
-    .max(180)
     .describe(
       'The approximate longitude of the activity location as a decimal number.'
     ),
 
   cost: z
     .number()
-    .min(0)
     .describe(
       'The estimated per-person cost of the activity in USD. Use 0 for free activities.'
     ),
@@ -82,8 +77,6 @@ const ActivitySchema = z.object({
 const DayPlanSchema = z.object({
   day: z
     .number()
-    .int()
-    .min(1)
     .describe('The itinerary day number, beginning with 1.'),
 
   title: z
@@ -92,17 +85,14 @@ const DayPlanSchema = z.object({
 
   morning: z
     .array(ActivitySchema)
-    .min(1)
     .describe('One or more morning activities.'),
 
   afternoon: z
     .array(ActivitySchema)
-    .min(1)
     .describe('One or more afternoon activities.'),
 
   evening: z
     .array(ActivitySchema)
-    .min(1)
     .describe('One or more evening activities.'),
 });
 
@@ -125,29 +115,24 @@ const HotelRecommendationSchema = z.object({
 
   latitude: z
     .number()
-    .min(-90)
-    .max(90)
     .describe(
       'The approximate latitude of the recommended accommodation area.'
     ),
 
   longitude: z
     .number()
-    .min(-180)
-    .max(180)
     .describe(
       'The approximate longitude of the recommended accommodation area.'
     ),
 
   pricePerNight: z
     .number()
-    .min(0)
     .describe(
       'A realistic approximate starting nightly accommodation price in USD.'
     ),
 
   currency: z
-    .literal('USD')
+    .string()
     .describe('The currency used for the nightly price.'),
 });
 
@@ -164,7 +149,6 @@ const GenerateSmartItineraryOutputSchema = z.object({
 
   hotelRecommendations: z
     .array(HotelRecommendationSchema)
-    .length(3)
     .describe(
       'Exactly three destination-specific accommodation recommendations: Budget, Mid-range, and Premium.'
     ),
@@ -174,11 +158,21 @@ export type GenerateSmartItineraryOutput = z.infer<
   typeof GenerateSmartItineraryOutputSchema
 >;
 
-export async function generateSmartItinerary(
-  input: GenerateSmartItineraryInput
-): Promise<GenerateSmartItineraryOutput> {
-  return generateSmartItineraryFlow(input);
-}
+export type GenerateSmartItineraryErrorCode =
+  | 'busy'
+  | 'timeout'
+  | 'configuration'
+  | 'invalid_input'
+  | 'failed';
+
+/**
+ * Errors are returned rather than thrown. In production, Next.js hides the
+ * message of any error thrown by a server action, so the form could never
+ * tell the visitor what had gone wrong.
+ */
+export type GenerateSmartItineraryResult =
+  | { ok: true; itinerary: GenerateSmartItineraryOutput }
+  | { ok: false; code: GenerateSmartItineraryErrorCode; message: string };
 
 const prompt = ai.definePrompt({
   name: 'generateSmartItineraryPrompt',
@@ -325,90 +319,136 @@ Before returning the result, verify:
 `,
 });
 
-const generateSmartItineraryFlow = ai.defineFlow(
-  {
-    name: 'generateSmartItineraryFlow',
-    inputSchema: GenerateSmartItineraryInputSchema,
-    outputSchema: GenerateSmartItineraryOutputSchema,
-  },
+const HOTEL_CATEGORIES = ['Budget', 'Mid-range', 'Premium'] as const;
 
-  async (input) => {
-    const { output } = await prompt(input);
+// The itinerary-builder page allows 60 seconds, so stop a little earlier.
+const TOTAL_TIME_LIMIT_MS = 55_000;
+const MIN_TIME_FOR_RETRY_MS = 12_000;
 
-    if (!output) {
-      throw new Error(
-        'Failed to generate itinerary. The AI returned no output.'
-      );
-    }
+const ERROR_MESSAGES: Record<GenerateSmartItineraryErrorCode, string> = {
+  busy: 'The AI service is currently busy. Please wait a moment and try again.',
+  timeout:
+    'Your itinerary took too long to generate. Please try again, or choose a shorter trip.',
+  configuration:
+    'The AI planner is temporarily unavailable. Please try again later.',
+  invalid_input:
+    'Please check your destination, interests, and trip length (1 to 14 days).',
+  failed:
+    'We could not complete your itinerary this time. Please try again.',
+};
 
-    if (output.days.length !== input.duration) {
-      throw new Error(
-        `The AI generated ${output.days.length} days instead of ${input.duration}.`
-      );
-    }
+/**
+ * Fixes small mistakes in the AI response instead of rejecting the whole trip.
+ * Returns null when the response is too incomplete to show.
+ */
+function repairItinerary(
+  output: GenerateSmartItineraryOutput,
+  duration: number
+): GenerateSmartItineraryOutput | null {
+  const days = [...output.days]
+    .sort((first, second) => first.day - second.day)
+    .slice(0, duration)
+    .map((day, index) => ({ ...day, day: index + 1 }));
 
-    const expectedCategories = ['Budget', 'Mid-range', 'Premium'] as const;
+  const isComplete =
+    days.length === duration &&
+    days.every(
+      (day) => day.morning.length + day.afternoon.length + day.evening.length > 0
+    );
 
-    if (output.hotelRecommendations.length !== expectedCategories.length) {
-      throw new Error(
-        'The AI did not generate all three accommodation recommendations.'
-      );
-    }
-
-    expectedCategories.forEach((category, index) => {
-      const recommendation = output.hotelRecommendations[index];
-
-      if (recommendation.category !== category) {
-        throw new Error(
-          `Hotel recommendation ${index + 1} must use the ${category} category.`
-        );
-      }
-    });
-
-    output.days.forEach((day, dayIndex) => {
-      const expectedDayNumber = dayIndex + 1;
-
-      if (day.day !== expectedDayNumber) {
-        throw new Error(
-          `The itinerary day sequence is invalid. Expected day ${expectedDayNumber}, but received day ${day.day}.`
-        );
-      }
-
-      const activities = [
-        ...day.morning,
-        ...day.afternoon,
-        ...day.evening,
-      ];
-
-      activities.forEach((activity) => {
-        if (!activity.location.trim()) {
-          throw new Error(
-            `An activity on day ${day.day} is missing its location.`
-          );
-        }
-
-        if (
-          !Number.isFinite(activity.latitude) ||
-          !Number.isFinite(activity.longitude)
-        ) {
-          throw new Error(
-            `An activity on day ${day.day} has invalid map coordinates.`
-          );
-        }
-      });
-    });
-
-    output.hotelRecommendations.forEach((recommendation) => {
-      if (
-        !Number.isFinite(recommendation.latitude) ||
-        !Number.isFinite(recommendation.longitude)
-      ) {
-        throw new Error(
-          `${recommendation.category} accommodation has invalid map coordinates.`
-        );
-      }
-    });
-
-    return output;
+  if (!isComplete) {
+    return null;
   }
-);
+
+  const hotelRecommendations = HOTEL_CATEGORIES.flatMap((category) => {
+    const hotel = output.hotelRecommendations.find(
+      (recommendation) => recommendation.category === category
+    );
+
+    return hotel ? [{ ...hotel, currency: 'USD' }] : [];
+  });
+
+  return { ...output, days, hotelRecommendations };
+}
+
+function getErrorCode(error: unknown): GenerateSmartItineraryErrorCode {
+  const text = (
+    error instanceof Error ? `${error.name} ${error.message}` : String(error)
+  ).toLowerCase();
+
+  if (/abort|timeout|timed out|\[504/.test(text)) {
+    return 'timeout';
+  }
+
+  if (/api[ _]key|\[401|\[403|\[404|permission_denied/.test(text)) {
+    return 'configuration';
+  }
+
+  if (/\[429|\[503|\[500|overloaded|resource_exhausted|unavailable/.test(text)) {
+    return 'busy';
+  }
+
+  return 'failed';
+}
+
+function failure(
+  code: GenerateSmartItineraryErrorCode
+): GenerateSmartItineraryResult {
+  return { ok: false, code, message: ERROR_MESSAGES[code] };
+}
+
+export async function generateSmartItinerary(
+  input: GenerateSmartItineraryInput
+): Promise<GenerateSmartItineraryResult> {
+  const parsedInput = GenerateSmartItineraryInputSchema.safeParse(input);
+
+  if (!parsedInput.success) {
+    return failure('invalid_input');
+  }
+
+  const { duration } = parsedInput.data;
+  const deadline = Date.now() + TOTAL_TIME_LIMIT_MS;
+
+  let bestPartialResult: GenerateSmartItineraryOutput | null = null;
+  let lastErrorCode: GenerateSmartItineraryErrorCode = 'failed';
+
+  for (const model of [PRIMARY_MODEL, FALLBACK_MODEL]) {
+    const timeLeft = deadline - Date.now();
+
+    if (timeLeft < MIN_TIME_FOR_RETRY_MS) {
+      break;
+    }
+
+    try {
+      const { output } = await prompt(parsedInput.data, {
+        model,
+        abortSignal: AbortSignal.timeout(timeLeft),
+      });
+
+      const itinerary = output ? repairItinerary(output, duration) : null;
+
+      if (itinerary?.hotelRecommendations.length === HOTEL_CATEGORIES.length) {
+        return { ok: true, itinerary };
+      }
+
+      bestPartialResult = itinerary ?? bestPartialResult;
+      lastErrorCode = 'failed';
+
+      console.error(
+        `[itinerary] ${model} returned an incomplete itinerary for a ${duration}-day trip.`
+      );
+    } catch (error) {
+      lastErrorCode = getErrorCode(error);
+
+      // This line shows the real cause in Vercel > Logs.
+      console.error(`[itinerary] ${model} failed (${lastErrorCode}):`, error);
+    }
+  }
+
+  // A full day-by-day plan without every hotel area is still worth showing.
+  if (bestPartialResult) {
+    return { ok: true, itinerary: bestPartialResult };
+  }
+
+  return failure(lastErrorCode);
+}
