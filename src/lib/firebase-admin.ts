@@ -1,6 +1,36 @@
+import { createPrivateKey } from 'node:crypto';
+
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
+
+/**
+ * Rebuilds the private key in the standard layout. Keys pasted into Vercel
+ * often gain quote marks, spaces, or lost line breaks, which Firebase rejects.
+ */
+function cleanPrivateKey(value: string) {
+  const match = value.match(
+    /-----BEGIN ((?:RSA )?PRIVATE KEY)-----([\s\S]+?)-----END \1-----/
+  );
+
+  const body = match?.[2]
+    .replace(/\\+[nr]/g, '')
+    .replace(/[^A-Za-z0-9+/=]/g, '')
+    .match(/.{1,64}/g)
+    ?.join('\n');
+
+  const key = `-----BEGIN ${match?.[1]}-----\n${body}\n-----END ${match?.[1]}-----\n`;
+
+  try {
+    createPrivateKey(key);
+  } catch {
+    throw new Error(
+      'FIREBASE_PRIVATE_KEY in Vercel is incomplete or damaged. Create a new key in Firebase > Project settings > Service accounts, and copy the whole private_key value.'
+    );
+  }
+
+  return key;
+}
 
 /**
  * Server-only Firebase access. Writes made here bypass firestore.rules, so
@@ -21,7 +51,7 @@ function ensureApp() {
     credential: cert({
       projectId,
       clientEmail,
-      privateKey: privateKey.replace(/\\n/g, '\n'),
+      privateKey: cleanPrivateKey(privateKey),
     }),
   });
 }
