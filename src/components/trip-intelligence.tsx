@@ -427,7 +427,7 @@ export default function TripIntelligence({
           </CardHeader>
 
           <CardContent className="p-5 sm:p-6">
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
               {packingItems.map((item) => (
                 <div
                   key={item.label}
@@ -518,7 +518,7 @@ export default function TripIntelligence({
                 </CardDescription>
               </div>
 
-              <Badge className="w-fit">{selectedHotel.category}</Badge>
+              <Badge className="w-fit shrink-0 whitespace-nowrap">{selectedHotel.category}</Badge>
             </div>
           </CardHeader>
 

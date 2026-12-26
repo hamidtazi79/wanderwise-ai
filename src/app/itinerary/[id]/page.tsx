@@ -263,7 +263,7 @@ function ActivityBlock({
       {activities.map((activity, index) => (
         <div key={`${title}-${index}`} className="rounded-xl border bg-card p-4">
           <div className="flex items-start gap-3">
-            <Sparkles className="mt-1 h-4 w-4 text-sky-500" />
+            <Sparkles className="mt-1 h-4 w-4 shrink-0 text-sky-500" />
             <div>
               <p className="font-semibold">{activity.activity}</p>
               <p className="mt-1 text-sm leading-6 text-muted-foreground">
@@ -349,7 +349,7 @@ function TravelTipsCard() {
       <CardContent className="grid gap-3 sm:grid-cols-2">
         {tips.map((tip) => (
           <div key={tip} className="flex gap-3 rounded-xl border p-3 text-sm">
-            <CheckCircle className="mt-0.5 h-4 w-4 text-sky-500" />
+            <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
             <span>{tip}</span>
           </div>
         ))}
@@ -386,14 +386,14 @@ function PremiumUpgradeCard() {
         <div className="grid gap-3 sm:grid-cols-2">
           {features.map((feature) => (
             <div key={feature} className="flex gap-2 text-sm">
-              <CheckCircle className="h-4 w-4 text-sky-500" />
+              <CheckCircle className="h-4 w-4 shrink-0 text-sky-500" />
               {feature}
             </div>
           ))}
         </div>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-2xl font-bold">£9.99/month</p>
+          <p className="text-2xl font-bold">$9.99/month</p>
           <Button asChild>
             <Link href="/pricing">Upgrade to Premium</Link>
           </Button>

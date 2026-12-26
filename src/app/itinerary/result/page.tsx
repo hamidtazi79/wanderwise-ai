@@ -288,7 +288,7 @@ function ActivityBlock({
           className="rounded-xl border bg-card p-4"
         >
           <div className="flex items-start gap-3">
-            <Sparkles className="mt-1 h-4 w-4 text-sky-500" />
+            <Sparkles className="mt-1 h-4 w-4 shrink-0 text-sky-500" />
 
             <div>
               <p className="font-semibold">{activity.activity}</p>
@@ -462,7 +462,7 @@ function TravelTipsCard() {
       <CardContent className="grid gap-3 sm:grid-cols-2">
         {tips.map((tip) => (
           <div key={tip} className="flex gap-3 rounded-xl border p-3 text-sm">
-            <CheckCircle className="mt-0.5 h-4 w-4 text-sky-500" />
+            <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
             <span>{tip}</span>
           </div>
         ))}
@@ -551,7 +551,7 @@ function PremiumUpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
 
         <div className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-3xl font-bold">£9.99/month</p>
+            <p className="text-3xl font-bold">$9.99/month</p>
 
             <p className="text-xs text-muted-foreground">
               Start free. Upgrade only when you need more.
