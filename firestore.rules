@@ -75,6 +75,45 @@ service cloud.firestore {
     }
 
     /**
+     * Subscription fields may only be written by the server (Firebase Admin),
+     * after Stripe confirms a payment. Admin writes bypass these rules.
+     */
+    function subscriptionFields() {
+      return [
+        'subscriptionStatus',
+        'subscriptionStartDate',
+        'subscriptionCancelAtPeriodEnd',
+        'subscriptionCurrentPeriodEnd',
+        'stripeSubscriptionId',
+        'stripeCustomerId'
+      ];
+    }
+
+    /** A new profile always starts on the free plan with nothing used. */
+    function startsOnFreePlan() {
+      let data = request.resource.data;
+      return data.get('subscriptionStatus', '') == 'free'
+        && data.get('itinerariesGenerated', -1) == 0
+        && data.get('chatMessagesSent', -1) == 0
+        && !data.keys().hasAny([
+          'subscriptionStartDate',
+          'subscriptionCancelAtPeriodEnd',
+          'subscriptionCurrentPeriodEnd',
+          'stripeSubscriptionId',
+          'stripeCustomerId'
+        ]);
+    }
+
+    /** Users cannot change their plan or lower their free-usage counters. */
+    function planAndUsageAreProtected() {
+      let before = resource.data;
+      let after = request.resource.data;
+      return !after.diff(before).affectedKeys().hasAny(subscriptionFields())
+        && after.get('itinerariesGenerated', 0) >= before.get('itinerariesGenerated', 0)
+        && after.get('chatMessagesSent', 0) >= before.get('chatMessagesSent', 0);
+    }
+
+    /**
      * On create, validates the incoming Itinerary document has a 'userId' field
      * that matches the owner's auth UID from the path.
      */
@@ -101,9 +140,10 @@ service cloud.firestore {
     match /users/{userId} {
       allow get: if isOwner(userId);
       allow list: if false;
-      allow create: if isOwner(userId) && userProfileHasCorrectIdOnCreate(userId);
-      allow update: if isExistingOwner(userId) && userProfileIdIsImmutable();
-      allow delete: if isExistingOwner(userId);
+      allow create: if isOwner(userId) && userProfileHasCorrectIdOnCreate(userId) && startsOnFreePlan();
+      allow update: if isExistingOwner(userId) && userProfileIdIsImmutable() && planAndUsageAreProtected();
+      // Deleting and recreating a profile would reset the free limits.
+      allow delete: if false;
     }
 
     /**

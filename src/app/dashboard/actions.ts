@@ -2,6 +2,8 @@
 
 import Stripe from 'stripe';
 
+import { getAdminDb, verifyUser } from '@/lib/firebase-admin';
+
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 
 function getStripe() {
@@ -25,7 +27,7 @@ type CancelResult = {
   message: string;
 };
 
-export async function cancelStripeSubscriptionAtPeriodEnd(params: {
+async function cancelInStripe(params: {
   subscriptionId?: string | null;
   email?: string | null;
 }): Promise<CancelResult> {
@@ -142,3 +144,51 @@ export async function cancelStripeSubscriptionAtPeriodEnd(params: {
   }
 }
 
+/**
+ * Cancels the signed-in user's own subscription. The subscription is looked up
+ * on the server, so nobody can cancel a subscription that is not theirs.
+ */
+export async function cancelMySubscription(
+  idToken: string
+): Promise<CancelResult> {
+  try {
+    const { uid, email, email_verified: isEmailVerified } =
+      await verifyUser(idToken);
+
+    const profileRef = getAdminDb().collection('users').doc(uid);
+    const profile = (await profileRef.get()).data();
+
+    const result = await cancelInStripe({
+      subscriptionId: profile?.stripeSubscriptionId ?? null,
+      email: isEmailVerified ? email : null,
+    });
+
+    if (result.success) {
+      await profileRef.set(
+        {
+          stripeSubscriptionId: result.subscriptionId,
+          stripeCustomerId: result.customerId,
+          subscriptionCancelAtPeriodEnd: result.cancelAtPeriodEnd,
+          subscriptionCurrentPeriodEnd: result.currentPeriodEnd,
+          updatedAt: new Date().toISOString(),
+        },
+        { merge: true }
+      );
+    }
+
+    return result;
+  } catch (error) {
+    console.error('[subscription] Cancellation failed:', error);
+
+    return {
+      success: false,
+      cancelAtPeriodEnd: false,
+      currentPeriodEnd: null,
+      status: null,
+      subscriptionId: null,
+      customerId: null,
+      message:
+        'We could not cancel your subscription. Please try again or contact support.',
+    };
+  }
+}

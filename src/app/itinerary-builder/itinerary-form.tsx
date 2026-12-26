@@ -70,6 +70,15 @@ type FormValues = z.infer<typeof formSchema>;
 
 const FREE_ITINERARY_LIMIT = 2;
 
+// "taza" becomes "Taza". Names already typed with capitals are left alone.
+function formatDestination(value: string) {
+  const name = value.trim();
+
+  return name === name.toLowerCase()
+    ? name.replace(/(^|[\s-])\p{L}/gu, (match) => match.toUpperCase())
+    : name;
+}
+
 export function ItineraryForm() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
@@ -131,7 +140,12 @@ export function ItineraryForm() {
     });
   }, []);
 
-  async function onSubmit(values: FormValues) {
+  async function onSubmit(formValues: FormValues) {
+    const values = {
+      ...formValues,
+      destination: formatDestination(formValues.destination),
+    };
+
     if (isGenerationDisabled) {
       setError(
         'You have reached your free itinerary generation limit. Please upgrade to continue.'

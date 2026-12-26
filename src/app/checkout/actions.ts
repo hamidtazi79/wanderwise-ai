@@ -3,6 +3,8 @@
 import Stripe from 'stripe';
 import { headers } from 'next/headers';
 
+import { getAdminDb, verifyUser } from '@/lib/firebase-admin';
+
 type Plan = 'weekly' | 'monthly' | 'yearly';
 
 const PRICE_IDS: Record<Plan, string | undefined> = {
@@ -74,105 +76,89 @@ export async function createSubscriptionCheckoutSession(
   }
 }
 
-export async function verifyCheckoutSession(sessionId: string): Promise<{
-  isPaid: boolean;
-  plan: Plan | null;
-  userId: string | null;
-  subscriptionId: string | null;
-  customerId: string | null;
-  currentPeriodEnd: string | null;
-}> {
-  try {
-    const stripe = getStripe();
+const PLANS: Plan[] = ['weekly', 'monthly', 'yearly'];
 
-    const session = await stripe.checkout.sessions.retrieve(sessionId, {
+/**
+ * Turns on Premium after a real Stripe payment.
+ *
+ * This runs on the server so that a visitor's browser never needs permission
+ * to change its own subscription status.
+ */
+export async function activateSubscription(
+  sessionId: string,
+  idToken: string
+): Promise<{ success: boolean; message: string }> {
+  try {
+    const { uid } = await verifyUser(idToken);
+
+    const session = await getStripe().checkout.sessions.retrieve(sessionId, {
       expand: ['subscription'],
     });
 
-    const subscription =
-      typeof session.subscription === 'string'
-        ? await stripe.subscriptions.retrieve(session.subscription)
-        : session.subscription;
-
-    const currentPeriodEnd =
-      subscription && 'current_period_end' in subscription && subscription.current_period_end
-        ? new Date(subscription.current_period_end * 1000).toISOString()
-        : null;
-
-    const subscriptionId =
-      subscription && 'id' in subscription ? subscription.id : null;
-
-    const customerId =
-      typeof session.customer === 'string'
-        ? session.customer
-        : session.customer?.id || null;
-
-    const plan =
-      ((session.metadata?.plan || subscription?.metadata?.plan) as Plan | undefined) || null;
-
-    const userId =
-      session.client_reference_id ||
-      session.metadata?.userId ||
-      subscription?.metadata?.userId ||
-      null;
-
-    return {
-      isPaid: session.payment_status === 'paid',
-      plan,
-      userId,
-      subscriptionId,
-      customerId,
-      currentPeriodEnd,
-    };
-  } catch (err) {
-    console.error('Stripe verify session failed:', err);
-    return {
-      isPaid: false,
-      plan: null,
-      userId: null,
-      subscriptionId: null,
-      customerId: null,
-      currentPeriodEnd: null,
-    };
-  }
-}
-
-export async function cancelUserSubscription(subscriptionId: string): Promise<{
-  success: boolean;
-  message: string;
-  cancelAtPeriodEnd: boolean;
-  currentPeriodEnd: string | null;
-  status: string | null;
-}> {
-  try {
-    if (!subscriptionId) {
-      throw new Error('Missing Stripe subscription ID.');
+    if (session.client_reference_id !== uid) {
+      return {
+        success: false,
+        message:
+          'This payment belongs to a different account. Please log in with the account you used to pay.',
+      };
     }
 
-    const stripe = getStripe();
+    const subscription = session.subscription;
 
-    const updatedSubscription = await stripe.subscriptions.update(subscriptionId, {
-      cancel_at_period_end: true,
-    });
+    // Checking the live status stops an old, cancelled payment link from
+    // being reopened to get Premium back.
+    if (
+      session.status !== 'complete' ||
+      !subscription ||
+      typeof subscription === 'string' ||
+      !['active', 'trialing'].includes(subscription.status)
+    ) {
+      return {
+        success: false,
+        message: 'We could not find an active subscription for this payment.',
+      };
+    }
 
-    return {
-      success: true,
-      message: 'Subscription will cancel at the end of the current billing period.',
-      cancelAtPeriodEnd: updatedSubscription.cancel_at_period_end ?? false,
-      currentPeriodEnd: updatedSubscription.current_period_end
-        ? new Date(updatedSubscription.current_period_end * 1000).toISOString()
-        : null,
-      status: updatedSubscription.status || null,
-    };
-  } catch (err: any) {
-    console.error('Stripe cancel subscription failed:', err);
+    const plan = PLANS.find((item) => item === session.metadata?.plan);
+
+    if (!plan) {
+      return {
+        success: false,
+        message: 'We could not find the plan for this payment.',
+      };
+    }
+
+    await getAdminDb()
+      .collection('users')
+      .doc(uid)
+      .set(
+        {
+          subscriptionStatus: plan,
+          subscriptionStartDate: new Date(
+            subscription.start_date * 1000
+          ).toISOString(),
+          subscriptionCancelAtPeriodEnd: subscription.cancel_at_period_end,
+          subscriptionCurrentPeriodEnd: subscription.current_period_end
+            ? new Date(subscription.current_period_end * 1000).toISOString()
+            : null,
+          stripeSubscriptionId: subscription.id,
+          stripeCustomerId:
+            typeof session.customer === 'string'
+              ? session.customer
+              : session.customer?.id ?? null,
+          updatedAt: new Date().toISOString(),
+        },
+        { merge: true }
+      );
+
+    return { success: true, message: 'Premium is active.' };
+  } catch (error) {
+    console.error('[subscription] Activation failed:', error);
+
     return {
       success: false,
-      message: err?.message || 'Failed to cancel subscription.',
-      cancelAtPeriodEnd: false,
-      currentPeriodEnd: null,
-      status: null,
+      message:
+        'We could not update your account yet. Please refresh this page, or contact support if it continues.',
     };
   }
 }
-

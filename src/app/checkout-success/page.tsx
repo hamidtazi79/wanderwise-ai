@@ -12,9 +12,8 @@ import { CheckCircle, Loader2, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { verifyCheckoutSession } from '../checkout/actions';
-import { useFirestore, useUser } from '@/firebase/provider';
-import { doc, setDoc } from 'firebase/firestore';
+import { activateSubscription } from '../checkout/actions';
+import { useUser } from '@/firebase/provider';
 
 function SuccessDisplay() {
   return (
@@ -89,7 +88,6 @@ function ProcessingPayment() {
 
 function CheckoutSuccessContent() {
   const { user } = useUser();
-  const firestore = useFirestore();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -106,46 +104,20 @@ function CheckoutSuccessContent() {
       return;
     }
 
-    if (!user || !firestore) {
+    if (!user) {
       return;
     }
 
     const updateSubscription = async () => {
       try {
-        const result = await verifyCheckoutSession(sessionId);
-
-        if (!result.isPaid) {
-          throw new Error('Payment verification failed.');
-        }
-
-        if (!result.userId || result.userId !== user.uid) {
-          throw new Error('User mismatch during checkout verification.');
-        }
-
-        if (!result.plan) {
-          throw new Error('No subscription plan found in checkout session.');
-        }
-
-        if (!result.subscriptionId) {
-          throw new Error('No Stripe subscription ID returned from checkout session.');
-        }
-
-        const now = new Date().toISOString();
-        const userProfileRef = doc(firestore, `users/${user.uid}`);
-
-        await setDoc(
-          userProfileRef,
-          {
-            subscriptionStatus: result.plan,
-            subscriptionStartDate: now,
-            subscriptionCancelAtPeriodEnd: false,
-            subscriptionCurrentPeriodEnd: result.currentPeriodEnd || null,
-            stripeSubscriptionId: result.subscriptionId,
-            stripeCustomerId: result.customerId || null,
-            updatedAt: now,
-          },
-          { merge: true }
+        const result = await activateSubscription(
+          sessionId,
+          await user.getIdToken()
         );
+
+        if (!result.success) {
+          throw new Error(result.message);
+        }
 
         setStatus('success');
       } catch (e: any) {
@@ -159,7 +131,7 @@ function CheckoutSuccessContent() {
     };
 
     updateSubscription();
-  }, [user, firestore, searchParams, router]);
+  }, [user, searchParams, router]);
 
   if (status === 'loading') {
     return <ProcessingPayment />;

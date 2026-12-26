@@ -39,7 +39,6 @@ import {
   query,
   orderBy,
   doc,
-  updateDoc,
   limit,
 } from 'firebase/firestore';
 import Link from 'next/link';
@@ -59,7 +58,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import { format, addMonths, addYears } from 'date-fns';
 import { useState } from 'react';
-import { cancelStripeSubscriptionAtPeriodEnd } from './actions';
+import { cancelMySubscription } from './actions';
 import { getDestinationImage } from '@/lib/getDestinationImage';
 
 
@@ -239,29 +238,16 @@ function SubscriptionTab() {
   const renewalDate = getRenewalDate();
 
   const handleCancelSubscription = async () => {
-    if (!userProfileRef || !user?.email) return;
+    if (!user) return;
 
     try {
       setIsCancelling(true);
 
-      const result = await cancelStripeSubscriptionAtPeriodEnd({
-        subscriptionId: userProfile?.stripeSubscriptionId || null,
-        email: user.email,
-      });
+      const result = await cancelMySubscription(await user.getIdToken());
 
       if (!result.success) {
         throw new Error(result.message);
       }
-
-      await updateDoc(userProfileRef, {
-        stripeSubscriptionId:
-          result.subscriptionId || userProfile?.stripeSubscriptionId || null,
-        stripeCustomerId:
-          result.customerId || userProfile?.stripeCustomerId || null,
-        subscriptionCancelAtPeriodEnd: result.cancelAtPeriodEnd,
-        subscriptionCurrentPeriodEnd: result.currentPeriodEnd,
-        updatedAt: new Date().toISOString(),
-      });
 
       toast({
         title: 'Cancellation scheduled',
