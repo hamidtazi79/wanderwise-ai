@@ -32,9 +32,8 @@ function SuccessDisplay() {
       </CardHeader>
       <CardContent>
         <p className="text-sm text-muted-foreground">
-          A confirmation has been sent to your email address. You can now start
-          creating unlimited itineraries and get priority support from our AI
-          assistant.
+          You can now create unlimited itineraries, see your trips on a map,
+          download them as PDFs, and use unlimited AI travel chat.
         </p>
       </CardContent>
       <CardContent>

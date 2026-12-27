@@ -386,16 +386,16 @@ export default function HomePage() {
 
               <p className="mt-4 text-3xl font-bold">$9.99</p>
               <p className="text-xs text-slate-400">
-                per month · or as low as{' '}
-                <span className="font-semibold">$3.99/week</span>
+                per month · or{' '}
+                <span className="font-semibold">$47.99/year</span>
               </p>
 
               <ul className="mt-4 space-y-2 text-sm text-slate-100">
                 <li>• Unlimited itineraries</li>
                 <li>• Unlimited AI travel chat</li>
-                <li>• Export trip plans</li>
-                <li>• Budget insights</li>
-                <li>• Dashboard access</li>
+                <li>• PDF export of saved trips</li>
+                <li>• Interactive trip map</li>
+                <li>• Unlimited saved trips</li>
               </ul>
 
               <Link
@@ -405,45 +405,6 @@ export default function HomePage() {
                 View Full Pricing
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-slate-800 bg-slate-950">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-          <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
-            Loved by Smart, Curious Travelers
-          </h2>
-
-          <p className="mt-3 text-center text-sm text-slate-300 sm:text-base">
-            Wanderwise AI helps turn vague ideas into real, bookable trips.
-          </p>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              [
-                'Best travel assistant ever. It saved me hours planning my Europe trip.',
-                'Sarah L., United Kingdom',
-              ],
-              [
-                'The AI chat gave me hidden gems I never found on Google or TikTok.',
-                'Julien M., France',
-              ],
-              [
-                'I tried a few AI travel tools — Wanderwise feels the most human and practical.',
-                'Carla D., Canada',
-              ],
-            ].map(([quote, name]) => (
-              <div
-                key={name}
-                className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 text-sm text-slate-200"
-              >
-                <p>&ldquo;{quote}&rdquo;</p>
-                <p className="mt-3 text-xs font-semibold text-slate-400">
-                  — {name}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
       </section>

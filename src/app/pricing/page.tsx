@@ -7,18 +7,14 @@ import {
   ArrowRight,
   Check,
   CircleHelp,
-  CloudSun,
   Crown,
   Download,
   Gauge,
-  Luggage,
   Map,
   MessageSquare,
   Plane,
-  Route,
   ShieldCheck,
   Sparkles,
-  WalletCards,
   X,
 } from 'lucide-react';
 
@@ -92,7 +88,10 @@ const freeFeatures = [
   'Full itinerary preview',
   'Limited AI Travel Chat',
   'Day-by-day travel plan',
-  'Basic hotel recommendations',
+  'Save up to 2 trips',
+  'Hotel area recommendations',
+  'Trip budget estimate',
+  'Packing checklist',
   'Google Maps links for places',
   'Travel tips and destination ideas',
 ];
@@ -102,14 +101,7 @@ const premiumFeatures = [
   'Unlimited AI Travel Chat',
   'Unlimited saved trips',
   'Interactive trip map',
-  'Google Maps navigation',
-  'PDF and printable export',
-  'Smart travel budget planner',
-  'Personalized hotel recommendations',
-  'Live weather planning',
-  'AI packing checklist',
-  'Multi-city trip planning',
-  'Faster AI generation',
+  'PDF export of saved trips',
 ];
 
 const comparisonFeatures: ComparisonFeature[] = [
@@ -125,7 +117,7 @@ const comparisonFeatures: ComparisonFeature[] = [
   },
   {
     name: 'Saved trips',
-    free: false,
+    free: 'Up to 2',
     premium: 'Unlimited',
   },
   {
@@ -140,8 +132,8 @@ const comparisonFeatures: ComparisonFeature[] = [
   },
   {
     name: 'Hotel recommendations',
-    free: 'Basic',
-    premium: 'Personalized',
+    free: true,
+    premium: true,
   },
   {
     name: 'PDF itinerary export',
@@ -149,28 +141,13 @@ const comparisonFeatures: ComparisonFeature[] = [
     premium: true,
   },
   {
-    name: 'Smart budget planner',
-    free: false,
-    premium: true,
-  },
-  {
-    name: 'Weather planning',
-    free: false,
+    name: 'Trip budget estimate',
+    free: true,
     premium: true,
   },
   {
     name: 'Packing checklist',
-    free: false,
-    premium: true,
-  },
-  {
-    name: 'Multi-city planning',
-    free: false,
-    premium: true,
-  },
-  {
-    name: 'Faster AI generation',
-    free: false,
+    free: true,
     premium: true,
   },
 ];
@@ -180,37 +157,25 @@ const premiumHighlights = [
     icon: Map,
     title: 'Interactive Trip Map',
     description:
-      'View attractions, hotels, restaurants, and routes together on one map.',
+      'See each day\'s places, hotel areas, and route lines together on one map.',
   },
   {
-    icon: WalletCards,
-    title: 'Smart Travel Budget',
+    icon: Plane,
+    title: 'Unlimited Trips',
     description:
-      'Estimate activity, accommodation, and daily travel costs more clearly.',
+      'Generate and save as many itineraries as you like.',
   },
   {
     icon: Download,
-    title: 'PDF & Printable Export',
+    title: 'PDF Export',
     description:
-      'Download your itinerary and keep a clean copy available during your trip.',
+      'Download a saved trip as a PDF to print or keep on your phone.',
   },
   {
-    icon: Luggage,
-    title: 'AI Packing Checklist',
+    icon: MessageSquare,
+    title: 'Unlimited AI Travel Chat',
     description:
-      'Create a packing list based on your destination, weather, and trip style.',
-  },
-  {
-    icon: CloudSun,
-    title: 'Weather-Aware Planning',
-    description:
-      'Plan activities around expected travel conditions and seasonal needs.',
-  },
-  {
-    icon: Route,
-    title: 'Multi-City Planning',
-    description:
-      'Build more complex trips across several destinations in one itinerary.',
+      'Ask as many travel questions as you need while you plan.',
   },
 ];
 
@@ -223,12 +188,12 @@ const faqItems = [
   {
     question: 'Can I cancel my Premium subscription?',
     answer:
-      'Yes. You can cancel according to the subscription-management options connected to your Stripe billing setup.',
+      'Yes. Open your dashboard, choose Billing, then Manage Subscription. You keep Premium until the end of the period you have paid for.',
   },
   {
     question: 'Can I change from weekly to monthly or yearly?',
     answer:
-      'Yes. Your billing options can be changed through the subscription-management flow connected to your account.',
+      'Not automatically yet. You can cancel your current plan and choose a new one when it ends.',
   },
   {
     question: 'Does Premium work on mobile?',
@@ -349,8 +314,8 @@ function PricingContent() {
 
           <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
             Generate your itinerary first, explore the full plan, and
-            unlock unlimited AI travel planning, maps, exports, budget
-            tools, and saved trips when Premium becomes useful.
+            unlock unlimited trips, AI chat, maps, and PDF export when
+            Premium becomes useful.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 text-sm text-slate-300 sm:flex-row sm:flex-wrap">
@@ -453,7 +418,7 @@ function PricingContent() {
             <Card className="relative flex flex-col overflow-hidden border-2 border-sky-500 shadow-2xl">
               <div className="absolute right-4 top-4 z-10">
                 <Badge className="bg-amber-400 text-slate-950 hover:bg-amber-400">
-                  Most Popular
+                  Full Access
                 </Badge>
               </div>
 
@@ -570,8 +535,7 @@ function PricingContent() {
                       </p>
 
                       <p className="mt-1 text-sm leading-6 text-slate-600">
-                        View itinerary places, hotel areas, restaurants,
-                        and routes together in one travel map.
+                        View itinerary places, hotel areas, and routes together in one travel map.
                       </p>
                     </div>
                   </div>
@@ -684,12 +648,12 @@ function PricingContent() {
             </h2>
 
             <p className="mt-4 text-base leading-7 text-slate-300">
-              Premium gives you practical tools to organize, navigate,
-              budget, save, and use your itinerary during the trip.
+              Premium gives you practical tools to plan, save, and use your
+              itinerary during the trip.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
             {premiumHighlights.map((feature) => {
               const Icon = feature.icon;
 

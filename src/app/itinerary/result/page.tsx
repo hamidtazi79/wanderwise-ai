@@ -503,18 +503,18 @@ function SaveTripPrompt({ onSave }: { onSave: () => void }) {
 
 function PremiumUpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
   const features = [
-    'Edit and refine this itinerary',
+    'Unlimited itineraries',
     'Save unlimited trips',
     'Unlimited AI travel chat',
-    'Budget insights and export tools',
-    'Dashboard access for all trips',
+    'PDF export of saved trips',
+    'Interactive trip map',
   ];
 
   return (
     <Card className="overflow-hidden border-2 border-sky-500 shadow-2xl">
       <CardHeader className="bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 text-white">
         <Badge className="w-fit bg-amber-400 text-slate-950 hover:bg-amber-400">
-          Most Popular
+          Full Access
         </Badge>
 
         <CardTitle className="mt-3 flex items-center gap-2 text-2xl">
@@ -523,8 +523,8 @@ function PremiumUpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
         </CardTitle>
 
         <CardDescription className="text-slate-300">
-          Keep this trip, edit it later, plan unlimited itineraries, and use AI
-          chat to improve your route, hotels, budget, and travel ideas.
+          Plan unlimited itineraries, see each trip on a map, and ask the AI chat
+          for more travel ideas.
         </CardDescription>
       </CardHeader>
 

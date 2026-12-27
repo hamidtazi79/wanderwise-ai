@@ -45,6 +45,7 @@
     "firebase": "^11.9.1",
     "firebase-admin": "^13.10.0",
     "genkit": "^1.20.0",
+    "jspdf": "^4.2.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.475.0",
     "marked": "^13.0.2",

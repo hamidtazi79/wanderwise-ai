@@ -26,6 +26,8 @@ import {
 import { useFirestore, useUser, useMemoFirebase } from '@/firebase/provider';
 import { useDoc } from '@/firebase/firestore/use-doc';
 import type { GenerateSmartItineraryOutput } from '@/ai/flows/generate-smart-itineraries';
+import { useToast } from '@/hooks/use-toast';
+import { downloadItineraryPdf } from '@/lib/export-itinerary-pdf';
 import { getDestinationImage } from '@/lib/getDestinationImage';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -88,12 +90,14 @@ function TripHero({
   trip,
   isSubscribed,
   onExport,
+  isExporting,
   onShare,
 }: {
   data: StoredItineraryData;
   trip: GenerateSmartItineraryOutput | null;
   isSubscribed: boolean;
   onExport: () => void;
+  isExporting: boolean;
   onShare: () => void;
 }) {
   const interests = getInterestList(data.interests);
@@ -155,9 +159,9 @@ function TripHero({
             </Button>
 
             {isSubscribed ? (
-              <Button size="lg" variant="secondary" onClick={onExport}>
+              <Button size="lg" variant="secondary" onClick={onExport} disabled={isExporting}>
                 <Download className="mr-2 h-4 w-4" />
-                Export
+                {isExporting ? 'Creating PDF...' : 'Download PDF'}
               </Button>
             ) : (
               <Button asChild size="lg" variant="secondary">
@@ -360,25 +364,25 @@ function TravelTipsCard() {
 
 function PremiumUpgradeCard() {
   const features = [
-    'Edit itinerary',
+    'Unlimited itineraries',
     'Save unlimited trips',
-    'AI travel chat',
-    'Budget insights',
-    'Export trip plans',
+    'Unlimited AI travel chat',
+    'Interactive trip map',
+    'PDF export',
   ];
 
   return (
     <Card className="border-amber-400/40">
       <CardHeader>
         <Badge className="w-fit bg-amber-400 text-slate-950 hover:bg-amber-400">
-          Most Popular
+          Full Access
         </Badge>
         <CardTitle className="mt-2 flex items-center gap-2">
           <Crown className="h-5 w-5 text-amber-500" />
           Unlock Full Travel Planning
         </CardTitle>
         <CardDescription>
-          Upgrade to edit itineraries, save unlimited trips, export plans, and use AI chat for smarter recommendations.
+          Plan and save unlimited trips, see them on a map, download PDFs, and use unlimited AI chat.
         </CardDescription>
       </CardHeader>
 
@@ -441,6 +445,8 @@ export default function SavedItineraryPage() {
 
   const { user } = useUser();
   const firestore = useFirestore();
+  const { toast } = useToast();
+  const [isExporting, setIsExporting] = useState(false);
 
   const itineraryRef = useMemoFirebase(() => {
     if (!user || !firestore || !id) return null;
@@ -489,68 +495,29 @@ export default function SavedItineraryPage() {
     }
   };
 
-  const handleExport = () => {
-    if (!itinerary?.generatedItinerary) return;
+  const handleExport = async () => {
+    if (!itinerary || !parsedTrip || isExporting) return;
 
-    let textContent = '';
+    setIsExporting(true);
 
     try {
-      const parsed: GenerateSmartItineraryOutput = JSON.parse(
-        itinerary.generatedItinerary
-      );
-
-      textContent += `Wanderwise AI Itinerary: ${itinerary.destination}\n`;
-      textContent += `Duration: ${itinerary.duration} days\n`;
-      textContent += `Budget: ${itinerary.budget}\n`;
-      textContent += `Interests: ${itinerary.interests}\n\n`;
-      textContent += `OVERVIEW:\n${parsed.overview}\n\n`;
-
-      parsed.days.forEach((day) => {
-        textContent += `----------\n`;
-        textContent += `DAY ${day.day}: ${day.title}\n`;
-        textContent += `----------\n\n`;
-
-        textContent += `MORNING:\n`;
-        day.morning.forEach((act) => {
-          textContent += `- ${act.activity} (${formatUsd(Number(act.cost) || 0)})\n  ${act.description}\n`;
-          if (act.location) textContent += `  Location: ${act.location}\n`;
-        });
-
-        textContent += `\nAFTERNOON:\n`;
-        day.afternoon.forEach((act) => {
-          textContent += `- ${act.activity} (${formatUsd(Number(act.cost) || 0)})\n  ${act.description}\n`;
-          if (act.location) textContent += `  Location: ${act.location}\n`;
-        });
-
-        textContent += `\nEVENING:\n`;
-        day.evening.forEach((act) => {
-          textContent += `- ${act.activity} (${formatUsd(Number(act.cost) || 0)})\n  ${act.description}\n`;
-          if (act.location) textContent += `  Location: ${act.location}\n`;
-        });
-
-        textContent += `\n\n`;
+      await downloadItineraryPdf({
+        destination: itinerary.destination,
+        duration: itinerary.duration,
+        budgetLabel: formatBudget(itinerary.budget),
+        interests: interestsArray,
+        itinerary: parsedTrip,
       });
-    } catch {
-      textContent =
-        'Could not parse itinerary. Raw data:\n' +
-        itinerary.generatedItinerary;
+    } catch (exportError) {
+      console.error('PDF export failed:', exportError);
+      toast({
+        variant: 'destructive',
+        title: 'PDF not created',
+        description: 'Please check your connection and try again.',
+      });
+    } finally {
+      setIsExporting(false);
     }
-
-    const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-
-    link.href = url;
-    link.download = `${itinerary.destination.replace(
-      / /g,
-      '_'
-    )}_Itinerary.txt`;
-
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    URL.revokeObjectURL(url);
   };
 
   if (isLoading) {
@@ -598,6 +565,7 @@ export default function SavedItineraryPage() {
         trip={parsedTrip}
         isSubscribed={isSubscribed}
         onExport={handleExport}
+        isExporting={isExporting}
         onShare={handleShare}
       />
 
@@ -682,9 +650,9 @@ export default function SavedItineraryPage() {
           </Button>
 
           {isSubscribed ? (
-            <Button size="sm" variant="outline" onClick={handleExport}>
+            <Button size="sm" variant="outline" onClick={handleExport} disabled={isExporting}>
               <Download className="mr-1 h-4 w-4" />
-              Export
+              PDF
             </Button>
           ) : (
             <Button size="sm" variant="outline" asChild>
