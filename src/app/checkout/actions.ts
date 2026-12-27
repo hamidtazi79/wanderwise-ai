@@ -56,6 +56,10 @@ export async function createSubscriptionCheckoutSession(
       mode: 'subscription',
       payment_method_types: ['card'],
       line_items: [{ price: priceId, quantity: 1 }],
+      // Shows an "Add promotion code" box. A card is only skipped when a
+      // code makes the subscription completely free.
+      allow_promotion_codes: true,
+      payment_method_collection: 'if_required',
       client_reference_id: userId,
       metadata: {
         plan,
