@@ -624,7 +624,7 @@ export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('overview');
 
   return (
-    <div className="container mx-auto py-12">
+    <div className="mx-auto w-full max-w-7xl px-4 py-12 md:px-6">
       <h1 className="font-headline mb-8 text-4xl font-bold tracking-tight">
         Dashboard
       </h1>

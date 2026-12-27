@@ -8,6 +8,10 @@ export default {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    // Keeps page content away from the screen edges.
+    container: {
+      padding: '1rem',
+    },
     extend: {
       fontFamily: {
         body: ['var(--font-inter)', 'sans-serif'],

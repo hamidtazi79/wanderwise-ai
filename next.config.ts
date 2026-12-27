@@ -8,6 +8,22 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  // Sign-up only works on the real address, so send visitors on Vercel's own
+  // addresses to it. Preview copies of other branches are left alone.
+  async redirects() {
+    if (process.env.VERCEL_ENV !== 'production') {
+      return [];
+    }
+
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '.*\\.vercel\\.app' }],
+        destination: 'https://www.wanderwise.uk/:path*',
+        permanent: false,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {
