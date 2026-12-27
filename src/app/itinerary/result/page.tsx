@@ -793,33 +793,13 @@ function ItineraryResultContent() {
     router.push('/pricing');
   };
 
-  const handleShare = async () => {
-    const shareUrl =
-      typeof window !== 'undefined' ? window.location.href : '';
-
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: `My ${itineraryData?.destination || 'travel'} itinerary`,
-          text: 'Check out this AI-generated trip plan from Wanderwise AI.',
-          url: shareUrl,
-        });
-
-        return;
-      }
-
-      await navigator.clipboard.writeText(shareUrl);
-
-      toast({
-        title: 'Link copied',
-        description: 'The itinerary link was copied to your clipboard.',
-      });
-    } catch {
-      toast({
-        title: 'Share unavailable',
-        description: 'Please copy the page link manually.',
-      });
-    }
+  // An unsaved trip exists only in this browser, so a link to it would not
+  // open for anyone else.
+  const handleShare = () => {
+    toast({
+      title: 'Save your trip first',
+      description: 'Once it is saved, you can create a link for your friends.',
+    });
   };
 
   if (!itineraryData) {

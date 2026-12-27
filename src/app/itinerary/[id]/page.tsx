@@ -42,6 +42,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import HotelRecommendations from '@/components/hotel-recommendations';
 import TripIntelligence from '@/components/trip-intelligence';
+import ShareTripDialog from '@/components/share-trip-dialog';
 import PremiumTripMap from '@/components/premium-trip-map';
 
 type StoredItineraryData = {
@@ -447,6 +448,7 @@ export default function SavedItineraryPage() {
   const firestore = useFirestore();
   const { toast } = useToast();
   const [isExporting, setIsExporting] = useState(false);
+  const [isShareOpen, setIsShareOpen] = useState(false);
 
   const itineraryRef = useMemoFirebase(() => {
     if (!user || !firestore || !id) return null;
@@ -475,25 +477,7 @@ export default function SavedItineraryPage() {
     [itinerary]
   );
 
-  const handleShare = async () => {
-    const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
-
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: `My ${itinerary?.destination || 'travel'} itinerary`,
-          text: 'Check out this AI-generated trip plan from Wanderwise AI.',
-          url: shareUrl,
-        });
-        return;
-      }
-
-      await navigator.clipboard.writeText(shareUrl);
-      alert('Itinerary link copied.');
-    } catch {
-      alert('Sharing is unavailable. Please copy the page link manually.');
-    }
-  };
+  const handleShare = () => setIsShareOpen(true);
 
   const handleExport = async () => {
     if (!itinerary || !parsedTrip || isExporting) return;
@@ -634,6 +618,15 @@ export default function SavedItineraryPage() {
           />
         </aside>
       </div>
+
+      <ShareTripDialog
+        open={isShareOpen}
+        onOpenChange={setIsShareOpen}
+        user={user}
+        itineraryId={id}
+        destination={data.destination}
+        shareId={itinerary.shareId}
+      />
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 shadow-2xl backdrop-blur md:hidden">
         <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
