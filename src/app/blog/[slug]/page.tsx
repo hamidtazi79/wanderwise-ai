@@ -9,6 +9,122 @@ import { SITE_URL, pageMetadata } from '@/lib/site';
 
 export const blogPosts = [
   {
+    id: 13,
+    slug: '2-day-tangier-itinerary-medina-kasbah-and-coast',
+    title: '2 Day Tangier Itinerary: Medina, Kasbah, and Coast',
+    author: 'Wanderwise AI',
+    date: 'December 28, 2026',
+    imageId: 'blog-tangier',
+    imageHint: 'tangier port',
+    excerpt:
+      'A 2 day Tangier itinerary with our own photos: the medina, the Kasbah, the cliff tombs and Cap Spartel, plus prices, ferries, trains and taxis.',
+    content: `
+<p>Tangier sits where the Mediterranean meets the Atlantic, only an hour by fast ferry from Spain. In two days you can see the old town, the Kasbah, tombs cut into a cliff thousands of years ago, and the northwest corner of Africa. It’s also an easy first stop before you take the train further into Morocco.</p>
+
+<p><em>All the photos in this guide were taken by Hamid, who runs Wanderwise, on his trip in August 2026. We checked prices and opening times on 28 December 2026. Not every place in Tangier has an official website with clear prices, so carry a little extra cash and check locally.</em></p>
+
+<h2>The plan at a glance</h2>
+<ul>
+  <li><strong>Day 1:</strong> Grand Socco, the medina, the American Legation, the old cannons and the Kasbah</li>
+  <li><strong>Day 2:</strong> Cap Spartel, the Caves of Hercules, the cliff tombs and Café Hafa</li>
+</ul>
+
+<h2>Check these days first</h2>
+<ul>
+  <li><strong>Tuesday:</strong> the Kasbah Museum is closed. If you arrive on a Tuesday, start with Day 2.</li>
+  <li><strong>Saturday and Sunday:</strong> the American Legation closes at 3pm instead of 5pm.</li>
+  <li><strong>Friday:</strong> some shops in the medina close around midday for prayers.</li>
+  <li><strong>Ramadan:</strong> expected from about 8 February to 9 March 2027. Many cafés close during the day and museums may open for fewer hours.</li>
+</ul>
+
+<h2>Day 1: The medina and the Kasbah</h2>
+<h3>Morning: Grand Socco and the medina</h3>
+<p>Start at Grand Socco, the big square between the new city and the old one. Go through the arched gate called Bab el Fahs and you’re in the medina, the old walled town. Follow the main street downhill, past clothes, sweets, leather and lamps, to the small square called Petit Socco. It’s a good place to stop for mint tea.</p>
+<p>Prices in small shops often aren’t marked. Ask the price first, offer less, and stay friendly. It’s fine to say no and walk away.</p>
+<div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+<figure>
+  <img src="/blog/tangier-medina.jpg" alt="People walking past clothes stalls in the medina of Tangier" width="960" height="1200" loading="lazy" class="w-full rounded-lg" />
+  <figcaption class="mt-2 text-sm text-muted-foreground">Inside the medina gate near Grand Socco. Photo: Hamid</figcaption>
+</figure>
+<figure>
+  <img src="/blog/tangier-sweets.jpg" alt="Baskets of sweets, dried fruit and spices in a shop in Tangier" width="960" height="1200" loading="lazy" class="w-full rounded-lg" />
+  <figcaption class="mt-2 text-sm text-muted-foreground">Sweets, nuts and dried fruit in a shop in the city centre. Photo: Hamid</figcaption>
+</figure>
+</div>
+<h3>Midday: the American Legation</h3>
+<p>This quiet museum is hidden in the south of the medina. The Sultan of Morocco gave the building to the United States in 1821, and it’s the only US National Historic Landmark in another country. Entry is 50 dirhams for visitors. It’s open from 10am to 5pm on weekdays and from 10am to 3pm at weekends. See the <a href="https://legation.org/infovisitor" target="_blank" rel="noopener noreferrer">museum’s website</a>.</p>
+<h3>Afternoon: the old cannons and the Kasbah</h3>
+<p>Walk to the terrace in front of the Great Mosque. Below it is Borj el Hajoui, an old fort with huge cannons still facing the sea. You can look from the terrace for free. Only Muslims can go inside the mosque.</p>
+<figure class="not-prose my-8 mx-auto max-w-sm">
+  <img src="/blog/tangier-cannons.jpg" alt="An old cannon in a stone courtyard above the seafront in Tangier" width="960" height="1200" loading="lazy" class="w-full rounded-lg" />
+  <figcaption class="mt-2 text-sm text-muted-foreground">The cannons of Borj el Hajoui, seen from the terrace. Photo: Hamid</figcaption>
+</figure>
+<p>Then climb through the narrow streets to the Kasbah, the old fortress at the top of the medina. The Kasbah Museum is inside a former sultan’s palace, with courtyards, Roman finds and a garden. It’s usually open from 10am to 6pm and closed on Tuesdays. Most recent sources give 30 dirhams for an adult, but one says 60 for foreign visitors.</p>
+<p>Finish at the gate in the Kasbah wall that opens towards the sea. On a clear day you can see Spain.</p>
+
+<h2>Day 2: The coast, the caves and the cliff tombs</h2>
+<h3>Morning: Cap Spartel and the Caves of Hercules</h3>
+<p>Cap Spartel is the northwest corner of Africa, about 14 km from the city. Entry to the lighthouse, small museum and gardens is about 50 dirhams.</p>
+<p>The Caves of Hercules are a short drive further along the coast. One opening to the sea looks like a map of Africa. The visit takes about 30 to 45 minutes and costs 80 dirhams for a foreign adult. Official hours are 9am to 5pm. Go early in summer, because it gets very busy.</p>
+<p>The easiest way to see both is a taxi that waits for you. Expect about 200 to 400 dirhams for the whole car, there and back. Agree the full price before you get in.</p>
+<h3>Afternoon: the cliff tombs and Café Hafa</h3>
+<p>Back in the city, go to the Marshan area, a short walk from the Kasbah. Here you’ll find rock tombs cut into the cliff by people who lived in Tangier in Phoenician and Roman times. There are 98 in total. It’s free, and local families sit here to look at the sea. Watch your step, because the holes are open and there’s no fence around them.</p>
+<figure class="not-prose my-8 mx-auto max-w-sm">
+  <img src="/blog/tangier-rock-tombs.jpg" alt="Ancient tombs cut into the rock above the white houses of Tangier" width="960" height="1200" loading="lazy" class="w-full rounded-lg" />
+  <figcaption class="mt-2 text-sm text-muted-foreground">The rock tombs in Marshan, above the old town. Photo: Hamid</figcaption>
+</figure>
+<p>Café Hafa is a few minutes away. It opened in 1921, and its terraces go down the hill towards the sea. Order mint tea and stay for the sunset.</p>
+<h3>If you have more time</h3>
+<p>Walk along the marina and the beach, or look at the shops in the new city around Place de France. On Boulevard Pasteur, the terrace with another row of cannons is a popular meeting place with a view of the port.</p>
+<div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+<figure>
+  <img src="/blog/tangier-ceramics.jpg" alt="Green and orange Moroccan ceramics and brass lamps in a shop window" width="960" height="1200" loading="lazy" class="w-full rounded-lg" />
+  <figcaption class="mt-2 text-sm text-muted-foreground">Ceramics and lamps near Place de France. Photo: Hamid</figcaption>
+</figure>
+<figure>
+  <img src="/blog/tangier-stadium.jpg" alt="The oval Grand Stade de Tanger seen from an aeroplane" width="960" height="1200" loading="lazy" class="w-full rounded-lg" />
+  <figcaption class="mt-2 text-sm text-muted-foreground">The Grand Stade de Tanger from the plane. Photo: Hamid</figcaption>
+</figure>
+</div>
+
+<h2>How much does it cost?</h2>
+<p>These are the main entry prices for one adult visiting from abroad. The total is about £17.</p>
+<table>
+  <thead><tr><th>What</th><th>Price</th></tr></thead>
+  <tbody>
+    <tr><td>Caves of Hercules</td><td>80 dirhams</td></tr>
+    <tr><td>American Legation</td><td>50 dirhams</td></tr>
+    <tr><td>Cap Spartel</td><td>About 50 dirhams</td></tr>
+    <tr><td>Kasbah Museum</td><td>About 30 dirhams</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>About 210 dirhams</strong></td></tr>
+  </tbody>
+</table>
+<p>The medina, the cannon terrace, the cliff tombs and the seafront are all free. Take cash in dirhams, because small shops, taxis and ticket offices often don’t take cards.</p>
+
+<h2>How to get to Tangier</h2>
+<ul>
+  <li><strong>By plane:</strong> the official taxi price from the airport to the city centre is 100 dirhams by day and 150 at night. Some drivers ask for more, so agree the price first.</li>
+  <li><strong>By ferry from Spain:</strong> the crossing from Tarifa takes about an hour and arrives next to the old town. One-way tickets are usually between €27 and €70. Choose <strong>Tanger Ville</strong>. The other port, Tanger Med, is far from the city.</li>
+  <li><strong>By train:</strong> the fast train Al Boraq links Tangier with Rabat in about 1 hour 20 minutes and Casablanca in 2 hours 10 minutes.</li>
+</ul>
+<p>Strong wind can delay or cancel the fast ferry, so don’t book a tight connection.</p>
+
+<h2>Getting around the city</h2>
+<p>The medina and the Kasbah are best on foot, but there are steep streets and steps, so wear good shoes. For longer trips, use the small blue taxis, called petits taxis. Ask the driver to use the meter. They only work inside the city.</p>
+
+<h2>When to go</h2>
+<p>Spring and autumn are the most comfortable. Summer is lively and full of families, and the sea breeze keeps Tangier cooler than cities inland such as Marrakech and Fes. For other parts of the country, see our guide to the <a href="/blog/best-time-to-visit-morocco-weather-seasons-and-travel-tips">best time to visit Morocco</a>.</p>
+
+<h2>Common questions</h2>
+<h3>Can I visit Tangier in one day from Spain?</h3>
+<p>Yes. Take an early ferry from Tarifa and do Day 1 of this plan. Check the time of the last ferry back before you leave the port.</p>
+<h3>Do I need a visa for Morocco?</h3>
+<p>Visitors from the UK, the United States and the EU can stay up to 90 days without a visa. Your passport must be valid, so check the <a href="https://www.gov.uk/foreign-travel-advice/morocco/entry-requirements" target="_blank" rel="noopener noreferrer">official entry rules</a> before you book.</p>
+<h3>Can I use this plan for my own dates?</h3>
+<p>Yes. You can <a href="/itinerary-builder?destination=Tangier">make your own Tangier itinerary</a> with Wanderwise AI, then move or replace any activity.</p>
+`,
+  },
+  {
     id: 1,
     slug: 'top-10-hidden-gems-in-southeast-asia',
     title: '3 Hidden Gems in Southeast Asia',
@@ -355,7 +471,7 @@ export const blogPosts = [
 <p>September to November is another great period. Summer heat starts to ease, and many visitors prefer autumn for trips that include Marrakech, the Atlas Mountains, and Merzouga desert camps. If your goal is a classic Morocco route with riads, souks, and desert sunsets, autumn is a strong choice.</p>
 
 <h2>Summer can be hot but still works for some destinations</h2>
-<p>June to August can be intense in inland cities, especially Marrakech and Fes. However, summer still works well for coastal destinations such as Essaouira, Tangier, and Agadir, where the ocean breeze keeps temperatures more manageable. If you travel in summer, it helps to focus on the coast or limit long midday sightseeing sessions.</p>
+<p>June to August can be intense in inland cities, especially Marrakech and Fes. However, summer still works well for coastal destinations such as Essaouira, <a href="/blog/2-day-tangier-itinerary-medina-kasbah-and-coast">Tangier</a>, and Agadir, where the ocean breeze keeps temperatures more manageable. If you travel in summer, it helps to focus on the coast or limit long midday sightseeing sessions.</p>
 
 <h2>Winter is good for lower prices and quieter cities</h2>
 <p>December to February can be a smart time to visit if you prefer fewer crowds and lower accommodation prices. Marrakech and other cities can still be enjoyable in winter, although mornings and evenings can feel cold. Desert nights are especially chilly, so proper layers are important.</p>
@@ -672,7 +788,7 @@ export default function BlogPostPage({ params }: Props) {
     datePublished: new Date(post.date).toISOString(),
     dateModified: new Date(post.updated ?? post.date).toISOString(),
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-    image: postImage ? [postImage.imageUrl] : [],
+    image: postImage ? [new URL(postImage.imageUrl, SITE_URL).href] : [],
   };
 
   return (

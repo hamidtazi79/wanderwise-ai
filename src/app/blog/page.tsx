@@ -21,6 +21,17 @@ export const metadata = pageMetadata({
 
 const blogPosts = [
   {
+    id: 13,
+    slug: '2-day-tangier-itinerary-medina-kasbah-and-coast',
+    title: '2 Day Tangier Itinerary: Medina, Kasbah, and Coast',
+    author: 'Wanderwise AI',
+    date: 'December 28, 2026',
+    imageId: 'blog-tangier',
+    imageHint: 'tangier port',
+    excerpt:
+      'A 2 day Tangier itinerary with our own photos: the medina, the Kasbah, the cliff tombs and Cap Spartel, plus prices, ferries, trains and taxis.',
+  },
+  {
     id: 1,
     slug: 'top-10-hidden-gems-in-southeast-asia',
     title: '3 Hidden Gems in Southeast Asia',
