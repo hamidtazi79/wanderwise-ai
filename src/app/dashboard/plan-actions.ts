@@ -4,8 +4,9 @@ import Stripe from 'stripe';
 import { headers } from 'next/headers';
 
 import { getAdminDb, verifyUser } from '@/lib/firebase-admin';
-import { isPlanId, PLANS } from '@/lib/plans';
+import { isLongerPlan, isPlanId, PLANS, type PlanId } from '@/lib/plans';
 import {
+  getNextPlan,
   getPlan,
   getPriceIds,
   getProfileFields,
@@ -13,10 +14,6 @@ import {
 } from '@/lib/stripe-subscriptions';
 
 const SITE = 'https://www.wanderwise.uk';
-
-// The first Stripe version that can hold a shorter plan until the current one
-// ends. Used only for Stripe's confirmation page.
-const PORTAL_OPTIONS = { apiVersion: '2024-10-28.acacia' };
 
 const TRY_AGAIN =
   'We could not reach the payment service. Your plan has not changed. Please try again.';
@@ -69,11 +66,11 @@ async function getPortalConfiguration(stripe: Stripe) {
   });
 
   // New prices get new rules, because old ones would not offer them.
-  const key = `plan-change-1:${priceIds.join(',')}`;
-  const existing = await stripe.billingPortal.configurations.list(
-    { active: true, limit: 100 },
-    PORTAL_OPTIONS
-  );
+  const key = `plan-change-2:${priceIds.join(',')}`;
+  const existing = await stripe.billingPortal.configurations.list({
+    active: true,
+    limit: 100,
+  });
   const match = existing.data.find(
     ({ metadata }) => metadata?.wanderwise === key
   );
@@ -88,40 +85,82 @@ async function getPortalConfiguration(stripe: Stripe) {
     products.set(productId, [...(products.get(productId) ?? []), priceId]);
   }
 
-  const subscriptionUpdate = {
-    enabled: true,
-    default_allowed_updates: ['price' as const],
-    products: [...products].map(([product, prices]) => ({ product, prices })),
-    // A longer plan is charged today, minus the time that was not used.
-    proration_behavior: 'always_invoice' as const,
-    // A shorter plan waits until the time already paid for has ended.
-    schedule_at_period_end: { conditions: [{ type: 'shortening_interval' }] },
-  };
-
-  const created = await stripe.billingPortal.configurations.create(
-    {
-      business_profile: {
-        privacy_policy_url: `${SITE}/privacy`,
-        terms_of_service_url: `${SITE}/terms`,
-      },
-      default_return_url: `${SITE}/dashboard?tab=subscription`,
-      features: {
-        payment_method_update: { enabled: true },
-        invoice_history: { enabled: true },
-        subscription_update: subscriptionUpdate,
-      },
-      metadata: { wanderwise: key },
+  const created = await stripe.billingPortal.configurations.create({
+    business_profile: {
+      privacy_policy_url: `${SITE}/privacy`,
+      terms_of_service_url: `${SITE}/terms`,
     },
-    PORTAL_OPTIONS
-  );
+    default_return_url: `${SITE}/dashboard?tab=subscription`,
+    features: {
+      payment_method_update: { enabled: true },
+      invoice_history: { enabled: true },
+      subscription_update: {
+        enabled: true,
+        default_allowed_updates: ['price'],
+        products: [...products].map(([product, prices]) => ({
+          product,
+          prices,
+        })),
+        // Charged today, minus the time that was not used.
+        proration_behavior: 'always_invoice',
+      },
+    },
+    metadata: { wanderwise: key },
+  });
 
   return created.id;
 }
 
+type Refusal = { ok: false; message: string };
+
+/** Checks that this person can move to the plan now. */
+async function preparePlanChange(idToken: string, plan: PlanId) {
+  const refuse = (message: string): Refusal => ({ ok: false, message });
+  const { stripe, profileRef, subscription } =
+    await getOwnSubscription(idToken);
+
+  if (!subscription || !['active', 'trialing'].includes(subscription.status)) {
+    return refuse(
+      'We could not find an active paid plan for this account. Please contact support if you think this is wrong.'
+    );
+  }
+
+  if (subscription.cancel_at_period_end) {
+    return refuse(
+      'Your plan is set to cancel. You can choose a new plan when it ends.'
+    );
+  }
+
+  const currentPlan = getPlan(subscription);
+
+  if (!currentPlan) {
+    throw new Error('The current Stripe price is not one of the three plans.');
+  }
+
+  if (currentPlan === plan) {
+    return refuse('You are already on this plan.');
+  }
+
+  const scheduleId = getScheduleId(subscription);
+
+  if (scheduleId) {
+    if (await getNextPlan(stripe, subscription)) {
+      return refuse(
+        'A plan change is already waiting. Keep your current plan first, then choose again.'
+      );
+    }
+
+    // Left over from a change that has already happened.
+    await stripe.subscriptionSchedules.release(scheduleId);
+  }
+
+  return { ok: true as const, stripe, profileRef, subscription, currentPlan };
+}
+
 /**
- * Opens Stripe's page for one plan change. Nothing changes until the person
- * confirms there. Stripe shows the amount, takes the payment, and handles
- * refused cards and bank security checks.
+ * Opens Stripe's page for moving to a longer plan. Nothing changes until the
+ * person confirms there. Stripe shows the amount, takes the payment, and
+ * handles refused cards and bank security checks.
  */
 export async function startPlanChange(
   idToken: string,
@@ -132,75 +171,144 @@ export async function startPlanChange(
       return { ok: false, message: 'Please choose a plan from the list.' };
     }
 
-    const { stripe, subscription } = await getOwnSubscription(idToken);
+    const prepared = await preparePlanChange(idToken, plan);
 
-    if (
-      !subscription ||
-      !['active', 'trialing'].includes(subscription.status)
-    ) {
-      return {
-        ok: false,
-        message:
-          'We could not find an active paid plan for this account. Please contact support if you think this is wrong.',
-      };
-    }
+    if (!prepared.ok) return prepared;
 
-    if (subscription.cancel_at_period_end) {
-      return {
-        ok: false,
-        message:
-          'Your plan is set to cancel. You can choose a new plan when it ends.',
-      };
-    }
-
-    if (getScheduleId(subscription)) {
-      return {
-        ok: false,
-        message:
-          'A plan change is already waiting. Keep your current plan first, then choose again.',
-      };
-    }
-
-    if (getPlan(subscription) === plan) {
-      return { ok: false, message: 'You are already on this plan.' };
-    }
-
+    const { stripe, subscription, currentPlan } = prepared;
     const item = subscription.items.data[0];
     const price = getPriceIds()[plan];
 
-    if (!item || !price) {
-      throw new Error(`No subscription item or price for the ${plan} plan.`);
+    // Stripe's page would charge for a shorter plan today.
+    if (!isLongerPlan(currentPlan, plan)) {
+      return {
+        ok: false,
+        message: 'Please refresh this page, then choose the plan again.',
+      };
+    }
+
+    if (!price) {
+      throw new Error(`Missing Stripe price ID for the ${plan} plan.`);
     }
 
     const origin = (await headers()).get('origin') || SITE;
-    const session = await stripe.billingPortal.sessions.create(
-      {
-        customer:
-          typeof subscription.customer === 'string'
-            ? subscription.customer
-            : subscription.customer.id,
-        configuration: await getPortalConfiguration(stripe),
-        return_url: `${origin}/dashboard?tab=subscription`,
-        flow_data: {
-          type: 'subscription_update_confirm',
-          subscription_update_confirm: {
-            subscription: subscription.id,
-            items: [{ id: item.id, price, quantity: 1 }],
-          },
-          after_completion: {
-            type: 'redirect',
-            redirect: {
-              return_url: `${origin}/dashboard?tab=subscription&plan=changed`,
-            },
+    const session = await stripe.billingPortal.sessions.create({
+      customer:
+        typeof subscription.customer === 'string'
+          ? subscription.customer
+          : subscription.customer.id,
+      configuration: await getPortalConfiguration(stripe),
+      return_url: `${origin}/dashboard?tab=subscription`,
+      flow_data: {
+        type: 'subscription_update_confirm',
+        subscription_update_confirm: {
+          subscription: subscription.id,
+          items: [{ id: item.id, price, quantity: 1 }],
+        },
+        after_completion: {
+          type: 'redirect',
+          redirect: {
+            return_url: `${origin}/dashboard?tab=subscription&plan=changed`,
           },
         },
       },
-      PORTAL_OPTIONS
-    );
+    });
 
     return { ok: true, url: session.url };
   } catch (error) {
     console.error('[subscription] Plan change could not start:', error);
+    return { ok: false, message: TRY_AGAIN };
+  }
+}
+
+function getId(value: string | { id: string } | null | undefined) {
+  return typeof value === 'string' ? value : value?.id;
+}
+
+/**
+ * Books a shorter plan for the day the current one ends. Nothing is charged
+ * today, and the person keeps all the time they paid for.
+ */
+export async function scheduleShorterPlan(
+  idToken: string,
+  plan: string
+): Promise<ActionResult> {
+  try {
+    if (!isPlanId(plan)) {
+      return { ok: false, message: 'Please choose a plan from the list.' };
+    }
+
+    const prepared = await preparePlanChange(idToken, plan);
+
+    if (!prepared.ok) return prepared;
+
+    const { stripe, profileRef, subscription, currentPlan } = prepared;
+    const price = getPriceIds()[plan];
+
+    if (isLongerPlan(currentPlan, plan)) {
+      return {
+        ok: false,
+        message: 'Please refresh this page, then choose the plan again.',
+      };
+    }
+
+    if (!price) {
+      throw new Error(`Missing Stripe price ID for the ${plan} plan.`);
+    }
+
+    // Starts as an exact copy of the current plan and its end date.
+    const schedule = await stripe.subscriptionSchedules.create({
+      from_subscription: subscription.id,
+    });
+
+    try {
+      const [current] = schedule.phases;
+      const discounts = current.discounts?.map((item) =>
+        item.discount
+          ? { discount: getId(item.discount) }
+          : item.coupon
+            ? { coupon: getId(item.coupon) }
+            : { promotion_code: getId(item.promotion_code) }
+      );
+      // A discount that is still running continues on the new plan.
+      const keptDiscounts = discounts?.length ? { discounts } : {};
+
+      await stripe.subscriptionSchedules.update(schedule.id, {
+        end_behavior: 'release',
+        proration_behavior: 'none',
+        phases: [
+          {
+            start_date: current.start_date,
+            end_date: current.end_date,
+            items: current.items.map((item) => ({
+              price: getId(item.price),
+              quantity: item.quantity ?? 1,
+            })),
+            proration_behavior: 'none',
+            ...keptDiscounts,
+          },
+          {
+            items: [{ price, quantity: 1 }],
+            iterations: 1,
+            proration_behavior: 'none',
+            ...keptDiscounts,
+          },
+        ],
+      });
+    } catch (error) {
+      // Never leave a half-made change on someone's plan.
+      await stripe.subscriptionSchedules.release(schedule.id);
+      throw error;
+    }
+
+    await profileRef.set(
+      { subscriptionNextPlan: plan, updatedAt: new Date().toISOString() },
+      { merge: true }
+    );
+
+    return { ok: true };
+  } catch (error) {
+    console.error('[subscription] Shorter plan could not be booked:', error);
     return { ok: false, message: TRY_AGAIN };
   }
 }

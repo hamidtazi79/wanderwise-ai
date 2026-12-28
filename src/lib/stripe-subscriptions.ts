@@ -58,7 +58,7 @@ export function getScheduleId(subscription: Stripe.Subscription) {
 }
 
 /** The plan that will start when the current one ends, if a change is waiting. */
-async function getNextPlan(
+export async function getNextPlan(
   stripe: Stripe,
   subscription: Stripe.Subscription
 ): Promise<PlanId | null> {

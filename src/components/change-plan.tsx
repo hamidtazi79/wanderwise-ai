@@ -7,11 +7,22 @@ import { Loader2 } from 'lucide-react';
 
 import {
   keepCurrentPlan,
+  scheduleShorterPlan,
   startPlanChange,
 } from '@/app/dashboard/plan-actions';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { isLongerPlan, isPlanId, PLANS } from '@/lib/plans';
+import { isLongerPlan, isPlanId, PLANS, type PlanId } from '@/lib/plans';
 
 type ChangePlanProps = {
   user: User;
@@ -28,6 +39,7 @@ export default function ChangePlan({
 }: ChangePlanProps) {
   const { toast } = useToast();
   const [working, setWorking] = useState<string | null>(null);
+  const [shorterPlan, setShorterPlan] = useState<PlanId | null>(null);
 
   if (!isPlanId(currentPlan)) return null;
 
@@ -53,6 +65,28 @@ export default function ChangePlan({
       showProblem(result.message);
     } catch (error) {
       console.error('Plan change failed:', error);
+      showProblem('Please check your connection and try again.');
+    }
+
+    setWorking(null);
+  };
+
+  const handleShorter = async (plan: PlanId) => {
+    setWorking(plan);
+
+    try {
+      const result = await scheduleShorterPlan(await user.getIdToken(), plan);
+
+      if (result.ok) {
+        toast({
+          title: 'Plan change booked',
+          description: 'You keep your current plan until it ends.',
+        });
+      } else {
+        showProblem(result.message);
+      }
+    } catch (error) {
+      console.error('Booking the shorter plan failed:', error);
       showProblem('Please check your connection and try again.');
     }
 
@@ -107,12 +141,13 @@ export default function ChangePlan({
     );
   }
 
+  const shorter = PLANS.find(({ id }) => id === shorterPlan);
+
   return (
     <section>
       <h3 className="font-semibold">Change your plan</h3>
       <p className="mt-1 text-sm leading-6 text-muted-foreground">
-        The next page is run by Stripe. It shows the exact amount, and nothing
-        changes until you confirm there.
+        You will see the details first. Nothing changes until you confirm.
       </p>
 
       <ul className="mt-4 divide-y rounded-lg border">
@@ -138,7 +173,11 @@ export default function ChangePlan({
             <Button
               variant="outline"
               className="min-h-11 shrink-0"
-              onClick={() => handleChange(plan.id)}
+              onClick={() =>
+                isLongerPlan(currentPlan, plan.id)
+                  ? handleChange(plan.id)
+                  : setShorterPlan(plan.id)
+              }
               disabled={working !== null}
             >
               {working === plan.id && (
@@ -149,6 +188,31 @@ export default function ChangePlan({
           </li>
         ))}
       </ul>
+
+      {shorter && (
+        <AlertDialog
+          open
+          onOpenChange={(open) => !open && setShorterPlan(null)}
+        >
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Change to {shorter.label}?</AlertDialogTitle>
+              <AlertDialogDescription>
+                There is nothing to pay today. Your {currentPlan} plan continues
+                until {endDate ?? 'the end of the time you paid for'}. Then you
+                pay {shorter.price} {shorter.period}, or about the same in your
+                own currency. You can undo this until that day.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Go back</AlertDialogCancel>
+              <AlertDialogAction onClick={() => handleShorter(shorter.id)}>
+                Change to {shorter.label.toLowerCase()}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      )}
     </section>
   );
 }
