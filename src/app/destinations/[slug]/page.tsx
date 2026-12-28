@@ -6,6 +6,12 @@ import { MapPin, Sparkles, Plane } from 'lucide-react';
 import { destinations, DestinationSlug } from '@/lib/destinations';
 import { pageMetadata } from '@/lib/site';
 
+/** Our full guides, shown on the matching destination page. */
+const GUIDES: Record<string, string> = {
+  london: '3-day-london-itinerary-what-to-see-eat-and-do',
+  paris: 'paris-france-the-ultimate-cultural-getaway',
+};
+
 type Props = {
   params: {
     slug: string;
@@ -125,20 +131,20 @@ export default function DestinationPage({ params }: Props) {
           ))}
         </div>
 
-        {params.slug === 'london' && (
+        {GUIDES[params.slug] && (
           <Link
-            href="/blog/3-day-london-itinerary-what-to-see-eat-and-do"
+            href={`/blog/${GUIDES[params.slug]}`}
             className="mt-12 block rounded-3xl border border-sky-500/40 bg-slate-900/60 p-8 transition hover:border-sky-400"
           >
             <h2 className="text-2xl font-bold">
-              Read our 3 day London itinerary
+              Read our 3 day {destination.name} itinerary
             </h2>
             <p className="mt-3 text-slate-300">
               A day-by-day plan with ticket prices, transport costs, what to
               book first and ideas for rainy days.
             </p>
             <span className="mt-4 inline-block font-semibold text-sky-300">
-              Open the London guide
+              Open the {destination.name} guide
             </span>
           </Link>
         )}

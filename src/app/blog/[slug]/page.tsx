@@ -74,37 +74,121 @@ export const blogPosts = [
   {
     id: 4,
     slug: 'paris-france-the-ultimate-cultural-getaway',
-    title: 'Paris, France: The Ultimate Cultural Getaway',
+    title: '3 Day Paris Itinerary: What to See, Book, and Skip',
     author: 'Wanderwise AI',
     date: 'June 15, 2024',
+    updated: 'December 28, 2026',
     imageId: 'blog-post-4',
     imageHint: 'paris france',
     excerpt:
-      'Explore the romance, art, and history of Paris. From the Louvre to charming Montmartre, this guide covers the must-see cultural hotspots.',
+      'A 3 day Paris itinerary for first-time visitors: what to see each day, what to book, which museums close when, real costs and how to get around.',
     content: `
-<h2>A Timeless Affair with Art, History, and Romance</h2>
-<p>Paris is not just a city; it's an experience. Every cobblestone street, every ornate bridge, and every quaint café tells a story. Whether you're an art aficionado, a history buff, or a hopeless romantic, the City of Light has something to enchant you.</p>
+<p>Three days is enough for the big sights of Paris if you plan around two things: which museums are closed on which day, and what you need to book. This plan groups everything by area, so you spend your time in Paris and not on the metro.</p>
 
-<h2>Must-Visit Cultural Institutions</h2>
+<p><em>We checked the prices and opening times below on 28 December 2026, using official sources where we could. Prices are for 2027 where they were already published. They change often, so follow the links before you book.</em></p>
+
+<h2>The plan at a glance</h2>
 <ul>
-  <li><strong>The Louvre Museum:</strong> Home to masterpieces like the Mona Lisa and the Venus de Milo. <strong>Tip:</strong> Buy tickets online in advance to avoid long queues and consider a guided tour to navigate its vast collection.</li>
-  <li><strong>Musée d'Orsay:</strong> Housed in a former railway station, this museum boasts an unparalleled collection of Impressionist and Post-Impressionist art from masters like Monet, Manet, and Van Gogh.</li>
-  <li><strong>Centre Pompidou:</strong> A hub of modern and contemporary art, recognizable by its "inside-out" architecture. The rooftop offers panoramic views of the city.</li>
+  <li><strong>Day 1:</strong> Notre-Dame, Sainte-Chapelle, the Latin Quarter, Luxembourg Gardens and the Marais</li>
+  <li><strong>Day 2:</strong> the Louvre, Tuileries Garden, the Champs-Élysées and the Arc de Triomphe</li>
+  <li><strong>Day 3:</strong> Montmartre, Musée d’Orsay and the Eiffel Tower</li>
 </ul>
 
-<h2>Historical Hotspots</h2>
+<h2>Which day should you do first?</h2>
+<p>The two most famous museums close on different days, so check this before you fix your plan:</p>
 <ul>
-  <li><strong>Notre-Dame Cathedral:</strong> A masterpiece of French Gothic architecture. While still under restoration, its exterior and the surrounding area are a sight to behold.</li>
-  <li><strong>Sainte-Chapelle:</strong> Witness the breathtaking beauty of 1,113 stained-glass windows depicting biblical scenes in this stunning Gothic chapel.</li>
-  <li><strong>Montmartre & Sacré-Cœur:</strong> Wander the artistic neighborhood of Montmartre, where Picasso and Dalí once lived. Climb the steps to the Sacré-Cœur Basilica for one of the best views of Paris.</li>
+  <li><strong>The Louvre</strong> is closed on Tuesdays. It stays open until 9pm on Wednesdays and Fridays.</li>
+  <li><strong>Musée d’Orsay</strong> is closed on Mondays. It stays open until 9.45pm on Thursdays.</li>
+</ul>
+<table>
+  <thead><tr><th>Your trip</th><th>Best order</th></tr></thead>
+  <tbody>
+    <tr><td>Tuesday to Thursday</td><td>Day 1, Day 2, Day 3. You get both late openings.</td></tr>
+    <tr><td>Friday to Sunday</td><td>Day 2, Day 1, Day 3. The Louvre is open late on Friday.</td></tr>
+    <tr><td>Saturday to Monday</td><td>Day 3, Day 1, Day 2. Orsay is closed on Monday.</td></tr>
+  </tbody>
+</table>
+
+<h2>What to book before you go</h2>
+<ul>
+  <li><strong>The Louvre:</strong> book a time on the <a href="https://www.louvre.fr/en/visit/hours-admission" target="_blank" rel="noopener noreferrer">official website</a>. Until 4 January 2027, almost every visitor must have a booking.</li>
+  <li><strong>Eiffel Tower:</strong> book on the <a href="https://www.toureiffel.paris/en/rates-opening-times" target="_blank" rel="noopener noreferrer">official website</a>. The top floor is due to be closed from 4 January to 5 February 2027, but you can still go to the second floor.</li>
+  <li><strong>Sainte-Chapelle and Musée d’Orsay:</strong> choose a time online before you go.</li>
+  <li><strong>Notre-Dame:</strong> entry is free. You can reserve a free time on the <a href="https://www.notredamedeparis.fr/en/" target="_blank" rel="noopener noreferrer">cathedral’s website</a>, usually up to two days before. You can also queue without one.</li>
+</ul>
+<p><strong>Coming from outside the EU?</strong> Border officers may take your photo and fingerprints the first time you enter. A new online travel permit called ETIAS is planned for between April and June 2027. It hasn’t started yet, so don’t pay any website for one now. Check the <a href="https://travel-europe.europa.eu/etias_en" target="_blank" rel="noopener noreferrer">official EU website</a> before you travel.</p>
+
+<h2>Day 1: Notre-Dame, the Latin Quarter and the Marais</h2>
+<h3>Morning: Notre-Dame and Sainte-Chapelle</h3>
+<p>Start at Notre-Dame as early as you can. The cathedral reopened in December 2024 after the fire of 2019, and you can go inside again. It opens at about 8am on weekdays and 8.15am at weekends. Climbing the towers is separate, costs €16 and must be booked online.</p>
+<p>Then walk five minutes to <a href="https://www.sainte-chapelle.fr/en" target="_blank" rel="noopener noreferrer">Sainte-Chapelle</a>, a small chapel with walls of coloured glass. It looks best when the sun is out. Everyone goes through a security check, so arrive early for your time.</p>
+<h3>Afternoon: Latin Quarter and Luxembourg Gardens</h3>
+<p>Cross the river to the Latin Quarter for lunch. Walk past the Panthéon to Luxembourg Gardens, where you can sit by the pond like people who live here do. The gardens are free.</p>
+<h3>Evening: the Marais</h3>
+<p>Take the metro to the Marais for narrow streets, small shops and dinner. Place des Vosges, one of the oldest squares in Paris, is a lovely place to start.</p>
+
+<h2>Day 2: The Louvre and the Champs-Élysées</h2>
+<h3>Morning: the Louvre</h3>
+<p>Book the first time of the day, at 9am, and allow about three hours. The museum is far too big to see in one visit, so choose a few things. The Mona Lisa, the Venus de Milo and the Winged Victory of Samothrace are in the same part of the museum, so many people see those first.</p>
+<p>Staff strikes sometimes close the Louvre or make it open late. Check its website on the morning of your visit.</p>
+<h3>Afternoon: Tuileries Garden to the Arc de Triomphe</h3>
+<p>Walk through the Tuileries Garden to Place de la Concorde, then up the Champs-Élysées. It’s about 3.5 km from the Louvre to the Arc de Triomphe, and metro line 1 follows the same route if you get tired.</p>
+<p>If you’d like the view, climb the <a href="https://www.paris-arc-de-triomphe.fr/en" target="_blank" rel="noopener noreferrer">Arc de Triomphe</a>. In 2026 a ticket cost €16 or €22 depending on the season. Use the tunnel under the road to reach it, and never cross the traffic.</p>
+<h3>Evening: a boat on the Seine</h3>
+<p>A river cruise is an easy way to rest your feet and see the city lit up at night. Several companies leave from near Pont de l’Alma and the Eiffel Tower.</p>
+
+<h2>Day 3: Montmartre, Orsay and the Eiffel Tower</h2>
+<h3>Morning: Montmartre</h3>
+<p>Go to Sacré-Cœur before 10am, when the streets are still quiet. The church is free and opens at 6.30am. The view from the steps is one of the best in Paris, and it’s free too. Then walk through the small streets around Place du Tertre.</p>
+<h3>Afternoon: Musée d’Orsay</h3>
+<p>Take metro line 12 straight from Abbesses to Solférino, close to the <a href="https://www.musee-orsay.fr/en/visit" target="_blank" rel="noopener noreferrer">Musée d’Orsay</a>. This old railway station holds famous paintings by Monet, Renoir, Degas and Van Gogh. It’s smaller than the Louvre, and two hours is enough for most people. Last entry is at 5pm, or 9pm on Thursdays.</p>
+<h3>Evening: the Eiffel Tower</h3>
+<p>Take RER line C from Musée d’Orsay to Champ de Mars Tour Eiffel, or walk beside the river for about 35 minutes. Book a time close to sunset if you can. After dark, the tower sparkles for a few minutes at the start of every hour. The best free view is from Trocadéro, across the river.</p>
+
+<h2>How much does it cost?</h2>
+<p>Some places charge more if you aren’t a citizen or resident of a country in the European Economic Area (EEA). Most visitors from the UK and the United States pay the higher price. These are prices for one adult, without your hotel, flights or food:</p>
+<table>
+  <thead><tr><th>What</th><th>EEA</th><th>Others</th></tr></thead>
+  <tbody>
+    <tr><td>The Louvre</td><td>€22.00</td><td>€32.00</td></tr>
+    <tr><td>Sainte-Chapelle</td><td>€16.00</td><td>€22.00</td></tr>
+    <tr><td>Musée d’Orsay</td><td>€16.00</td><td>€16.00</td></tr>
+    <tr><td>Eiffel Tower, second floor by lift, from 11 January 2027</td><td>€24.10</td><td>€24.10</td></tr>
+    <tr><td>About 8 metro tickets</td><td>€20.80</td><td>€20.80</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>€98.90</strong></td><td><strong>€114.90</strong></td></tr>
+  </tbody>
+</table>
+<p>The lift to the top of the Eiffel Tower costs €37.70 from 11 January 2027. The stairs to the second floor cost €15.20.</p>
+<p><strong>On a tight budget?</strong> Notre-Dame, Sacré-Cœur, Luxembourg Gardens, the Tuileries and the view from Trocadéro are all free. Children under 18 get into the Louvre and Orsay for free. So do people under 26 who live in the EEA.</p>
+
+<h2>Getting around Paris</h2>
+<ul>
+  <li><strong>Metro:</strong> one ticket costs €2.60 from 1 January 2027.</li>
+  <li><strong>Bus and tram:</strong> €2.10 a ticket.</li>
+  <li><strong>How to buy:</strong> put tickets on your phone, or on a plastic Navigo Easy card that costs €2. Each traveller needs their own.</li>
+  <li><strong>Day ticket:</strong> Navigo Jour costs €12.60, so it’s only cheaper if you take five or more metro trips in a day. It doesn’t cover the airports.</li>
+  <li><strong>From the airport:</strong> a train or metro ticket from Charles de Gaulle or Orly costs €14.90.</li>
 </ul>
 
-<h2>Top Travel Tips</h2>
+<h2>What if it rains?</h2>
 <ul>
-  <li><strong>Use the Métro:</strong> The Paris Métro is efficient and covers the entire city. Buy a carnet (a pack of 10 tickets) or a Navigo pass for longer stays.</li>
-  <li><strong>Indulge in Pâtisseries:</strong> Don't leave without trying a croissant from a local boulangerie, macarons from Ladurée or Pierre Hermé, and a classic crème brûlée.</li>
-  <li><strong>Enjoy a Seine River Cruise:</strong> See the city's iconic landmarks from a different perspective, especially magical at night when the city is illuminated.</li>
+  <li><strong>Day 1:</strong> swap Luxembourg Gardens for the Musée Carnavalet in the Marais. It tells the story of Paris, and the main collection is free.</li>
+  <li><strong>Day 2:</strong> stay longer in the Louvre, then explore the covered shopping passages nearby, such as Galerie Vivienne.</li>
+  <li><strong>Day 3:</strong> go to Orsay first and save Montmartre for when it’s dry.</li>
 </ul>
+
+<h2>Where to stay</h2>
+<p>For a first visit, the Marais, the Latin Quarter and Saint-Germain are central and good for walking. Areas further out, such as the 11th and 12th arrondissements, often cost less and still have good metro links. See our guide to the <a href="/blog/best-hotels-in-paris">best areas and hotels in Paris</a>.</p>
+
+<h2>Common questions</h2>
+<h3>Are three days enough for Paris?</h3>
+<p>Yes, for the main sights. With a fourth day, visit the Palace of Versailles, which is closed on Mondays.</p>
+<h3>Is the Centre Pompidou open?</h3>
+<p>No. The building is closed for major works until 2030.</p>
+<h3>What should I skip if I’m short of time?</h3>
+<p>Choose either the Louvre or Musée d’Orsay, not both. If you love paintings and don’t like crowds, choose Orsay.</p>
+<h3>Can I change this plan?</h3>
+<p>Of course. You can <a href="/itinerary-builder?destination=Paris">make your own Paris itinerary</a> with Wanderwise AI for your dates, budget and interests, then move or replace any activity.</p>
 `,
   },
   {

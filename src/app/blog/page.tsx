@@ -56,13 +56,14 @@ const blogPosts = [
   {
     id: 4,
     slug: 'paris-france-the-ultimate-cultural-getaway',
-    title: 'Paris, France: The Ultimate Cultural Getaway',
+    title: '3 Day Paris Itinerary: What to See, Book, and Skip',
     author: 'Wanderwise AI',
     date: 'June 15, 2024',
+    updated: 'December 28, 2026',
     imageId: 'blog-post-4',
     imageHint: 'paris france',
     excerpt:
-      'Explore the romance, art, and history of Paris. From the Louvre to charming Montmartre, this guide covers the must-see cultural hotspots.',
+      'A 3 day Paris itinerary for first-time visitors: what to see each day, what to book, which museums close when, real costs and how to get around.',
   },
   {
     id: 5,
