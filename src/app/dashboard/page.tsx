@@ -57,8 +57,10 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format, addMonths, addYears } from 'date-fns';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import ChangePlan from '@/components/change-plan';
 import { cancelMySubscription } from './actions';
+import { refreshMySubscription } from './plan-actions';
 import { getDestinationImage } from '@/lib/getDestinationImage';
 
 
@@ -200,6 +202,22 @@ function SubscriptionTab() {
   }, [user, firestore]);
 
   const { data: userProfile, isLoading } = useDoc(userProfileRef);
+
+  // Stripe's page brings people back here. Its message can arrive a little
+  // later, so the newest plan is read straight away.
+  useEffect(() => {
+    if (!user) return;
+
+    user.getIdToken().then(refreshMySubscription).catch(console.error);
+
+    if (new URLSearchParams(window.location.search).get('plan') === 'changed') {
+      window.history.replaceState(null, '', '/dashboard?tab=subscription');
+      toast({
+        title: 'Plan change confirmed',
+        description: 'Your plan details are below.',
+      });
+    }
+  }, [user, toast]);
 
   const planName = userProfile?.subscriptionStatus || 'free';
   const isSubscribed = planName !== 'free';
@@ -351,6 +369,15 @@ function SubscriptionTab() {
             Could not load subscription details.
           </p>
         )}
+
+        {user && isSubscribed && !isCancellationScheduled && (
+          <ChangePlan
+            user={user}
+            currentPlan={planName}
+            nextPlan={userProfile?.subscriptionNextPlan}
+            periodEnd={userProfile?.subscriptionCurrentPeriodEnd}
+          />
+        )}
       </CardContent>
 
       <CardFooter className="border-t pt-6">
@@ -359,7 +386,7 @@ function SubscriptionTab() {
             <p className="mb-4 text-sm text-muted-foreground">
               {isCancellationScheduled
                 ? 'Your subscription is already scheduled to cancel at the end of the current billing period.'
-                : 'Need to make changes to your plan?'}
+                : 'Want to stop your subscription?'}
             </p>
 
             {isCancellationScheduled ? (
@@ -369,7 +396,7 @@ function SubscriptionTab() {
             ) : (
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button variant="outline">Manage Subscription</Button>
+                  <Button variant="outline">Cancel subscription</Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
@@ -622,6 +649,13 @@ function OverviewTab({
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('overview');
+
+  // Lets a link, such as the one back from Stripe, open the Billing tab.
+  useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get('tab');
+
+    if (tab === 'subscription') setActiveTab(tab);
+  }, []);
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-12 md:px-6">

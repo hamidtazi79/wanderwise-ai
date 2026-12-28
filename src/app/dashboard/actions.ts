@@ -3,6 +3,7 @@
 import Stripe from 'stripe';
 
 import { getAdminDb, verifyUser } from '@/lib/firebase-admin';
+import { getScheduleId } from '@/lib/stripe-subscriptions';
 
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 
@@ -27,6 +28,20 @@ type CancelResult = {
   message: string;
 };
 
+async function cancelAtPeriodEnd(stripe: Stripe, subscriptionId: string) {
+  const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+  const scheduleId = getScheduleId(subscription);
+
+  // Stripe refuses to cancel while a change to a shorter plan is waiting.
+  if (scheduleId) {
+    await stripe.subscriptionSchedules.release(scheduleId);
+  }
+
+  return stripe.subscriptions.update(subscriptionId, {
+    cancel_at_period_end: true,
+  });
+}
+
 async function cancelInStripe(params: {
   subscriptionId?: string | null;
   email?: string | null;
@@ -39,11 +54,9 @@ async function cancelInStripe(params: {
 
     // First try direct subscription ID
     if (foundSubscriptionId) {
-      const updatedSubscription = await stripe.subscriptions.update(
-        foundSubscriptionId,
-        {
-          cancel_at_period_end: true,
-        }
+      const updatedSubscription = await cancelAtPeriodEnd(
+        stripe,
+        foundSubscriptionId
       );
 
       return {
@@ -101,11 +114,9 @@ async function cancelInStripe(params: {
 
       foundSubscriptionId = activeSubscription.id;
 
-      const updatedSubscription = await stripe.subscriptions.update(
-        foundSubscriptionId,
-        {
-          cancel_at_period_end: true,
-        }
+      const updatedSubscription = await cancelAtPeriodEnd(
+        stripe,
+        foundSubscriptionId
       );
 
       return {
@@ -170,6 +181,7 @@ export async function cancelMySubscription(
           stripeCustomerId: result.customerId,
           subscriptionCancelAtPeriodEnd: result.cancelAtPeriodEnd,
           subscriptionCurrentPeriodEnd: result.currentPeriodEnd,
+          subscriptionNextPlan: null,
           updatedAt: new Date().toISOString(),
         },
         { merge: true }

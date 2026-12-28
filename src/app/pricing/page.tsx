@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 
+import { PLANS } from '@/lib/plans';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -59,25 +60,29 @@ type ComparisonFeature = {
   premium: ComparisonValue;
 };
 
+function getPrice(plan: BillingCycle) {
+  return PLANS.find(({ id }) => id === plan)?.price ?? '';
+}
+
 const plans: Record<BillingCycle, Plan> = {
   weekly: {
     id: 'weekly',
     label: 'Weekly',
-    price: '$3.99',
+    price: getPrice('weekly'),
     period: '/ week',
     note: 'Best for one short trip',
   },
   monthly: {
     id: 'monthly',
     label: 'Monthly',
-    price: '$9.99',
+    price: getPrice('monthly'),
     period: '/ month',
     note: 'Best for active planners',
   },
   yearly: {
     id: 'yearly',
     label: 'Yearly',
-    price: '$47.99',
+    price: getPrice('yearly'),
     period: '/ year',
     note: 'Best value for frequent travelers',
     savings: 'Save 60%',
@@ -207,12 +212,12 @@ const faqItems = [
   {
     question: 'Can I cancel my Premium subscription?',
     answer:
-      'Yes. Open your dashboard, choose Billing, then Manage Subscription. You keep Premium until the end of the period you have paid for.',
+      'Yes. Open your dashboard, choose Billing, then Cancel subscription. You keep Premium until the end of the period you have paid for.',
   },
   {
     question: 'Can I change from weekly to monthly or yearly?',
     answer:
-      'Not automatically yet. You can cancel your current plan and choose a new one when it ends.',
+      'Yes. Open your dashboard and choose Billing. A longer plan starts straight away, and you pay the price minus the days you have not used. A shorter plan starts when your current one ends.',
   },
   {
     question: 'Does Premium work on mobile?',
@@ -564,12 +569,14 @@ function PricingContent() {
               <CardFooter className="border-t bg-sky-50 p-6 sm:px-8">
                 {isSubscribed ? (
                   <Button
+                    asChild
                     variant="outline"
                     size="lg"
                     className="w-full"
-                    disabled
                   >
-                    Your Current Plan
+                    <Link href="/dashboard?tab=subscription">
+                      Manage your plan
+                    </Link>
                   </Button>
                 ) : (
                   <Button
