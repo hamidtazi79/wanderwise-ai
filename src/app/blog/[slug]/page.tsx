@@ -69,9 +69,9 @@ export const blogPosts = [
 <p>The easiest way to see both is a taxi that waits for you. Expect about 200 to 400 dirhams for the whole car, there and back. Agree the full price before you get in.</p>
 <h3>Afternoon: the cliff tombs and Café Hafa</h3>
 <p>Back in the city, go to the Marshan area, a short walk from the Kasbah. Here you’ll find rock tombs cut into the cliff by people who lived in Tangier in Phoenician and Roman times. There are 98 in total. It’s free, and local families sit here to look at the sea. Watch your step, because the holes are open and there’s no fence around them.</p>
-<figure class="not-prose my-8 mx-auto max-w-sm">
-  <img src="/blog/tangier-rock-tombs.jpg" alt="Ancient tombs cut into the rock above the white houses of Tangier" width="960" height="1200" loading="lazy" class="w-full rounded-lg" />
-  <figcaption class="mt-2 text-sm text-muted-foreground">The rock tombs in Marshan, above the old town. Photo: Hamid</figcaption>
+<figure class="not-prose my-8">
+  <img src="/blog/tangier-tombs-close.jpg" alt="Ancient tombs cut into the rock in Marshan, Tangier" width="990" height="412" loading="lazy" class="w-full rounded-lg" />
+  <figcaption class="mt-2 text-sm text-muted-foreground">Some of the rock tombs in Marshan. Photo: Hamid</figcaption>
 </figure>
 <p>Café Hafa is a few minutes away. It opened in 1921, and its terraces go down the hill towards the sea. Order mint tea and stay for the sunset.</p>
 <h3>If you have more time</h3>
@@ -86,6 +86,16 @@ export const blogPosts = [
   <figcaption class="mt-2 text-sm text-muted-foreground">The Grand Stade de Tanger from the plane. Photo: Hamid</figcaption>
 </figure>
 </div>
+
+<h2>Tips from Hamid, who runs Wanderwise</h2>
+<p>These are the places I’d tell a friend to visit in Tangier:</p>
+<ul>
+  <li><strong>The historic medina and the Kasbah:</strong> see them on day 1.</li>
+  <li><strong>The coast and its park:</strong> enjoy the sea views on day 2.</li>
+  <li><strong>The city’s landmarks and squares:</strong> start with Grand Socco.</li>
+</ul>
+<p><strong>What to eat:</strong> I like eating fish in the medina, where there are several restaurants to choose from. Try the fish, the couscous and a tajine.</p>
+<p><strong>The mistake to avoid:</strong> following people who offer help you didn’t ask for. Someone may offer to show you the way and then ask for money. Say “no, thank you” politely, keep walking, and use the map on your phone.</p>
 
 <h2>How much does it cost?</h2>
 <p>These are the main entry prices for one adult visiting from abroad. The total is about £17.</p>
