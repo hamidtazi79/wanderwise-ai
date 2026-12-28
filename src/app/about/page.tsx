@@ -1,7 +1,13 @@
-'use client';
-
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'About Us',
+  description:
+    'Why we built Wanderwise AI, and how it turns hours of travel research into a personal day-by-day plan.',
+  path: '/about',
+});
 
 export default function AboutPage() {
   const aboutImage = PlaceHolderImages.find((img) => img.id === 'about-story');

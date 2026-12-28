@@ -1,5 +1,13 @@
 // src/app/terms/page.tsx
 import Link from "next/link";
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'Terms of Service',
+  description:
+    'The rules for using Wanderwise AI, including subscriptions, payments, and cancellation.',
+  path: '/terms',
+});
 
 export default function TermsPage() {
   const year = new Date().getFullYear();

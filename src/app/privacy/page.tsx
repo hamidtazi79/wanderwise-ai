@@ -1,5 +1,13 @@
 // src/app/privacy/page.tsx
 import Link from "next/link";
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'Privacy Policy',
+  description:
+    'What information Wanderwise AI collects, why we need it, and the choices you have.',
+  path: '/privacy',
+});
 
 export default function PrivacyPage() {
   const year = new Date().getFullYear();

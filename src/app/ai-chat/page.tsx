@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   MessageCircle,
@@ -10,15 +9,14 @@ import {
 } from 'lucide-react';
 
 import { ChatInterface } from './chat-interface';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'AI Travel Chat & Trip Planning Assistant',
   description:
     'Chat with Wanderwise AI to get personalized travel answers, destination ideas, itinerary help, and trip planning recommendations instantly.',
-  alternates: {
-    canonical: '/ai-chat',
-  },
-};
+  path: '/ai-chat',
+});
 
 const chatBenefits = [
   {

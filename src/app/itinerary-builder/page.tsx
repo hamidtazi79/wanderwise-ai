@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import {
@@ -13,18 +12,17 @@ import {
 import { ItineraryForm } from './itinerary-form';
 import ExpediaWidget from '@/components/ExpediaWidget';
 import { Skeleton } from '@/components/ui/skeleton';
+import { pageMetadata } from '@/lib/site';
 
 // Give the AI up to 60 seconds to generate a trip on Vercel.
 export const maxDuration = 60;
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'AI Itinerary Builder & Custom Trip Planner',
   description:
     'Use the Wanderwise AI itinerary builder to create a personalized trip plan in seconds. Build a custom travel itinerary based on your destination, budget, and interests.',
-  alternates: {
-    canonical: '/itinerary-builder',
-  },
-};
+  path: '/itinerary-builder',
+});
 
 function ItineraryFormFallback() {
   return (

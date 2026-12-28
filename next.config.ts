@@ -8,14 +8,37 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  // Sign-up only works on the real address, so send visitors on Vercel's own
-  // addresses to it. Preview copies of other branches are left alone.
-  async redirects() {
-    if (process.env.VERCEL_ENV !== 'production') {
+  // Keeps the test site and other preview copies out of search results.
+  async headers() {
+    if (process.env.VERCEL_ENV !== 'preview') {
       return [];
     }
 
     return [
+      {
+        source: '/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+    ];
+  },
+  // Sign-up only works on the real address, so send visitors on Vercel's own
+  // addresses to it. Preview copies of other branches are left alone.
+  async redirects() {
+    // This page had the same subject as the guide it now leads to.
+    const always = [
+      {
+        source: '/blog/best-hotels-paris',
+        destination: '/blog/best-hotels-in-paris',
+        permanent: true,
+      },
+    ];
+
+    if (process.env.VERCEL_ENV !== 'production') {
+      return always;
+    }
+
+    return [
+      ...always,
       {
         source: '/:path*',
         has: [{ type: 'host', value: '.*\\.vercel\\.app' }],

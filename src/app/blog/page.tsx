@@ -6,53 +6,25 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import type { Metadata } from 'next';
+import { SITE_URL, pageMetadata } from '@/lib/site';
 
-const SITE_URL = 'https://wanderwise.uk';
-
-export const metadata: Metadata = {
-  title: 'Travel Blog, Destination Guides & AI Trip Planning Tips',
+export const metadata = pageMetadata({
+  title: 'Travel Guides & AI Trip Planning Tips',
   description:
-    'Read travel guides, destination inspiration, itinerary ideas, and AI trip planning tips on the Wanderwise AI blog.',
-  alternates: {
-    canonical: '/blog',
-  },
-  keywords: [
-    'travel blog',
-    'destination guides',
-    'AI travel planner blog',
-    'trip planning tips',
-    'itinerary ideas',
-    'travel inspiration',
-    'Wanderwise AI blog',
-  ],
-  openGraph: {
-    title: 'Travel Blog, Destination Guides & AI Trip Planning Tips',
-    description:
-      'Explore destination guides, travel tips, and AI travel planning insights from Wanderwise AI.',
-    url: `${SITE_URL}/blog`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Travel Blog, Destination Guides & AI Trip Planning Tips',
-    description:
-      'Explore destination guides, travel tips, and AI travel planning insights from Wanderwise AI.',
-  },
-};
+    'City guides, sample itineraries, and practical trip planning tips for Paris, London, Rome, Kyoto, Lisbon, Cairo, Morocco, and more.',
+  path: '/blog',
+});
 
 const blogPosts = [
   {
     id: 1,
     slug: 'top-10-hidden-gems-in-southeast-asia',
-    title: 'Top 10 Hidden Gems in Southeast Asia',
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    title: '3 Hidden Gems in Southeast Asia',
+    author: 'Wanderwise AI',
     date: 'June 1, 2024',
     imageId: 'blog-post-1',
     imageHint: 'tropical beach',
@@ -63,8 +35,7 @@ const blogPosts = [
     id: 2,
     slug: 'how-ai-is-revolutionizing-your-travel-planning',
     title: 'How AI is Revolutionizing Your Travel Planning',
-    author: 'John Smith',
-    authorId: 'team-member-2',
+    author: 'Wanderwise AI',
     date: 'May 25, 2024',
     imageId: 'blog-post-2',
     imageHint: 'travel planning',
@@ -75,8 +46,7 @@ const blogPosts = [
     id: 3,
     slug: 'a-foodies-guide-to-street-food-in-mexico-city',
     title: "A Foodie's Guide to Street Food in Mexico City",
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    author: 'Wanderwise AI',
     date: 'May 18, 2024',
     imageId: 'blog-post-3',
     imageHint: 'mexican food',
@@ -87,8 +57,7 @@ const blogPosts = [
     id: 4,
     slug: 'paris-france-the-ultimate-cultural-getaway',
     title: 'Paris, France: The Ultimate Cultural Getaway',
-    author: 'John Smith',
-    authorId: 'team-member-2',
+    author: 'Wanderwise AI',
     date: 'June 15, 2024',
     imageId: 'blog-post-4',
     imageHint: 'paris france',
@@ -99,8 +68,7 @@ const blogPosts = [
     id: 5,
     slug: 'a-journey-through-time-in-rome-italy',
     title: 'A Journey Through Time in Rome, Italy',
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    author: 'Wanderwise AI',
     date: 'June 18, 2024',
     imageId: 'blog-post-5',
     imageHint: 'rome italy',
@@ -111,8 +79,7 @@ const blogPosts = [
     id: 6,
     slug: 'kyoto-japan-a-serene-escape-into-tradition',
     title: 'Kyoto, Japan: A Serene Escape into Tradition',
-    author: 'John Smith',
-    authorId: 'team-member-2',
+    author: 'Wanderwise AI',
     date: 'June 21, 2024',
     imageId: 'blog-post-6',
     imageHint: 'kyoto japan',
@@ -123,8 +90,7 @@ const blogPosts = [
     id: 7,
     slug: 'lisbon-portugal-the-vibrant-coastal-capital',
     title: 'Lisbon, Portugal: The Vibrant Coastal Capital',
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    author: 'Wanderwise AI',
     date: 'June 24, 2024',
     imageId: 'blog-post-7',
     imageHint: 'lisbon portugal',
@@ -135,8 +101,7 @@ const blogPosts = [
     id: 8,
     slug: 'cairo-egypt-gateway-to-ancient-wonders',
     title: 'Cairo, Egypt: Gateway to Ancient Wonders',
-    author: 'John Smith',
-    authorId: 'team-member-2',
+    author: 'Wanderwise AI',
     date: 'June 28, 2024',
     imageId: 'blog-post-8',
     imageHint: 'cairo egypt',
@@ -147,10 +112,9 @@ const blogPosts = [
     id: 9,
     slug: 'best-time-to-visit-morocco-weather-seasons-and-travel-tips',
     title: 'Best Time to Visit Morocco: Weather, Seasons, and Travel Tips',
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    author: 'Wanderwise AI',
     date: 'April 4, 2026',
-    imageId: 'blog-post-1',
+    imageId: 'blog-morocco',
     imageHint: 'morocco desert',
     excerpt:
       'Planning a trip to Morocco? Here is the best time to visit Morocco for cities, desert tours, beaches, and cultural travel, with practical seasonal tips.',
@@ -159,10 +123,9 @@ const blogPosts = [
     id: 10,
     slug: '3-day-london-itinerary-what-to-see-eat-and-do',
     title: '3 Day London Itinerary: What to See, Eat, and Do',
-    author: 'John Smith',
-    authorId: 'team-member-2',
+    author: 'Wanderwise AI',
     date: 'April 4, 2026',
-    imageId: 'blog-post-4',
+    imageId: 'blog-london',
     imageHint: 'london city',
     excerpt:
       'This 3 day London itinerary covers major landmarks, local food spots, walkable neighborhoods, and practical planning tips for a first trip to London.',
@@ -171,8 +134,7 @@ const blogPosts = [
     id: 11,
     slug: 'how-to-plan-a-trip-with-ai-smarter-travel-planning-step-by-step',
     title: 'How to Plan a Trip with AI: Smarter Travel Planning Step by Step',
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    author: 'Wanderwise AI',
     date: 'April 4, 2026',
     imageId: 'blog-post-2',
     imageHint: 'ai travel planning',
@@ -184,7 +146,6 @@ const blogPosts = [
     slug: 'best-hotels-in-paris',
     title: 'Best Hotels in Paris: Where to Stay (Luxury, Budget & Central Areas)',
     author: 'Wanderwise AI',
-    authorId: 'team-member-1',
     date: 'April 6, 2026',
     imageId: 'blog-post-4',
     imageHint: 'paris hotel',
@@ -207,7 +168,7 @@ export default function BlogPage() {
       url: `${SITE_URL}/blog/${post.slug}`,
       datePublished: new Date(post.date).toISOString(),
       author: {
-        '@type': 'Person',
+        '@type': 'Organization',
         name: post.author,
       },
       description: post.excerpt,
@@ -257,9 +218,6 @@ export default function BlogPage() {
 
       <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {blogPosts.map((post) => {
-          const authorImage = PlaceHolderImages.find(
-            (img) => img.id === post.authorId
-          );
           const postImage = PlaceHolderImages.find(
             (img) => img.id === post.imageId
           );
@@ -285,17 +243,9 @@ export default function BlogPage() {
               <CardContent className="flex-1" />
 
               <CardFooter className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <Avatar>
-                    {authorImage && (
-                      <AvatarImage src={authorImage.imageUrl} alt={post.author} />
-                    )}
-                    <AvatarFallback>{post.author.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="font-semibold">{post.author}</p>
-                    <p className="text-sm text-muted-foreground">{post.date}</p>
-                  </div>
+                <div>
+                  <p className="font-semibold">{post.author}</p>
+                  <p className="text-sm text-muted-foreground">{post.date}</p>
                 </div>
 
                 <Button asChild variant="link">

@@ -1,69 +1,85 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+import { ChevronDown } from 'lucide-react';
+import Link from 'next/link';
+
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'Frequently Asked Questions',
+  description:
+    'How Wanderwise AI makes an itinerary, what is free, how to save and edit trips, and how to change or cancel your plan.',
+  path: '/faq',
+});
 
 const faqItems = [
   {
     question: 'What is Wanderwise AI?',
     answer:
-      'Wanderwise AI is an intelligent travel assistant that uses artificial intelligence to help you plan and book your perfect trip. We generate personalized itineraries, offer real-time chat support, and provide smart travel recommendations.',
+      'Wanderwise AI is a travel planner that uses artificial intelligence to make a personalized day-by-day itinerary. It also has a travel chat for your questions. It does not make bookings for you.',
   },
   {
     question: 'How does the itinerary generation work?',
     answer:
-      'You provide us with your destination, travel dates, interests, and budget. Our AI then processes this information to create a detailed, day-by-day itinerary complete with suggested activities, restaurants, and sights.',
+      'You choose a destination, trip length, budget, and interests. The AI then suggests activities for each morning, afternoon, and evening, with estimated prices and hotel areas.',
   },
   {
     question: 'Is the Free Plan really free?',
     answer:
-      'Yes! Our Free Plan allows you to explore our core features, including limited itinerary generation and AI chat access, with no cost. For unlimited access and premium features, you can upgrade to our Subscriber Plan.',
+      'Yes, and you do not need a card. You can generate 2 itineraries, save up to 2 trips, and try the travel chat. Premium removes those limits and adds the trip map, weather, and PDF export.',
   },
   {
     question: 'Can I save my generated itineraries?',
     answer:
-      'Saving itineraries to the cloud is a premium feature available to our subscribers. This allows you to access your travel plans from any device, anytime.',
+      'Yes. Create a free account to save up to 2 trips and open them on any device. Premium members can save as many as they like.',
   },
   {
-    question: 'How accurate is the AI travel assistant?',
+    question: 'Can I change my itinerary?',
     answer:
-      'Our AI is trained on vast amounts of travel data to provide helpful and relevant information. However, details like opening hours or prices can change. We always recommend verifying critical information before you travel.',
+      'Yes. Open a saved trip and choose Edit trip to add, change, move, or remove activities. This is free.',
   },
   {
-    question: 'What happens if I need help during my trip?',
+    question: 'How accurate are the itineraries?',
     answer:
-      'Our AI Chat is available 24/7 to provide instant support for your travel-related questions, whether you need a quick recommendation or help with a booking.',
+      'They are a helpful starting point, but AI can make mistakes, and opening hours and prices change. Always check important details before you travel.',
+  },
+  {
+    question: 'Can I change or cancel my plan?',
+    answer:
+      'Yes. Open your dashboard and choose Billing. If you cancel, you keep Premium until the end of the time you have paid for.',
   },
 ];
 
 export default function FaqPage() {
   return (
-    <div className="container mx-auto max-w-3xl py-12">
+    <div className="container mx-auto max-w-3xl px-4 py-12">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold tracking-tight">
           Frequently Asked Questions
         </h1>
         <p className="mt-2 text-lg text-muted-foreground">
-          Have questions? We have answers. If you can&apos;t find what you&apos;re looking for,
-          feel free to contact our support team.
+          Can&apos;t find your answer?{' '}
+          <Link href="/contact" className="text-primary underline">
+            Contact us
+          </Link>
+          .
         </p>
       </div>
 
-      <div className="mt-12">
-        <Accordion type="single" collapsible className="w-full">
-          {faqItems.map((item, index) => (
-            <AccordionItem key={index} value={`item-${index}`}>
-              <AccordionTrigger className="text-left text-lg">
-                {item.question}
-              </AccordionTrigger>
-              <AccordionContent className="text-base text-muted-foreground">
-                {item.answer}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+      {/* Closed answers stay in the page, so search engines can read them. */}
+      <div className="mt-12 border-t">
+        {faqItems.map((item) => (
+          <details key={item.question} className="group border-b">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-medium [&::-webkit-details-marker]:hidden">
+              {item.question}
+              <ChevronDown
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <p className="pb-5 leading-7 text-muted-foreground">
+              {item.answer}
+            </p>
+          </details>
+        ))}
       </div>
     </div>
   );

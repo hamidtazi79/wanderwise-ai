@@ -1,50 +1,30 @@
 import type { MetadataRoute } from 'next';
+
 import { blogPosts } from '@/app/blog/[slug]/page';
+import { destinations } from '@/lib/destinations';
+import { SITE_URL } from '@/lib/site';
 
-const SITE_URL = 'https://wanderwise.uk';
+const PAGES = [
+  '/',
+  '/itinerary-builder',
+  '/ai-chat',
+  '/pricing',
+  '/blog',
+  '/faq',
+  '/about',
+  '/contact',
+];
 
+/** The pages Google should know about. Dates are only given when they are real. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${SITE_URL}/`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/blog`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/itinerary-builder`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/ai-chat`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/pricing`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
+  return [
+    ...PAGES.map((path) => ({ url: `${SITE_URL}${path}` })),
+    ...Object.keys(destinations).map((slug) => ({
+      url: `${SITE_URL}/destinations/${slug}`,
+    })),
+    ...blogPosts.map((post) => ({
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: new Date(post.date),
+    })),
   ];
-
-  const blogPostRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  }));
-
-  return [...staticRoutes, ...blogPostRoutes];
 }

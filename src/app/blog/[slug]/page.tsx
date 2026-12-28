@@ -1,4 +1,3 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,14 +5,14 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Metadata } from 'next';
+import { SITE_URL, pageMetadata } from '@/lib/site';
 
 export const blogPosts = [
   {
     id: 1,
     slug: 'top-10-hidden-gems-in-southeast-asia',
-    title: 'Top 10 Hidden Gems in Southeast Asia',
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    title: '3 Hidden Gems in Southeast Asia',
+    author: 'Wanderwise AI',
     date: 'June 1, 2024',
     imageId: 'blog-post-1',
     imageHint: 'tropical beach',
@@ -36,8 +35,7 @@ export const blogPosts = [
     id: 2,
     slug: 'how-ai-is-revolutionizing-your-travel-planning',
     title: 'How AI is Revolutionizing Your Travel Planning',
-    author: 'John Smith',
-    authorId: 'team-member-2',
+    author: 'Wanderwise AI',
     date: 'May 25, 2024',
     imageId: 'blog-post-2',
     imageHint: 'travel planning',
@@ -50,15 +48,14 @@ export const blogPosts = [
 <p>Our AI analyzes your interests, budget, and travel style to suggest destinations and activities tailored just for you.</p>
 
 <h2>Effortless Itineraries</h2>
-<p>Say goodbye to hours of research. Wanderwise AI generates detailed, day-by-day plans in seconds, complete with maps and booking links.</p>
+<p>Say goodbye to hours of research. Wanderwise AI generates detailed, day-by-day plans in seconds, with links to each place on Google Maps.</p>
 `,
   },
   {
     id: 3,
     slug: 'a-foodies-guide-to-street-food-in-mexico-city',
     title: "A Foodie's Guide to Street Food in Mexico City",
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    author: 'Wanderwise AI',
     date: 'May 18, 2024',
     imageId: 'blog-post-3',
     imageHint: 'mexican food',
@@ -78,8 +75,7 @@ export const blogPosts = [
     id: 4,
     slug: 'paris-france-the-ultimate-cultural-getaway',
     title: 'Paris, France: The Ultimate Cultural Getaway',
-    author: 'John Smith',
-    authorId: 'team-member-2',
+    author: 'Wanderwise AI',
     date: 'June 15, 2024',
     imageId: 'blog-post-4',
     imageHint: 'paris france',
@@ -115,8 +111,7 @@ export const blogPosts = [
     id: 5,
     slug: 'a-journey-through-time-in-rome-italy',
     title: 'A Journey Through Time in Rome, Italy',
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    author: 'Wanderwise AI',
     date: 'June 18, 2024',
     imageId: 'blog-post-5',
     imageHint: 'rome italy',
@@ -152,8 +147,7 @@ export const blogPosts = [
     id: 6,
     slug: 'kyoto-japan-a-serene-escape-into-tradition',
     title: 'Kyoto, Japan: A Serene Escape into Tradition',
-    author: 'John Smith',
-    authorId: 'team-member-2',
+    author: 'Wanderwise AI',
     date: 'June 21, 2024',
     imageId: 'blog-post-6',
     imageHint: 'kyoto japan',
@@ -189,8 +183,7 @@ export const blogPosts = [
     id: 7,
     slug: 'lisbon-portugal-the-vibrant-coastal-capital',
     title: 'Lisbon, Portugal: The Vibrant Coastal Capital',
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    author: 'Wanderwise AI',
     date: 'June 24, 2024',
     imageId: 'blog-post-7',
     imageHint: 'lisbon portugal',
@@ -226,8 +219,7 @@ export const blogPosts = [
     id: 8,
     slug: 'cairo-egypt-gateway-to-ancient-wonders',
     title: 'Cairo, Egypt: Gateway to Ancient Wonders',
-    author: 'John Smith',
-    authorId: 'team-member-2',
+    author: 'Wanderwise AI',
     date: 'June 28, 2024',
     imageId: 'blog-post-8',
     imageHint: 'cairo egypt',
@@ -263,10 +255,9 @@ export const blogPosts = [
     id: 9,
     slug: 'best-time-to-visit-morocco-weather-seasons-and-travel-tips',
     title: 'Best Time to Visit Morocco: Weather, Seasons, and Travel Tips',
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    author: 'Wanderwise AI',
     date: 'April 4, 2026',
-    imageId: 'blog-post-1',
+    imageId: 'blog-morocco',
     imageHint: 'morocco desert',
     excerpt:
       'Planning a trip to Morocco? Here is the best time to visit Morocco for cities, desert tours, beaches, and cultural travel, with practical seasonal tips.',
@@ -301,10 +292,9 @@ export const blogPosts = [
     id: 10,
     slug: '3-day-london-itinerary-what-to-see-eat-and-do',
     title: '3 Day London Itinerary: What to See, Eat, and Do',
-    author: 'John Smith',
-    authorId: 'team-member-2',
+    author: 'Wanderwise AI',
     date: 'April 4, 2026',
-    imageId: 'blog-post-4',
+    imageId: 'blog-london',
     imageHint: 'london city',
     excerpt:
       'This 3 day London itinerary covers major landmarks, local food spots, walkable neighborhoods, and practical planning tips for a first trip to London.',
@@ -339,8 +329,7 @@ export const blogPosts = [
     id: 11,
     slug: 'how-to-plan-a-trip-with-ai-smarter-travel-planning-step-by-step',
     title: 'How to Plan a Trip with AI: Smarter Travel Planning Step by Step',
-    author: 'Jane Doe',
-    authorId: 'team-member-1',
+    author: 'Wanderwise AI',
     date: 'April 4, 2026',
     imageId: 'blog-post-2',
     imageHint: 'ai travel planning',
@@ -381,7 +370,6 @@ export const blogPosts = [
     slug: 'best-hotels-in-paris',
     title: 'Best Hotels in Paris: Where to Stay (Luxury, Budget & Central Areas)',
     author: 'Wanderwise AI',
-    authorId: 'team-member-1',
     date: 'April 6, 2026',
     imageId: 'blog-post-4',
     imageHint: 'paris hotel',
@@ -425,8 +413,6 @@ type Props = {
   params: { slug: string };
 };
 
-const SITE_URL = 'https://wanderwise.uk';
-
 function stripHtml(html: string) {
   return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 }
@@ -451,46 +437,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const postImage = PlaceHolderImages.find((img) => img.id === post.imageId);
-  const description = post.excerpt || stripHtml(post.content).slice(0, 155);
-  const canonicalUrl = `/blog/${post.slug}`;
 
-  return {
+  return pageMetadata({
     title: post.title,
-    description,
-    keywords: [
-      post.title,
-      'travel blog',
-      'travel guide',
-      'trip planning',
-      'AI travel planner',
-      'Wanderwise AI',
-    ],
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title: post.title,
-      description,
-      url: `${SITE_URL}${canonicalUrl}`,
-      type: 'article',
-      publishedTime: new Date(post.date).toISOString(),
-      authors: [post.author],
-      images: postImage
-        ? [
-            {
-              url: postImage.imageUrl,
-              alt: post.title,
-            },
-          ]
-        : [],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description,
-      images: postImage ? [postImage.imageUrl] : [],
-    },
-  };
+    description: post.excerpt || stripHtml(post.content).slice(0, 155),
+    path: `/blog/${post.slug}`,
+    image: postImage && { url: postImage.imageUrl, alt: post.title },
+    article: { publishedTime: new Date(post.date).toISOString() },
+  });
 }
 
 export default function BlogPostPage({ params }: Props) {
@@ -500,7 +454,6 @@ export default function BlogPostPage({ params }: Props) {
     notFound();
   }
 
-  const authorImage = PlaceHolderImages.find((img) => img.id === post.authorId);
   const postImage = PlaceHolderImages.find((img) => img.id === post.imageId);
 
   const articleSchema = {
@@ -509,8 +462,9 @@ export default function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.excerpt,
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: post.author,
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',
@@ -559,17 +513,9 @@ export default function BlogPostPage({ params }: Props) {
           </h1>
 
           <div className="flex items-center gap-4 text-muted-foreground">
-            <div className="flex items-center gap-3">
-              <Avatar>
-                {authorImage && (
-                  <AvatarImage src={authorImage.imageUrl} alt={post.author} />
-                )}
-                <AvatarFallback>{post.author.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <div>
-                <p className="font-semibold text-foreground">{post.author}</p>
-                <p className="text-sm">{post.date}</p>
-              </div>
+            <div>
+              <p className="font-semibold text-foreground">{post.author}</p>
+              <p className="text-sm">{post.date}</p>
             </div>
           </div>
 

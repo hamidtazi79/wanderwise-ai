@@ -32,7 +32,7 @@ export async function createSubscriptionCheckoutSession(
 ): Promise<{ url: string }> {
   try {
     const h = await headers();
-    const origin = h.get('origin') || 'https://wanderwise.uk';
+    const origin = h.get('origin') || 'https://www.wanderwise.uk';
 
     const priceId = PRICE_IDS[plan];
     if (!priceId) {

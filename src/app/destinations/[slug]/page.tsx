@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { MapPin, Sparkles, Plane } from 'lucide-react';
 
 import { destinations, DestinationSlug } from '@/lib/destinations';
+import { pageMetadata } from '@/lib/site';
 
 type Props = {
   params: {
@@ -20,21 +21,16 @@ export async function generateMetadata({
   if (!destination) {
     return {
       title: 'Destination Not Found',
+      robots: { index: false, follow: false },
     };
   }
 
-  return {
-    title: `${destination.name} Travel Guide & AI Itinerary Planner`,
+  return pageMetadata({
+    title: `${destination.name} Trip Planner: Free AI Itinerary`,
     description: destination.description,
-    alternates: {
-      canonical: `/destinations/${params.slug}`,
-    },
-    openGraph: {
-      title: `${destination.name} Travel Guide`,
-      description: destination.description,
-      images: [destination.image],
-    },
-  };
+    path: `/destinations/${params.slug}`,
+    image: { url: destination.image, alt: destination.name },
+  });
 }
 
 export async function generateStaticParams() {
