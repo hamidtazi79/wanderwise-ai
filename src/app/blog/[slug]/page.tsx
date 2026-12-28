@@ -343,7 +343,7 @@ export const blogPosts = [
 <p>Have an early lunch, then visit <a href="https://www.westminster-abbey.org/visit-us/tickets" target="_blank" rel="noopener noreferrer">Westminster Abbey</a>, where kings and queens have been crowned for almost a thousand years. An adult ticket is £32. The usual last entry is 3.30pm, or earlier on Saturdays, so aim to arrive by 1.30pm and allow about two hours.</p>
 <p>Afterwards, cross the river and walk along the South Bank, past the London Eye and towards Waterloo Bridge. You don’t need a ticket to enjoy this part. The river views are free.</p>
 <h3>Evening: Covent Garden</h3>
-<p>Cross back over Waterloo Bridge to Covent Garden for street performers, shops and dinner. Soho and Chinatown are a short walk away and give you more choice. If you’d like to see a West End show, this is the best evening for it.</p>
+<p>Cross back over Waterloo Bridge to Covent Garden for street performers, shops and dinner. Leicester Square, Soho and Chinatown are a short walk away and give you more choice. If you’d like to see a West End show, this is the best evening for it.</p>
 
 <h2>Day 2: The Tower, Borough Market and the City</h2>
 <h3>Morning: Tower of London and Tower Bridge</h3>
@@ -354,6 +354,10 @@ export const blogPosts = [
 <h3>Afternoon: St Paul’s Cathedral and Sky Garden</h3>
 <p>Walk past Shakespeare’s Globe and Tate Modern, then cross the Millennium Bridge with St Paul’s straight ahead of you. A sightseeing ticket for <a href="https://www.stpauls.co.uk/visits" target="_blank" rel="noopener noreferrer">St Paul’s Cathedral</a> is £27 for an adult, and last entry is at 4pm. If you’d rather save the money, Tate Modern is free.</p>
 <p>Finish at Sky Garden, a glass-roofed garden about 15 minutes’ walk from St Paul’s, with wide views over the city. Free visits run from 10am to 6pm on weekdays and from 11am to 9pm at weekends. In winter, choose a time close to sunset.</p>
+<figure class="not-prose my-8 mx-auto max-w-sm">
+  <img src="/blog/london-sky-garden-from-bank.jpg" alt="A red bus at Bank in the City of London, with the curved Sky Garden building behind" width="960" height="1200" loading="lazy" class="w-full rounded-lg" />
+  <figcaption class="mt-2 text-sm text-muted-foreground">The curved building in the middle is the one with Sky Garden at the top, seen from Bank. Photo: Hamid</figcaption>
+</figure>
 <h3>Evening: Brick Lane and Shoreditch</h3>
 <p>Take a bus or walk to Brick Lane for curry houses, bagel shops and street art. Shoreditch, next door, is good for bars and casual restaurants.</p>
 
@@ -368,6 +372,25 @@ export const blogPosts = [
 <h3>Afternoon: Kensington Gardens and Notting Hill</h3>
 <p>Walk north through Kensington Gardens, past Kensington Palace, to Notting Hill. It takes about 35 minutes without stops. Explore the colourful houses and Portobello Road, then stay in the area for dinner. The full market runs on Friday and Saturday. On a Sunday, most stalls are closed.</p>
 <p><strong>Prefer something louder?</strong> Swap Notting Hill for Camden, with its food stalls, music history and canal walk.</p>
+
+<h2>Tips from Hamid, who runs Wanderwise</h2>
+<p>My favourite places in London are the River Thames, Leicester Square and Oxford Street, because there’s always so much to do.</p>
+<ul>
+  <li><strong>River Thames:</strong> you’ll walk beside it on day 1 and day 2.</li>
+  <li><strong>Leicester Square:</strong> go on the evening of day 1. It’s a short walk from Covent Garden.</li>
+  <li><strong>Oxford Street:</strong> if you like shopping, add it to day 3, after the museums.</li>
+</ul>
+<p><strong>The mistake I often see:</strong> visitors standing on the left side of Tube escalators. Stand on the right and leave the left side free for people who are walking.</p>
+<div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+<figure>
+  <img src="/blog/london-thames-shard.jpg" alt="The Shard and London Bridge seen across the River Thames on a cloudy day" width="960" height="1200" loading="lazy" class="w-full rounded-lg" />
+  <figcaption class="mt-2 text-sm text-muted-foreground">The Shard and London Bridge. Photo: Hamid</figcaption>
+</figure>
+<figure>
+  <img src="/blog/london-thames-boat.jpg" alt="A blue boat passing brick riverside buildings on the River Thames" width="960" height="1200" loading="lazy" class="w-full rounded-lg" />
+  <figcaption class="mt-2 text-sm text-muted-foreground">A boat on the Thames near London Bridge. Photo: Hamid</figcaption>
+</figure>
+</div>
 
 <h2>How much does it cost?</h2>
 <p>These are prices for one adult, without your hotel, flights or food:</p>
