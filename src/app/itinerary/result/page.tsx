@@ -71,7 +71,7 @@ function parseItinerary(raw: string | null): ParsedTrip | null {
 
 function formatBudget(budget: StoredItineraryData['budget']) {
   if (budget === 'low') return 'Budget-friendly';
-  if (budget === 'high') return 'Premium';
+  if (budget === 'high') return 'Luxury';
   return 'Mid-range';
 }
 

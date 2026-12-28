@@ -105,6 +105,9 @@ function getGoogleMapsUrl(place: string, destination: string) {
 }
 
 function toFiniteNumber(value: unknown) {
+  // Number(null) is 0, which would put a pin in the sea off Africa.
+  if (value == null || value === '') return undefined;
+
   const number = Number(value);
 
   return Number.isFinite(number) ? number : undefined;

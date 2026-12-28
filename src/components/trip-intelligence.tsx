@@ -102,7 +102,7 @@ function getBudgetLabel(budget: BudgetLevel) {
   }
 
   if (budget === 'high') {
-    return 'Premium';
+    return 'Luxury';
   }
 
   return 'Mid-range';

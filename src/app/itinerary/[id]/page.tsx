@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { doc, updateDoc } from 'firebase/firestore';
+import { doc, runTransaction, updateDoc } from 'firebase/firestore';
 import {
   Calendar,
   CheckCircle,
@@ -11,15 +11,9 @@ import {
   DollarSign,
   Download,
   FileText,
-  Info,
   Lock,
-  MapPin,
-  Moon,
   PlusCircle,
   Share2,
-  Sparkles,
-  Sun,
-  Sunrise,
   Tag,
 } from 'lucide-react';
 
@@ -28,6 +22,7 @@ import { useDoc } from '@/firebase/firestore/use-doc';
 import type { GenerateSmartItineraryOutput } from '@/ai/flows/generate-smart-itineraries';
 import { useToast } from '@/hooks/use-toast';
 import { downloadItineraryPdf } from '@/lib/export-itinerary-pdf';
+import { TripEditError, type Trip } from '@/lib/edit-trip';
 import { getDestinationImage } from '@/lib/getDestinationImage';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -42,6 +37,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import HotelRecommendations from '@/components/hotel-recommendations';
 import TripIntelligence from '@/components/trip-intelligence';
+import TripDays from '@/components/trip-days';
 import TripWeather from '@/components/trip-weather';
 import ShareTripDialog from '@/components/share-trip-dialog';
 import PremiumTripMap from '@/components/premium-trip-map';
@@ -66,18 +62,9 @@ function parseItinerary(raw?: string): GenerateSmartItineraryOutput | null {
 
 function formatBudget(budget: string) {
   if (budget === 'low') return 'Budget-friendly';
-  if (budget === 'high') return 'Premium';
+  if (budget === 'high') return 'Luxury';
   return 'Mid-range';
 }
-
-function formatUsd(value: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
 
 function getInterestList(interests?: string) {
   return (interests || '')
@@ -178,124 +165,6 @@ function TripHero({
         </CardHeader>
       </div>
     </Card>
-  );
-}
-
-function DayAccordion({ trip }: { trip: GenerateSmartItineraryOutput | null }) {
-  const [openDay, setOpenDay] = useState(1);
-
-  if (!trip?.days?.length) {
-    return (
-      <Alert>
-        <Info className="h-4 w-4" />
-        <AlertTitle>Itinerary details unavailable</AlertTitle>
-        <AlertDescription>
-          The day-by-day plan could not be displayed.
-        </AlertDescription>
-      </Alert>
-    );
-  }
-
-  return (
-    <section className="space-y-4">
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight">Day-by-day itinerary</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Open each day to review your morning, afternoon, and evening plan.
-        </p>
-      </div>
-
-      {trip.days.map((day) => {
-        const isOpen = openDay === day.day;
-        const allActivities = [...day.morning, ...day.afternoon, ...day.evening];
-        const estimatedCost = allActivities.reduce(
-          (sum, activity) => sum + (Number(activity.cost) || 0),
-          0
-        );
-
-        return (
-          <Card key={day.day} className="overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setOpenDay(isOpen ? 0 : day.day)}
-              className="flex w-full items-center justify-between gap-4 p-5 text-left"
-            >
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-sky-500">
-                  Day {day.day}
-                </p>
-                <h3 className="mt-1 text-lg font-semibold">{day.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Estimated spend:{' '}
-                  {estimatedCost > 0 ? formatUsd(estimatedCost) : 'Flexible'} ·
-                  Travel intensity: Moderate
-                </p>
-              </div>
-
-              <Badge variant={isOpen ? 'default' : 'secondary'}>
-                {isOpen ? 'Open' : 'View'}
-              </Badge>
-            </button>
-
-            {isOpen && (
-              <CardContent className="space-y-5 border-t p-5">
-                <ActivityBlock title="Morning" icon={<Sunrise className="h-5 w-5" />} activities={day.morning} />
-                <ActivityBlock title="Afternoon" icon={<Sun className="h-5 w-5" />} activities={day.afternoon} />
-                <ActivityBlock title="Evening" icon={<Moon className="h-5 w-5" />} activities={day.evening} />
-              </CardContent>
-            )}
-          </Card>
-        );
-      })}
-    </section>
-  );
-}
-
-function ActivityBlock({
-  title,
-  icon,
-  activities,
-}: {
-  title: string;
-  icon: React.ReactNode;
-  activities: GenerateSmartItineraryOutput['days'][number]['morning'];
-}) {
-  return (
-    <div className="space-y-3">
-      <h4 className="flex items-center gap-2 font-semibold text-primary">
-        {icon}
-        {title}
-      </h4>
-
-      {activities.map((activity, index) => (
-        <div key={`${title}-${index}`} className="rounded-xl border bg-card p-4">
-          <div className="flex items-start gap-3">
-            <Sparkles className="mt-1 h-4 w-4 shrink-0 text-sky-500" />
-            <div>
-              <p className="font-semibold">{activity.activity}</p>
-              <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                {activity.description}
-              </p>
-
-              <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
-                {activity.location && (
-                  <Badge variant="secondary">
-                    <MapPin className="mr-1 h-3 w-3" />
-                    {activity.location}
-                  </Badge>
-                )}
-                {activity.cost != null && (
-                  <Badge variant="secondary">
-                    <DollarSign className="mr-1 h-3 w-3" />
-                    Approx {formatUsd(Number(activity.cost) || 0)}
-                  </Badge>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -495,6 +364,28 @@ export default function SavedItineraryPage() {
     }
   };
 
+  // The edit is made to the newest saved copy, so a change made at the same
+  // moment on another device is never overwritten.
+  const handleEdit = async (edit: (trip: Trip) => void) => {
+    if (!itineraryRef || !firestore) {
+      throw new TripEditError('Please sign in again to edit this trip.');
+    }
+
+    await runTransaction(firestore, async (transaction) => {
+      const saved = (await transaction.get(itineraryRef)).data();
+      const latest = parseItinerary(saved?.generatedItinerary);
+
+      if (!latest) {
+        throw new TripEditError('This trip could not be found.');
+      }
+
+      edit(latest);
+      transaction.update(itineraryRef, {
+        generatedItinerary: JSON.stringify(latest),
+      });
+    });
+  };
+
   const handleExport = async () => {
     if (!itinerary || !parsedTrip || isExporting) return;
 
@@ -571,7 +462,11 @@ export default function SavedItineraryPage() {
 
       <div className="grid gap-8 lg:grid-cols-[1.35fr_0.85fr]">
         <div className="min-w-0 space-y-8">
-          <DayAccordion trip={parsedTrip} />
+          <TripDays
+            destination={data.destination}
+            trip={parsedTrip}
+            onEdit={handleEdit}
+          />
 
           {!isProfileLoading && (
             <TripWeather

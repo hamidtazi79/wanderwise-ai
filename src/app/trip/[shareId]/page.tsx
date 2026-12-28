@@ -21,7 +21,7 @@ const loadTrip = cache(getSharedTrip);
 const BUDGET_LABELS: Record<string, string> = {
   low: 'Budget-friendly',
   medium: 'Mid-range',
-  high: 'Premium',
+  high: 'Luxury',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -110,7 +110,7 @@ export default async function SharedTripPage({ params }: PageProps) {
                         </span>
                       </div>
 
-                      <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                      <p className="mt-1 whitespace-pre-line text-sm leading-6 text-muted-foreground">
                         {activity.description}
                       </p>
 

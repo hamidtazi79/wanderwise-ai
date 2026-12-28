@@ -151,7 +151,9 @@ export async function createItineraryPdf(trip: PdfTrip) {
       activities.forEach((activity, index) => {
         const costWidth = 34;
         const titleLines = wrap(activity.activity, 11, 'bold', CONTENT_WIDTH - costWidth);
-        const textLines = wrap(activity.description, 9.5, 'normal', CONTENT_WIDTH);
+        const textLines = activity.description
+          ? wrap(activity.description, 9.5, 'normal', CONTENT_WIDTH)
+          : [];
 
         reserve(
           (index === 0 ? lineHeight(9) + 1 : 0) +
@@ -172,7 +174,9 @@ export async function createItineraryPdf(trip: PdfTrip) {
         });
 
         write(activity.activity, 11, 'bold', INK, CONTENT_WIDTH - costWidth);
-        write(activity.description, 9.5, 'normal', INK);
+        if (activity.description) {
+          write(activity.description, 9.5, 'normal', INK);
+        }
 
         if (activity.location) {
           const [place] = wrap(activity.location, 9, 'normal', CONTENT_WIDTH - 40);

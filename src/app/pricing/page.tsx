@@ -90,6 +90,7 @@ const freeFeatures = [
   'Limited AI Travel Chat',
   'Day-by-day travel plan',
   'Save up to 2 trips',
+  'Edit your saved trips',
   'Hotel area recommendations',
   'Trip budget estimate',
   'Packing checklist',
@@ -121,6 +122,11 @@ const comparisonFeatures: ComparisonFeature[] = [
     name: 'Saved trips',
     free: 'Up to 2',
     premium: 'Unlimited',
+  },
+  {
+    name: 'Trip editing',
+    free: true,
+    premium: true,
   },
   {
     name: 'Google Maps place links',
