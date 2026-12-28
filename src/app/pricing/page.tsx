@@ -220,6 +220,11 @@ const faqItems = [
       'Yes. Open your dashboard and choose Billing. A longer plan starts straight away, and you pay the price minus the days you have not used. A shorter plan starts when your current one ends.',
   },
   {
+    question: 'How do I change my payment card?',
+    answer:
+      'Open your dashboard, choose Billing, then Update card. Stripe stores your card securely, and we never see the number.',
+  },
+  {
     question: 'Does Premium work on mobile?',
     answer:
       'Yes. Wanderwise AI is designed to work across phones, tablets, and desktop computers.',

@@ -59,8 +59,10 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { format, addMonths, addYears } from 'date-fns';
 import { useEffect, useState } from 'react';
 import ChangePlan from '@/components/change-plan';
+import UpdateCard from '@/components/update-card';
+import { ToastAction } from '@/components/ui/toast';
 import { cancelMySubscription } from './actions';
-import { refreshMySubscription } from './plan-actions';
+import { applyNewCard, refreshMySubscription } from './plan-actions';
 import { getDestinationImage } from '@/lib/getDestinationImage';
 
 
@@ -208,9 +210,63 @@ function SubscriptionTab() {
   useEffect(() => {
     if (!user) return;
 
+    const returned = new URLSearchParams(window.location.search);
+
+    if (returned.get('card') === 'updated') {
+      window.history.replaceState(null, '', '/dashboard?tab=subscription');
+
+      user
+        .getIdToken()
+        .then(applyNewCard)
+        .then((result) => {
+          if (!result.ok) {
+            toast({
+              variant: 'destructive',
+              title: 'Card not in use yet',
+              description: result.message,
+            });
+            return;
+          }
+
+          if (result.payment === 'failed') {
+            const { payUrl } = result;
+
+            toast({
+              variant: 'destructive',
+              title: 'Payment still needed',
+              description:
+                'Your card was saved, but the missed payment did not go through.',
+              duration: 30000,
+              action: payUrl ? (
+                <ToastAction altText="Pay on Stripe's page" asChild>
+                  <a href={payUrl}>Pay now</a>
+                </ToastAction>
+              ) : undefined,
+            });
+            return;
+          }
+
+          const card = result.last4
+            ? `The card ending ${result.last4}`
+            : 'Your new card';
+
+          toast({
+            title: 'Card updated',
+            description: result.lostPlanChange
+              ? `${card} is now used for your plan. Your booked plan change was not kept, so please choose it again.`
+              : result.payment === 'paid'
+                ? `${card} paid the missed payment. Your plan is active again.`
+                : `${card} will be used for future payments.`,
+            duration: 10000,
+          });
+        })
+        .catch(console.error);
+      return;
+    }
+
     user.getIdToken().then(refreshMySubscription).catch(console.error);
 
-    if (new URLSearchParams(window.location.search).get('plan') === 'changed') {
+    if (returned.get('plan') === 'changed') {
       window.history.replaceState(null, '', '/dashboard?tab=subscription');
       toast({
         title: 'Plan change confirmed',
@@ -221,6 +277,7 @@ function SubscriptionTab() {
 
   const planName = userProfile?.subscriptionStatus || 'free';
   const isSubscribed = planName !== 'free';
+  const isPaymentDue = planName === 'past_due';
   const isCancellationScheduled = !!userProfile?.subscriptionCancelAtPeriodEnd;
 
   const getRenewalDate = () => {
@@ -312,7 +369,7 @@ function SubscriptionTab() {
                 Current Plan
               </p>
               <p className="text-xl font-bold capitalize text-primary">
-                {planName}
+                {isPaymentDue ? 'Premium' : planName}
               </p>
             </Card>
 
@@ -324,7 +381,9 @@ function SubscriptionTab() {
                 {isSubscribed
                   ? isCancellationScheduled
                     ? 'Cancelling'
-                    : 'Active'
+                    : isPaymentDue
+                      ? 'Payment needed'
+                      : 'Active'
                   : 'Inactive'}
               </p>
             </Card>
@@ -377,6 +436,10 @@ function SubscriptionTab() {
             nextPlan={userProfile?.subscriptionNextPlan}
             periodEnd={userProfile?.subscriptionCurrentPeriodEnd}
           />
+        )}
+
+        {user && isSubscribed && !isCancellationScheduled && (
+          <UpdateCard user={user} isPaymentDue={isPaymentDue} />
         )}
       </CardContent>
 
@@ -535,7 +598,9 @@ function OverviewTab({
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold capitalize">
-              {userProfile?.subscriptionStatus || 'Free'}
+              {userProfile?.subscriptionStatus === 'past_due'
+                ? 'Payment needed'
+                : userProfile?.subscriptionStatus || 'Free'}
             </div>
             <p className="text-xs text-muted-foreground">
               {isSubscribed
@@ -592,7 +657,9 @@ function OverviewTab({
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold capitalize">
-              {userProfile?.subscriptionStatus || 'Free'}
+              {userProfile?.subscriptionStatus === 'past_due'
+                ? 'Payment needed'
+                : userProfile?.subscriptionStatus || 'Free'}
             </div>
             <p className="text-xs text-muted-foreground">Current plan</p>
           </CardContent>
@@ -664,7 +731,7 @@ export default function DashboardPage() {
       </h1>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:w-[500px] md:grid-cols-4">
+        <TabsList className="grid h-auto w-full grid-cols-2 md:w-[500px] md:grid-cols-4">
           <TabsTrigger value="overview">
             <LayoutDashboard className="mr-2 h-4 w-4" />
             Overview

@@ -193,10 +193,7 @@ export async function startPlanChange(
 
     const origin = (await headers()).get('origin') || SITE;
     const session = await stripe.billingPortal.sessions.create({
-      customer:
-        typeof subscription.customer === 'string'
-          ? subscription.customer
-          : subscription.customer.id,
+      customer: getId(subscription.customer)!,
       configuration: await getPortalConfiguration(stripe),
       return_url: `${origin}/dashboard?tab=subscription`,
       flow_data: {
@@ -223,6 +220,63 @@ export async function startPlanChange(
 
 function getId(value: string | { id: string } | null | undefined) {
   return typeof value === 'string' ? value : value?.id;
+}
+
+/** Books the shorter plan in Stripe, or leaves the subscription as it was. */
+async function bookShorterPlan(
+  stripe: Stripe,
+  subscription: Stripe.Subscription,
+  price: string
+) {
+  // Starts as an exact copy of the current plan and its end date.
+  const schedule = await stripe.subscriptionSchedules.create({
+    from_subscription: subscription.id,
+  });
+
+  try {
+    const [current] = schedule.phases;
+    const discounts = current.discounts?.map((item) =>
+      item.discount
+        ? { discount: getId(item.discount) }
+        : item.coupon
+          ? { coupon: getId(item.coupon) }
+          : { promotion_code: getId(item.promotion_code) }
+    );
+    const card = getId(subscription.default_payment_method);
+    // Stripe drops anything that is not repeated here: a discount that is
+    // still running, and the card that pays for the plan.
+    const kept = {
+      ...(discounts?.length ? { discounts } : {}),
+      ...(card ? { default_payment_method: card } : {}),
+    };
+
+    await stripe.subscriptionSchedules.update(schedule.id, {
+      end_behavior: 'release',
+      proration_behavior: 'none',
+      phases: [
+        {
+          start_date: current.start_date,
+          end_date: current.end_date,
+          items: current.items.map((item) => ({
+            price: getId(item.price),
+            quantity: item.quantity ?? 1,
+          })),
+          proration_behavior: 'none',
+          ...kept,
+        },
+        {
+          items: [{ price, quantity: 1 }],
+          iterations: 1,
+          proration_behavior: 'none',
+          ...kept,
+        },
+      ],
+    });
+  } catch (error) {
+    // Never leave a half-made change on someone's plan.
+    await stripe.subscriptionSchedules.release(schedule.id);
+    throw error;
+  }
 }
 
 /**
@@ -256,50 +310,7 @@ export async function scheduleShorterPlan(
       throw new Error(`Missing Stripe price ID for the ${plan} plan.`);
     }
 
-    // Starts as an exact copy of the current plan and its end date.
-    const schedule = await stripe.subscriptionSchedules.create({
-      from_subscription: subscription.id,
-    });
-
-    try {
-      const [current] = schedule.phases;
-      const discounts = current.discounts?.map((item) =>
-        item.discount
-          ? { discount: getId(item.discount) }
-          : item.coupon
-            ? { coupon: getId(item.coupon) }
-            : { promotion_code: getId(item.promotion_code) }
-      );
-      // A discount that is still running continues on the new plan.
-      const keptDiscounts = discounts?.length ? { discounts } : {};
-
-      await stripe.subscriptionSchedules.update(schedule.id, {
-        end_behavior: 'release',
-        proration_behavior: 'none',
-        phases: [
-          {
-            start_date: current.start_date,
-            end_date: current.end_date,
-            items: current.items.map((item) => ({
-              price: getId(item.price),
-              quantity: item.quantity ?? 1,
-            })),
-            proration_behavior: 'none',
-            ...keptDiscounts,
-          },
-          {
-            items: [{ price, quantity: 1 }],
-            iterations: 1,
-            proration_behavior: 'none',
-            ...keptDiscounts,
-          },
-        ],
-      });
-    } catch (error) {
-      // Never leave a half-made change on someone's plan.
-      await stripe.subscriptionSchedules.release(schedule.id);
-      throw error;
-    }
+    await bookShorterPlan(stripe, subscription, price);
 
     await profileRef.set(
       { subscriptionNextPlan: plan, updatedAt: new Date().toISOString() },
@@ -338,6 +349,156 @@ export async function keepCurrentPlan(idToken: string): Promise<ActionResult> {
   } catch (error) {
     console.error('[subscription] Could not keep the current plan:', error);
     return { ok: false, message: TRY_AGAIN };
+  }
+}
+
+/**
+ * Opens Stripe's page for saving a new card. The card number never reaches
+ * this website.
+ */
+export async function startCardUpdate(
+  idToken: string
+): Promise<PlanChangeResult> {
+  try {
+    const { stripe, subscription } = await getOwnSubscription(idToken);
+
+    if (
+      !subscription ||
+      !['active', 'trialing', 'past_due'].includes(subscription.status)
+    ) {
+      return {
+        ok: false,
+        message: 'We could not find an active paid plan for this account.',
+      };
+    }
+
+    const origin = (await headers()).get('origin') || SITE;
+    const session = await stripe.billingPortal.sessions.create({
+      customer: getId(subscription.customer)!,
+      configuration: await getPortalConfiguration(stripe),
+      return_url: `${origin}/dashboard?tab=subscription`,
+      flow_data: {
+        type: 'payment_method_update',
+        after_completion: {
+          type: 'redirect',
+          redirect: {
+            return_url: `${origin}/dashboard?tab=subscription&card=updated`,
+          },
+        },
+      },
+    });
+
+    return { ok: true, url: session.url };
+  } catch (error) {
+    console.error('[subscription] Card page could not open:', error);
+    return {
+      ok: false,
+      message:
+        'We could not reach the payment service. Your card has not changed. Please try again.',
+    };
+  }
+}
+
+type CardResult =
+  | {
+      ok: true;
+      last4: string | null;
+      /** Set when a missed payment was tried again with the new card. */
+      payment: 'paid' | 'failed' | null;
+      /** Stripe's page for paying by hand, when the new try failed. */
+      payUrl: string | null;
+      /** A booked plan change could not be kept and must be chosen again. */
+      lostPlanChange: boolean;
+    }
+  | { ok: false; message: string };
+
+/**
+ * Makes the plan use the card that was just saved. Stripe saves it for the
+ * customer only, and would keep charging the plan's old card.
+ */
+export async function applyNewCard(idToken: string): Promise<CardResult> {
+  try {
+    const { stripe, profileRef, subscription } =
+      await getOwnSubscription(idToken);
+
+    if (!subscription) throw new Error('No subscription for this account.');
+
+    const customer = await stripe.customers.retrieve(
+      getId(subscription.customer)!
+    );
+    const cardId = customer.deleted
+      ? undefined
+      : getId(customer.invoice_settings.default_payment_method);
+
+    if (!cardId) throw new Error('Stripe has no new card for this customer.');
+
+    let updated = subscription;
+    let lostPlanChange = false;
+
+    if (getId(subscription.default_payment_method) !== cardId) {
+      const scheduleId = getScheduleId(subscription);
+      const nextPlan = await getNextPlan(stripe, subscription);
+
+      // A booked change holds its own copy of the old card, so it is made
+      // again with the new one.
+      if (scheduleId) await stripe.subscriptionSchedules.release(scheduleId);
+
+      updated = await stripe.subscriptions.update(subscription.id, {
+        default_payment_method: cardId,
+      });
+
+      if (nextPlan) {
+        try {
+          await bookShorterPlan(stripe, updated, getPriceIds()[nextPlan]!);
+        } catch (error) {
+          console.error('[subscription] Booked change was lost:', error);
+          lostPlanChange = true;
+        }
+      }
+    }
+
+    let payment: 'paid' | 'failed' | null = null;
+    let payUrl: string | null = null;
+
+    // The dashboard says that a missed payment is taken again.
+    if (updated.status === 'past_due' && updated.latest_invoice) {
+      const invoice = await stripe.invoices.retrieve(
+        getId(updated.latest_invoice)!
+      );
+
+      if (invoice.status === 'open') {
+        try {
+          await stripe.invoices.pay(invoice.id, { payment_method: cardId });
+          payment = 'paid';
+        } catch (error) {
+          console.error('[subscription] Missed payment failed again:', error);
+          payment = 'failed';
+          payUrl = invoice.hosted_invoice_url ?? null;
+        }
+      }
+    }
+
+    const card = await stripe.paymentMethods.retrieve(cardId);
+    const latest = await stripe.subscriptions.retrieve(subscription.id);
+
+    await profileRef.set(await getProfileFields(stripe, latest), {
+      merge: true,
+    });
+
+    return {
+      ok: true,
+      last4: card.card?.last4 ?? null,
+      payment,
+      payUrl,
+      lostPlanChange,
+    };
+  } catch (error) {
+    console.error('[subscription] New card could not be used:', error);
+    return {
+      ok: false,
+      message:
+        'Your card was saved, but we could not connect it to your plan. Please tap Update card and try again.',
+    };
   }
 }
 
