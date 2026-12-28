@@ -29,6 +29,7 @@ import type { GenerateSmartItineraryOutput } from '@/ai/flows/generate-smart-iti
 import { SignupSaveDialog } from '@/components/signup-save-dialog';
 import PremiumTripMap from '@/components/premium-trip-map';
 import TripIntelligence from '@/components/trip-intelligence';
+import TripWeather from '@/components/trip-weather';
 import { getDestinationImage } from '@/lib/getDestinationImage';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -45,6 +46,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 interface StoredItineraryData {
   destination: string;
   duration: number;
+  startDate?: string;
   interests: string;
   budget: 'low' | 'medium' | 'high';
   generatedItinerary: string;
@@ -507,6 +509,7 @@ function PremiumUpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
     'Save unlimited trips',
     'Unlimited AI travel chat',
     'PDF export of saved trips',
+    'Weather for your travel dates',
     'Interactive trip map',
   ];
 
@@ -758,6 +761,21 @@ function ItineraryResultContent() {
     router.push(`/itinerary/${newDoc.id}`);
   };
 
+  const handleDateChange = async (startDate: string) => {
+    if (!itineraryData) return false;
+
+    const updated = { ...itineraryData, startDate };
+    setItineraryData(updated);
+
+    try {
+      if (id) sessionStorage.setItem(id, JSON.stringify(updated));
+    } catch (error) {
+      console.error('Error keeping the travel date:', error);
+    }
+
+    return true;
+  };
+
   const handleSave = async () => {
     if (!itineraryData) return;
 
@@ -835,6 +853,18 @@ function ItineraryResultContent() {
         <div className="grid gap-8 lg:grid-cols-[1.35fr_0.85fr]">
           <div className="space-y-8">
             <DayItineraryAccordion trip={parsedTrip} />
+
+            {!isPremiumLoading && (
+              <TripWeather
+                destination={itineraryData.destination}
+                duration={itineraryData.duration}
+                startDate={itineraryData.startDate}
+                trip={parsedTrip}
+                isPremium={isPremium}
+                user={user}
+                onDateChange={handleDateChange}
+              />
+            )}
 
             <PremiumTripMap
               destination={itineraryData.destination}

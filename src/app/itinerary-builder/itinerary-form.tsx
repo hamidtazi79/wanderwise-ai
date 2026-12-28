@@ -47,6 +47,7 @@ import {
 import { useDoc } from '@/firebase/firestore/use-doc';
 import { useToast } from '@/hooks/use-toast';
 import { trackMetaEvent } from '@/lib/gtag';
+import { addDays, getLocalToday, isTripDate } from '@/lib/trip-dates';
 
 const formSchema = z.object({
   destination: z.string().min(2, {
@@ -58,6 +59,14 @@ const formSchema = z.object({
     .int()
     .min(1, 'Duration must be at least 1 day.')
     .max(14, 'Duration cannot exceed 14 days.'),
+
+  startDate: z
+    .string()
+    .refine(
+      (value) =>
+        value === '' || (isTripDate(value) && value >= getLocalToday()),
+      'Choose today or a later date, or leave it empty.'
+    ),
 
   interests: z.string().min(3, {
     message: 'Please list at least one interest.',
@@ -122,6 +131,7 @@ export function ItineraryForm() {
     defaultValues: {
       destination: destination || '',
       duration: 7,
+      startDate: '',
       interests: '',
       budget: 'medium',
     },
@@ -141,8 +151,9 @@ export function ItineraryForm() {
   }, []);
 
   async function onSubmit(formValues: FormValues) {
+    const { startDate, ...tripValues } = formValues;
     const values = {
-      ...formValues,
+      ...tripValues,
       destination: formatDestination(formValues.destination),
     };
 
@@ -170,6 +181,7 @@ export function ItineraryForm() {
 
       const storedData = {
         ...values,
+        ...(startDate ? { startDate } : {}),
         generatedItinerary: JSON.stringify(result),
         createdAsGuest: !user,
       };
@@ -325,6 +337,32 @@ export function ItineraryForm() {
                         {...field}
                       />
                     </FormControl>
+
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="startDate"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Travel date (optional)</FormLabel>
+
+                    <FormControl>
+                      <Input
+                        type="date"
+                        min={getLocalToday()}
+                        max={addDays(getLocalToday(), 730)}
+                        {...field}
+                      />
+                    </FormControl>
+
+                    <FormDescription>
+                      The first day of your trip. Premium uses it to show the
+                      weather.
+                    </FormDescription>
 
                     <FormMessage />
                   </FormItem>

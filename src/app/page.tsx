@@ -395,6 +395,7 @@ export default function HomePage() {
                 <li>• Unlimited AI travel chat</li>
                 <li>• PDF export of saved trips</li>
                 <li>• Interactive trip map</li>
+                <li>• Weather for your travel dates</li>
                 <li>• Unlimited saved trips</li>
               </ul>
 

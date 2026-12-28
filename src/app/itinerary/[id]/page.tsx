@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { doc } from 'firebase/firestore';
+import { doc, updateDoc } from 'firebase/firestore';
 import {
   Calendar,
   CheckCircle,
@@ -42,12 +42,14 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import HotelRecommendations from '@/components/hotel-recommendations';
 import TripIntelligence from '@/components/trip-intelligence';
+import TripWeather from '@/components/trip-weather';
 import ShareTripDialog from '@/components/share-trip-dialog';
 import PremiumTripMap from '@/components/premium-trip-map';
 
 type StoredItineraryData = {
   destination: string;
   duration: number;
+  startDate?: string;
   interests: string;
   budget: 'low' | 'medium' | 'high';
   generatedItinerary: string;
@@ -370,6 +372,7 @@ function PremiumUpgradeCard() {
     'Unlimited AI travel chat',
     'Interactive trip map',
     'PDF export',
+    'Trip weather',
   ];
 
   return (
@@ -462,7 +465,8 @@ export default function SavedItineraryPage() {
     return doc(firestore, `users/${user.uid}`);
   }, [user, firestore]);
 
-  const { data: userProfile } = useDoc(userProfileRef);
+  const { data: userProfile, isLoading: isProfileLoading } =
+    useDoc(userProfileRef);
   const isSubscribed =
     Boolean(userProfile?.subscriptionStatus) &&
     userProfile.subscriptionStatus !== 'free';
@@ -478,6 +482,18 @@ export default function SavedItineraryPage() {
   );
 
   const handleShare = () => setIsShareOpen(true);
+
+  const handleDateChange = async (startDate: string) => {
+    if (!itineraryRef) return false;
+
+    try {
+      await updateDoc(itineraryRef, { startDate });
+      return true;
+    } catch (saveError) {
+      console.error('Travel date not saved:', saveError);
+      return false;
+    }
+  };
 
   const handleExport = async () => {
     if (!itinerary || !parsedTrip || isExporting) return;
@@ -556,6 +572,18 @@ export default function SavedItineraryPage() {
       <div className="grid gap-8 lg:grid-cols-[1.35fr_0.85fr]">
         <div className="min-w-0 space-y-8">
           <DayAccordion trip={parsedTrip} />
+
+          {!isProfileLoading && (
+            <TripWeather
+              destination={data.destination}
+              duration={data.duration}
+              startDate={data.startDate}
+              trip={parsedTrip}
+              isPremium={isSubscribed}
+              user={user}
+              onDateChange={handleDateChange}
+            />
+          )}
 
           <PremiumTripMap
             destination={data.destination}

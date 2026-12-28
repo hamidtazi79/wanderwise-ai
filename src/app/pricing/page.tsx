@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Check,
   CircleHelp,
+  CloudSun,
   Crown,
   Download,
   Gauge,
@@ -102,6 +103,7 @@ const premiumFeatures = [
   'Unlimited saved trips',
   'Interactive trip map',
   'PDF export of saved trips',
+  'Weather for your travel dates',
 ];
 
 const comparisonFeatures: ComparisonFeature[] = [
@@ -141,6 +143,11 @@ const comparisonFeatures: ComparisonFeature[] = [
     premium: true,
   },
   {
+    name: 'Trip weather',
+    free: false,
+    premium: true,
+  },
+  {
     name: 'Trip budget estimate',
     free: true,
     premium: true,
@@ -170,6 +177,12 @@ const premiumHighlights = [
     title: 'PDF Export',
     description:
       'Download a saved trip as a PDF to print or keep on your phone.',
+  },
+  {
+    icon: CloudSun,
+    title: 'Trip Weather',
+    description:
+      'See the forecast up to 9 days ahead, and the usual weather for later dates.',
   },
   {
     icon: MessageSquare,
@@ -660,7 +673,7 @@ function PricingContent() {
               return (
                 <div
                   key={feature.title}
-                  className="rounded-3xl border border-slate-800 bg-slate-900 p-6"
+                  className="rounded-3xl border border-slate-800 bg-slate-900 p-6 last:odd:md:col-span-2"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-400/15">
                     <Icon className="h-5 w-5 text-sky-300" />
