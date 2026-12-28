@@ -125,10 +125,11 @@ const blogPosts = [
     title: '3 Day London Itinerary: What to See, Eat, and Do',
     author: 'Wanderwise AI',
     date: 'April 4, 2026',
+    updated: 'December 28, 2026',
     imageId: 'blog-london',
     imageHint: 'london city',
     excerpt:
-      'This 3 day London itinerary covers major landmarks, local food spots, walkable neighborhoods, and practical planning tips for a first trip to London.',
+      'A 3 day London itinerary for first-time visitors: what to see each day, what to book, real costs, how to get around and what to do if it rains.',
   },
   {
     id: 11,
@@ -245,7 +246,9 @@ export default function BlogPage() {
               <CardFooter className="flex items-center justify-between gap-4">
                 <div>
                   <p className="font-semibold">{post.author}</p>
-                  <p className="text-sm text-muted-foreground">{post.date}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {post.updated ? `Updated ${post.updated}` : post.date}
+                  </p>
                 </div>
 
                 <Button asChild variant="link">

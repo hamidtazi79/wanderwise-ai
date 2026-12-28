@@ -294,35 +294,123 @@ export const blogPosts = [
     title: '3 Day London Itinerary: What to See, Eat, and Do',
     author: 'Wanderwise AI',
     date: 'April 4, 2026',
+    updated: 'December 28, 2026',
     imageId: 'blog-london',
     imageHint: 'london city',
     excerpt:
-      'This 3 day London itinerary covers major landmarks, local food spots, walkable neighborhoods, and practical planning tips for a first trip to London.',
+      'A 3 day London itinerary for first-time visitors: what to see each day, what to book, real costs, how to get around and what to do if it rains.',
     content: `
-<p>Planning a short trip to London can feel overwhelming because the city has so much to see. The key is to avoid doing too much in one day and to group attractions by area. This 3 day London itinerary gives you a practical first-timer route with iconic sights, food stops, and neighborhood time.</p>
+<p>Three days is enough to see London’s most famous sights without rushing, as long as you group them by area. This plan does that: royal London on day 1, the Tower and the old City on day 2, then free museums and Notting Hill on day 3. You can do the days in any order, and the order matters more than most people expect.</p>
 
-<h2>Day 1: Westminster, the South Bank, and Covent Garden</h2>
-<p>Start with London’s classic highlights. See Big Ben, the Houses of Parliament, and Westminster Abbey in the morning. Then walk toward St James’s Park or Buckingham Palace if that is on your list. In the afternoon, cross to the South Bank for river views, street performers, and stops around the London Eye area. Finish the evening in Covent Garden for restaurants and a lively atmosphere.</p>
+<p><em>We checked the prices and opening times below on 28 December 2026, mostly on official websites. They change often, so follow the links before you book.</em></p>
 
-<h2>Day 2: Tower Bridge, the City, and Shoreditch</h2>
-<p>Begin near Tower Bridge and the Tower of London. This part of the city mixes history with impressive skyline views. Later, walk through parts of the City of London or stop at Leadenhall Market. In the evening, head to Shoreditch for casual food, coffee spots, and a more creative side of London.</p>
-
-<h2>Day 3: Museums, Notting Hill, or Camden</h2>
-<p>Your final day depends on your interests. If you love culture, focus on South Kensington with the Natural History Museum, the Victoria and Albert Museum, or the Science Museum. If you prefer neighborhood charm, explore Notting Hill and Portobello Road. If you want a more alternative atmosphere, Camden can be a fun choice.</p>
-
-<h2>Where to eat in London during a short trip</h2>
-<p>London has excellent food variety, so try to mix classics with casual neighborhood spots. You might want a proper pub meal one day, international street food another, and a bakery or brunch stop in between. Borough Market can also be a good option if you want variety without over-planning.</p>
-
-<h2>London travel tips for first-time visitors</h2>
+<h2>The plan at a glance</h2>
 <ul>
-  <li><strong>Use contactless payment:</strong> It works well on public transport.</li>
-  <li><strong>Group attractions by area:</strong> This saves time and energy.</li>
-  <li><strong>Book major attractions early:</strong> Especially for weekends and holidays.</li>
-  <li><strong>Leave time to wander:</strong> London is best when you mix landmarks with neighborhood exploration.</li>
+  <li><strong>Day 1:</strong> Big Ben, Changing the Guard, Westminster Abbey, the South Bank and Covent Garden</li>
+  <li><strong>Day 2:</strong> Tower of London, Tower Bridge, Borough Market, St Paul’s Cathedral and Sky Garden</li>
+  <li><strong>Day 3:</strong> South Kensington museums, Kensington Gardens, Notting Hill and Portobello Road</li>
 </ul>
 
-<h2>Should you use a fixed itinerary?</h2>
-<p>A fixed plan helps, but flexibility makes the trip better. Weather, queues, and energy levels can all change your day. If you want a custom London itinerary based on your travel style, Wanderwise AI can generate one quickly and help you refine it further.</p>
+<h2>Which day should you do first?</h2>
+<p>Some of the best things in London only happen on certain days. Check these before you fix your plan:</p>
+<ul>
+  <li><strong>Changing the Guard</strong> is on Monday, Wednesday and Friday at 11am in January 2027.</li>
+  <li><strong>Borough Market</strong> is normally closed on Mondays.</li>
+  <li><strong>Westminster Abbey and St Paul’s</strong> are open for worship only on Sundays, not for sightseeing.</li>
+  <li><strong>Portobello Road Market</strong> is at its best on Saturday, the main day for antiques.</li>
+</ul>
+<table>
+  <thead><tr><th>Your trip</th><th>Best order</th></tr></thead>
+  <tbody>
+    <tr><td>Thursday to Saturday</td><td>Day 2, Day 1, Day 3. Everything fits.</td></tr>
+    <tr><td>Friday to Sunday</td><td>Day 1, Day 3, Day 2. You see St Paul’s from outside only.</td></tr>
+    <tr><td>Monday to Wednesday</td><td>Day 1, Day 2, Day 3. Portobello Road is quieter.</td></tr>
+  </tbody>
+</table>
+
+<h2>What to book before you go</h2>
+<ul>
+  <li><strong>Permission to travel:</strong> many visitors who don’t need a visa must get an Electronic Travel Authorisation (ETA) first. It costs £20. Apply only on <a href="https://www.gov.uk/eta" target="_blank" rel="noopener noreferrer">GOV.UK</a>, because other websites may charge more.</li>
+  <li><strong>Sky Garden:</strong> it’s free, but tickets open only up to three weeks ahead. Book on the <a href="https://skygarden.london/booking" target="_blank" rel="noopener noreferrer">Sky Garden website</a>.</li>
+  <li><strong>Tower of London and Westminster Abbey:</strong> book online for weekends and school holidays.</li>
+  <li><strong>Natural History Museum:</strong> entry is free. A free ticket booked in advance can save you a long queue.</li>
+</ul>
+
+<h2>Day 1: Westminster, the South Bank and Covent Garden</h2>
+<h3>Morning: Big Ben and Changing the Guard</h3>
+<p>Start on Westminster Bridge at about 9am for the classic view of Big Ben and the Houses of Parliament. Then walk through St James’s Park to Buckingham Palace, which takes about 20 minutes. If it’s a guard day, try to be there by about 10.15am to get a good place. The ceremony is free and starts at 11am. Check the <a href="https://www.householddivision.org.uk/changing-the-guard" target="_blank" rel="noopener noreferrer">official schedule</a>, because dates can change.</p>
+<h3>Afternoon: Westminster Abbey and the South Bank</h3>
+<p>Have an early lunch, then visit <a href="https://www.westminster-abbey.org/visit-us/tickets" target="_blank" rel="noopener noreferrer">Westminster Abbey</a>, where kings and queens have been crowned for almost a thousand years. An adult ticket is £32. The usual last entry is 3.30pm, or earlier on Saturdays, so aim to arrive by 1.30pm and allow about two hours.</p>
+<p>Afterwards, cross the river and walk along the South Bank, past the London Eye and towards Waterloo Bridge. You don’t need a ticket to enjoy this part. The river views are free.</p>
+<h3>Evening: Covent Garden</h3>
+<p>Cross back over Waterloo Bridge to Covent Garden for street performers, shops and dinner. Soho and Chinatown are a short walk away and give you more choice. If you’d like to see a West End show, this is the best evening for it.</p>
+
+<h2>Day 2: The Tower, Borough Market and the City</h2>
+<h3>Morning: Tower of London and Tower Bridge</h3>
+<p>Arrive at the <a href="https://www.hrp.org.uk/tower-of-london/visit/" target="_blank" rel="noopener noreferrer">Tower of London</a> when it opens, and see the Crown Jewels first, before the queue grows. An adult ticket is £38 and a child ticket is £19. It includes the tour led by a Yeoman Warder, one of the famous “Beefeaters”. Allow two to three hours. Opening time is 9am or 10am depending on the day, so check your date.</p>
+<p>Then walk across Tower Bridge. Crossing it is free. You only pay if you want to go inside.</p>
+<h3>Lunch: Borough Market</h3>
+<p>Follow the south side of the river for about 25 minutes to <a href="https://boroughmarket.org.uk/visit-us/" target="_blank" rel="noopener noreferrer">Borough Market</a>, one of London’s best places for street food. It opens Tuesday to Friday from 10am to 5pm, Saturday from 9am to 5pm and Sunday from 10am to 4pm. Saturday afternoon is very crowded.</p>
+<h3>Afternoon: St Paul’s Cathedral and Sky Garden</h3>
+<p>Walk past Shakespeare’s Globe and Tate Modern, then cross the Millennium Bridge with St Paul’s straight ahead of you. A sightseeing ticket for <a href="https://www.stpauls.co.uk/visits" target="_blank" rel="noopener noreferrer">St Paul’s Cathedral</a> is £27 for an adult, and last entry is at 4pm. If you’d rather save the money, Tate Modern is free.</p>
+<p>Finish at Sky Garden, a glass-roofed garden about 15 minutes’ walk from St Paul’s, with wide views over the city. Free visits run from 10am to 6pm on weekdays and from 11am to 9pm at weekends. In winter, choose a time close to sunset.</p>
+<h3>Evening: Brick Lane and Shoreditch</h3>
+<p>Take a bus or walk to Brick Lane for curry houses, bagel shops and street art. Shoreditch, next door, is good for bars and casual restaurants.</p>
+
+<h2>Day 3: Free museums, a royal park and Notting Hill</h2>
+<h3>Morning: South Kensington museums</h3>
+<p>Three great museums stand next to each other here, and general entry to all of them is free. Choose one or two rather than trying to see all three:</p>
+<ul>
+  <li><strong><a href="https://www.nhm.ac.uk/visit.html" target="_blank" rel="noopener noreferrer">Natural History Museum</a>:</strong> best for dinosaurs and families. Open daily from 10am to 5.50pm.</li>
+  <li><strong><a href="https://www.vam.ac.uk/info/plan-your-visit" target="_blank" rel="noopener noreferrer">V&amp;A</a>:</strong> best for art, fashion and design. Open daily from 10am to 5.45pm, and until 10pm on Fridays.</li>
+  <li><strong>Science Museum:</strong> best for space, technology and curious children. Open daily from 10am to 6pm. Book a free ticket first.</li>
+</ul>
+<h3>Afternoon: Kensington Gardens and Notting Hill</h3>
+<p>Walk north through Kensington Gardens, past Kensington Palace, to Notting Hill. It takes about 35 minutes without stops. Explore the colourful houses and Portobello Road, then stay in the area for dinner. The full market runs on Friday and Saturday. On a Sunday, most stalls are closed.</p>
+<p><strong>Prefer something louder?</strong> Swap Notting Hill for Camden, with its food stalls, music history and canal walk.</p>
+
+<h2>How much does it cost?</h2>
+<p>These are prices for one adult, without your hotel, flights or food:</p>
+<table>
+  <thead><tr><th>What</th><th>Price</th></tr></thead>
+  <tbody>
+    <tr><td>Tower of London</td><td>£38.00</td></tr>
+    <tr><td>Westminster Abbey</td><td>£32.00</td></tr>
+    <tr><td>St Paul’s Cathedral</td><td>£27.00</td></tr>
+    <tr><td>Tube and buses for 3 days, at most</td><td>£26.70</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>£123.70</strong></td></tr>
+  </tbody>
+</table>
+<p><strong>On a tight budget?</strong> Choose one paid sight instead of three. Changing the Guard, the South Bank, Tate Modern, Sky Garden, the museums and the markets are all free to visit. If you travel only by bus, you pay at most £16.65 for the three days.</p>
+
+<h2>Getting around London</h2>
+<ul>
+  <li><strong>Pay by contactless:</strong> tap your bank card or phone. Use the same one all day, and each traveller needs their own.</li>
+  <li><strong>There’s a daily limit:</strong> in zones 1 and 2, where everything in this plan is, an adult pays at most £8.90 a day.</li>
+  <li><strong>Tube:</strong> a journey inside zone 1 costs £3.10 at busy times and £3.00 at other times. Tap in and tap out.</li>
+  <li><strong>Bus:</strong> £1.85, with unlimited changes to other buses within an hour. Tap in only.</li>
+  <li><strong>From Heathrow:</strong> the Piccadilly line costs £5.90 and takes about 50 minutes. The Elizabeth line is faster but costs about £15.50.</li>
+</ul>
+<p>See <a href="https://tfl.gov.uk/travel-information/visiting-london/getting-around-london/best-ways-for-visitors-to-pay" target="_blank" rel="noopener noreferrer">Transport for London’s advice for visitors</a> for other ways to pay.</p>
+
+<h2>What if it rains?</h2>
+<ul>
+  <li><strong>Day 1:</strong> replace the South Bank walk with the National Gallery on Trafalgar Square, which is free.</li>
+  <li><strong>Day 2:</strong> spend longer inside the Tower and St Paul’s. Borough Market is mostly covered.</li>
+  <li><strong>Day 3:</strong> stay in the museums and take the Tube to Notting Hill later.</li>
+</ul>
+<p>If one day looks dry and the others don’t, use it for day 1, which has the most time outdoors.</p>
+
+<h2>Where to stay</h2>
+<p>For a first visit, look for a hotel close to a Tube station in zone 1 or 2. The South Bank and Covent Garden let you walk to a lot. South Kensington is calm and close to the museums. King’s Cross and Paddington are useful if you arrive by train or from Heathrow.</p>
+
+<h2>Common questions</h2>
+<h3>Are three days enough for London?</h3>
+<p>Yes, for the main sights. With a fourth day, take a boat to Greenwich or visit Windsor or Hampton Court Palace.</p>
+<h3>What should I skip if I’m short of time?</h3>
+<p>Choose either Westminster Abbey or St Paul’s, not both, and one museum instead of two.</p>
+<h3>Can I change this plan?</h3>
+<p>Of course. You can <a href="/itinerary-builder?destination=London">make your own London itinerary</a> with Wanderwise AI for your dates, budget and interests, then move or replace any activity.</p>
 `,
   },
   {
@@ -475,7 +563,7 @@ export default function BlogPostPage({ params }: Props) {
       },
     },
     datePublished: new Date(post.date).toISOString(),
-    dateModified: new Date(post.date).toISOString(),
+    dateModified: new Date(post.updated ?? post.date).toISOString(),
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
     image: postImage ? [postImage.imageUrl] : [],
   };
@@ -515,7 +603,9 @@ export default function BlogPostPage({ params }: Props) {
           <div className="flex items-center gap-4 text-muted-foreground">
             <div>
               <p className="font-semibold text-foreground">{post.author}</p>
-              <p className="text-sm">{post.date}</p>
+              <p className="text-sm">
+                {post.updated ? `Updated ${post.updated}` : post.date}
+              </p>
             </div>
           </div>
 

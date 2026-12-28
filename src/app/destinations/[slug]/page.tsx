@@ -125,6 +125,24 @@ export default function DestinationPage({ params }: Props) {
           ))}
         </div>
 
+        {params.slug === 'london' && (
+          <Link
+            href="/blog/3-day-london-itinerary-what-to-see-eat-and-do"
+            className="mt-12 block rounded-3xl border border-sky-500/40 bg-slate-900/60 p-8 transition hover:border-sky-400"
+          >
+            <h2 className="text-2xl font-bold">
+              Read our 3 day London itinerary
+            </h2>
+            <p className="mt-3 text-slate-300">
+              A day-by-day plan with ticket prices, transport costs, what to
+              book first and ideas for rainy days.
+            </p>
+            <span className="mt-4 inline-block font-semibold text-sky-300">
+              Open the London guide
+            </span>
+          </Link>
+        )}
+
         <div className="mt-12 rounded-3xl border border-slate-800 bg-slate-900/60 p-8 text-center">
           <h2 className="text-3xl font-bold">
             Plan your {destination.name} trip with AI
