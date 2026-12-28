@@ -320,145 +320,262 @@ export const blogPosts = [
   {
     id: 5,
     slug: 'a-journey-through-time-in-rome-italy',
-    title: 'A Journey Through Time in Rome, Italy',
+    title: 'First Time in Rome: What to See, Book, and Pay',
     author: 'Wanderwise AI',
     date: 'June 18, 2024',
+    updated: 'December 28, 2026',
     imageId: 'blog-post-5',
     imageHint: 'rome italy',
     excerpt:
-      'Walk in the footsteps of emperors and gladiators. This post dives into the ancient history and iconic landmarks of the Eternal City.',
+      'A first-time guide to Rome: the Colosseum, the Vatican, the Pantheon and the Trevi Fountain, with current ticket prices, closing days and booking tips.',
     content: `
-<h2>Where Ancient History and Modern Life Collide</h2>
-<p>Rome, the Eternal City, is a living museum. Ruins of the Roman Empire stand beside Renaissance palazzos and bustling piazzas, creating a cityscape unlike any other. Prepare to be captivated by millennia of history, art, and culinary delights.</p>
+<p>Rome’s most famous sights are close together, but several of them now need a ticket or a booking that older guides don’t mention. This guide covers what to see, what to book first and what it costs.</p>
 
-<h2>Icons of the Ancient World</h2>
+<p><em>We checked the prices and opening times below on 28 December 2026, using official sources where we could. They change often, so follow the links before you book.</em></p>
+
+<h2>What to book before you go</h2>
 <ul>
-  <li><strong>The Colosseum:</strong> The largest amphitheater ever built. Imagine the gladiatorial contests and public spectacles that once took place within its walls. <strong>Tip:</strong> Get a combo ticket that includes the Roman Forum and Palatine Hill.</li>
-  <li><strong>The Roman Forum & Palatine Hill:</strong> The heart of ancient Rome, this sprawling site was the center of political, commercial, and judicial life. Palatine Hill offers stunning views over the Forum and Circus Maximus.</li>
-  <li><strong>The Pantheon:</strong> A marvel of ancient Roman engineering, this former temple with its iconic oculus in the dome has been in continuous use for nearly 2,000 years.</li>
+  <li><strong>Colosseum:</strong> tickets have your name on them and a fixed time. They go on sale 30 days ahead on the <a href="https://colosseo.it/en/" target="_blank" rel="noopener noreferrer">official website</a>. Bring ID.</li>
+  <li><strong>Vatican Museums:</strong> book on the <a href="https://www.museivaticani.va/content/museivaticani/en.html" target="_blank" rel="noopener noreferrer">official website</a> to miss the long ticket queue.</li>
+  <li><strong>Galleria Borghese:</strong> every visitor must book, even with a free ticket. It’s closed on Mondays.</li>
 </ul>
 
-<h2>Art and Faith</h2>
+<h2>Ancient Rome</h2>
+<h3>The Colosseum, Roman Forum and Palatine Hill</h3>
+<p>One ticket covers all three for €18 and is valid for 24 hours. See the Colosseum at your booked time, then walk through the Forum, once the centre of the Roman Empire, and up Palatine Hill for the view. Allow about four hours. In winter the Colosseum closes at 4.30pm.</p>
+<h3>The Pantheon</h3>
+<p>This temple is almost 2,000 years old, and light still comes in through the round hole in its roof. It isn’t free any more. A ticket costs €7 since July 2026.</p>
+
+<h2>The Vatican</h2>
+<p>The Vatican Museums end with Michelangelo’s Sistine Chapel. From 1 January 2027 a ticket costs €22, or €27 if you book online. They’re closed on Sundays, except the last Sunday of the month, when entry is free and very busy.</p>
+<p>St Peter’s Basilica is separate and free, but expect a security queue. Cover your shoulders and knees, or you may not be allowed in.</p>
+
+<h2>Trevi Fountain and the old centre</h2>
+<p>You can still look at the Trevi Fountain from the square for free. To go down to the water and throw a coin, visitors now pay €2. This applies from 9am to 10pm, or from 11.30am on Mondays and Fridays. Early in the morning is quieter.</p>
+<p>From there you can walk to the Spanish Steps, the Pantheon and Piazza Navona. Finish across the river in Trastevere for dinner.</p>
+
+<h2>How much does it cost?</h2>
+<p>These are prices for one adult:</p>
+<table>
+  <thead><tr><th>What</th><th>Price</th></tr></thead>
+  <tbody>
+    <tr><td>Vatican Museums, booked online</td><td>€27</td></tr>
+    <tr><td>Colosseum, Forum and Palatine Hill</td><td>€18</td></tr>
+    <tr><td>Pantheon</td><td>€7</td></tr>
+    <tr><td>Trevi Fountain, close to the water</td><td>€2</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>€54</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>Getting around Rome</h2>
 <ul>
-  <li><strong>Vatican City:</strong> A country within a city. Visit St. Peter's Basilica, climb its dome for an unforgettable view, and explore the Vatican Museums, culminating in the awe-inspiring Sistine Chapel.</li>
-  <li><strong>Trevi Fountain:</strong> Don't forget to toss a coin into the world's most famous fountain—legend says it ensures your return to Rome.</li>
-  <li><strong>Galleria Borghese:</strong> Home to masterpieces by Bernini and Caravaggio. Reservations are mandatory and must be made weeks in advance.</li>
+  <li><strong>Metro, bus and tram:</strong> €1.50 for 100 minutes, with one metro trip. Tap a bank card or phone and you pay at most €8.50 in 24 hours.</li>
+  <li><strong>From Fiumicino Airport:</strong> the Leonardo Express train takes 32 minutes and costs €14.</li>
+  <li><strong>On foot:</strong> the old streets are uneven, so wear comfortable shoes.</li>
 </ul>
 
-<h2>Top Travel Tips</h2>
+<h2>Good to know</h2>
 <ul>
-  <li><strong>Wear Comfortable Shoes:</strong> You'll be doing a lot of walking on cobblestone streets.</li>
-  <li><strong>Embrace the Aperitivo:</strong> In the early evening, join the locals for aperitivo—a pre-dinner drink that comes with a complimentary buffet of snacks.</li>
-  <li><strong>Stay Hydrated:</strong> Rome has numerous public drinking fountains ('nasoni') with fresh, cold water. Bring a reusable bottle.</li>
+  <li><strong>Free water:</strong> small street fountains called nasoni have clean, cold drinking water. Bring a bottle.</li>
+  <li><strong>Aperitivo:</strong> an early evening drink usually comes with snacks. Some bars offer a buffet, but don’t expect it everywhere.</li>
+  <li><strong>Free first Sunday:</strong> many state museums and sites are free on the first Sunday of the month. Queues are long.</li>
 </ul>
+<p>Ready to plan? <a href="/itinerary-builder?destination=Rome">Make your own Rome itinerary</a> with Wanderwise AI for your dates, budget and interests, then move or replace any activity.</p>
 `,
   },
   {
     id: 6,
     slug: 'kyoto-japan-a-serene-escape-into-tradition',
-    title: 'Kyoto, Japan: A Serene Escape into Tradition',
+    title: 'First Time in Kyoto: Temples, Local Rules, and Costs',
     author: 'Wanderwise AI',
     date: 'June 21, 2024',
+    updated: 'December 28, 2026',
     imageId: 'blog-post-6',
     imageHint: 'kyoto japan',
     excerpt:
-      'Discover the tranquil temples, stunning gardens, and timeless traditions of Japan’s former imperial capital, Kyoto.',
+      'A first-time guide to Kyoto: Fushimi Inari, Kinkaku-ji, Kiyomizu-dera and Gion, with ticket prices, new taxes and bus fares, and rules visitors should know.',
     content: `
-<h2>The Heart of Traditional Japan</h2>
-<p>For over a thousand years, Kyoto was the imperial capital of Japan, and it remains the country's cultural heart. With its thousands of classical Buddhist temples, Shinto shrines, imperial palaces, and traditional wooden houses, Kyoto is a city that seems suspended in time.</p>
+<p>Kyoto was Japan’s capital for more than a thousand years, and its temples and old streets are the reason most people come. It’s also very busy, and the city has new rules, taxes and prices for visitors. Here’s what to see and how to be a good guest.</p>
 
-<h2>Temples and Shrines Not to Miss</h2>
+<p><em>We checked the prices and opening times below on 28 December 2026, using official sources where we could. They change often, so follow the links before you book.</em></p>
+
+<h2>The sights to see first</h2>
+<h3>Fushimi Inari Shrine</h3>
+<p>Thousands of orange-red gates climb the hill behind this shrine. It’s free and always open. Go before 8am or after dinner, and keep walking uphill, because most people turn back early.</p>
+<h3>Kiyomizu-dera Temple</h3>
+<p>This temple is famous for its large wooden stage above the trees. It opens at 6am and costs 500 yen. Early morning is the best time to see it, before the streets below fill with visitors.</p>
+<h3>Kinkaku-ji, the Golden Pavilion</h3>
+<p>The top two floors are covered in gold leaf and reflected in the pond. It’s open from 9am to 5pm and costs 500 yen. The visit takes less than an hour.</p>
+<h3>Arashiyama</h3>
+<p>The bamboo path is free and short. Go as early as you can, then stay for the river, the temples and the hills around it.</p>
+
+<h2>Gion: please read this first</h2>
+<p>Gion is the old district where geiko and maiko, Kyoto’s traditional performers, live and work. The small private streets are closed to visitors, with a fine of 10,000 yen shown on the signs. You can walk on the main streets, such as Hanamikoji.</p>
+<p>Don’t stop, touch, follow or photograph geiko or maiko without permission. They’re on their way to work. If you’d like to see them perform, book a show such as the one at Gion Corner. The <a href="https://kyoto.travel/en/responsible-travel/gion-manner-message-from-southern-gionmachi/" target="_blank" rel="noopener noreferrer">local residents’ message to visitors</a> explains the rules.</p>
+
+<h2>Food in Kyoto</h2>
 <ul>
-  <li><strong>Kinkaku-ji (Golden Pavilion):</strong> A stunning Zen temple completely covered in gold leaf, reflecting beautifully in the surrounding pond.</li>
-  <li><strong>Fushimi Inari Shrine:</strong> Famous for its thousands of vibrant red torii gates that wind through the hills behind the main shrine. An iconic and unforgettable walk.</li>
-  <li><strong>Kiyomizu-dera Temple:</strong> Known for its wooden stage that juts out from the main hall, offering panoramic views of the city below.</li>
+  <li><strong>Nishiki Market:</strong> a narrow covered street with more than 100 shops. Eat at the shop where you bought your food, not while you walk.</li>
+  <li><strong>Kaiseki:</strong> a traditional meal of many small dishes. Lunch usually costs much less than dinner.</li>
 </ul>
 
-<h2>Cultural Experiences</h2>
+<h2>How much does it cost?</h2>
+<p>These are prices for one adult. Fushimi Inari and the bamboo path are free.</p>
+<table>
+  <thead><tr><th>What</th><th>Price</th></tr></thead>
+  <tbody>
+    <tr><td>Nijo Castle, with the palace</td><td>1,300 yen</td></tr>
+    <tr><td>Kiyomizu-dera</td><td>500 yen</td></tr>
+    <tr><td>Kinkaku-ji</td><td>500 yen</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>2,300 yen</strong></td></tr>
+  </tbody>
+</table>
+<p><strong>Hotel tax:</strong> since March 2026, visitors pay between 200 and 10,000 yen per person per night, depending on the room price. Most ordinary hotels are at the lower end.</p>
+
+<h2>Getting around Kyoto</h2>
 <ul>
-  <li><strong>Gion District:</strong> The famous geisha district. Wander its preserved streets, especially at dusk, for a chance to spot a geiko or maiko on her way to an engagement.</li>
-  <li><strong>Arashiyama Bamboo Grove:</strong> A magical, otherworldly experience. Stroll through the towering stalks of bamboo, especially beautiful in the early morning light.</li>
-  <li><strong>Nishiki Market:</strong> "Kyoto's Kitchen" is a five-block long shopping street lined with more than one hundred shops and restaurants. Sample local delicacies and buy unique ingredients.</li>
+  <li><strong>Trains and subway first:</strong> they’re faster than the buses, which are often full.</li>
+  <li><strong>City buses:</strong> a ride costs 230 yen now. The city has approved a price of 360 yen for visitors, starting some time after April 2027.</li>
+  <li><strong>One-day subway and bus pass:</strong> 1,100 yen now. This will go up too.</li>
+  <li><strong>Bicycles:</strong> the centre is mostly flat, but only park in official bicycle parking. Police can now fine cyclists for breaking traffic rules.</li>
+  <li><strong>Large bags:</strong> leave them at your hotel or the station, not on a city bus.</li>
 </ul>
 
-<h2>Top Travel Tips</h2>
-<ul>
-  <li><strong>Rent a Bicycle:</strong> Kyoto is a relatively flat city, and cycling is a wonderful way to explore its neighborhoods at your own pace.</li>
-  <li><strong>Try a Kaiseki Meal:</strong> Experience the pinnacle of Japanese haute cuisine with a traditional multi-course dinner that is as much a work of art as it is a meal.</li>
-  <li><strong>Respect Local Customs:</strong> Be mindful when visiting temples and shrines. Follow rules about photography, dress modestly, and maintain a quiet demeanor.</li>
-</ul>
+<h2>At temples and shrines</h2>
+<p>Speak quietly, take off your shoes where you’re asked to, and look for signs before you take photos. Many buildings don’t allow photos inside.</p>
+<p>Ready to plan? <a href="/itinerary-builder?destination=Kyoto">Make your own Kyoto itinerary</a> with Wanderwise AI for your dates, budget and interests, then move or replace any activity.</p>
 `,
   },
   {
     id: 7,
     slug: 'lisbon-portugal-the-vibrant-coastal-capital',
-    title: 'Lisbon, Portugal: The Vibrant Coastal Capital',
+    title: 'First Time in Lisbon: Sights, Trams, and What’s Closed',
     author: 'Wanderwise AI',
     date: 'June 24, 2024',
+    updated: 'December 28, 2026',
     imageId: 'blog-post-7',
     imageHint: 'lisbon portugal',
     excerpt:
-      'Get lost in the colorful streets, historic trams, and soulful Fado music of Lisbon, a city that perfectly blends tradition and modernity.',
+      'A first-time guide to Lisbon: Alfama, Belém, Tram 28 and Sintra, with current ticket prices, closing days and the lifts and funiculars that are not running.',
     content: `
-<h2>A City of Seven Hills, Color, and Light</h2>
-<p>Perched on the edge of the Atlantic Ocean, Lisbon is a city that effortlessly blends traditional heritage with striking modernism. With its pastel-colored buildings, historic trams, and soulful Fado music, Portugal's capital is a feast for the senses.</p>
+<p>Lisbon is a city of hills, tiles, old trams and river views. Some things have changed since many guides were written: the famous funiculars aren’t running, Belém Tower needs a booked time, and several tickets cost more.</p>
 
-<h2>Iconic Sights and Experiences</h2>
+<p><em>We checked the prices and opening times below on 28 December 2026, using official sources where we could. They change often, so follow the links before you book.</em></p>
+
+<h2>What’s closed right now</h2>
+<p>The Glória, Bica and Lavra funiculars and the Santa Justa lift have been closed since a serious accident on the Glória line in September 2025. There’s no opening date yet. Walk, or take a bus or tram up the hills.</p>
+
+<h2>Alfama and the old hills</h2>
+<p>Alfama is the oldest part of Lisbon, with narrow streets that are best explored on foot. São Jorge Castle, at the top, costs €17 and has wide views over the city. For a free view, go to Miradouro da Senhora do Monte at sunset.</p>
+<h3>Tram 28</h3>
+<p>The yellow Tram 28 goes through Graça, Alfama, Baixa and Estrela. It’s a normal city tram, and it gets very full. Go early in the morning, start at Martim Moniz or Campo de Ourique, and keep your phone and wallet safe, because pickpockets use this line.</p>
+<p>A ticket bought on the tram costs €3.30. With a €0.50 navegante card loaded with credit, called “zapping”, the same ride costs €1.72.</p>
+
+<h2>Belém</h2>
 <ul>
-  <li><strong>Tram 28:</strong> This historic tram rattles and squeaks its way through the city's most picturesque neighborhoods, including Alfama, Baixa, and Graça. It's a tour and a mode of transport in one.</li>
-  <li><strong>Belém Tower & Jerónimos Monastery:</strong> These UNESCO World Heritage sites are stunning examples of Manueline architecture, celebrating Portugal's Age of Discovery.</li>
-  <li><strong>Alfama District:</strong> Get lost in the maze-like, cobblestone streets of Lisbon's oldest neighborhood. Climb up to São Jorge Castle for breathtaking views.</li>
+  <li><strong>Belém Tower:</strong> it reopened in May 2026 after repairs. Tickets cost €15 and you must choose a time.</li>
+  <li><strong>Jerónimos Monastery:</strong> the cloister costs €18. The church next to it is free.</li>
+  <li><strong>Pastéis de Belém:</strong> this bakery has sold its custard tarts since 1837. The takeaway queue moves quickly.</li>
+</ul>
+<p>The tower and the monastery are both closed on Mondays, so visit Belém on another day.</p>
+
+<h2>Food and music</h2>
+<ul>
+  <li><strong>Time Out Market:</strong> many Lisbon restaurants under one roof. It’s easiest outside normal meal times.</li>
+  <li><strong>Fado:</strong> traditional Portuguese songs, often sad and beautiful. Alfama and Bairro Alto have small fado restaurants. Check the price before you sit down, and stay quiet during the songs.</li>
 </ul>
 
-<h2>Culinary Delights</h2>
-<ul>
-  <li><strong>Pastéis de Nata:</strong> You cannot leave Lisbon without trying these iconic egg custard tarts. The original recipe is from Pastéis de Belém, but many bakeries have excellent versions.</li>
-  <li><strong>Time Out Market (Mercado da Ribeira):</strong> A vibrant food hall where top chefs and restaurants offer modern takes on Portuguese classics.</li>
-  <li><strong>Fado Music:</strong> For a truly authentic experience, book a table at a Fado restaurant in Alfama or Bairro Alto. Enjoy a traditional dinner accompanied by the soulful and melancholic sounds of Fado.</li>
-</ul>
+<h2>Day trip to Sintra</h2>
+<p>The train from Rossio station takes about 40 minutes. For Pena Palace, the palace and park cost €20 and the park alone costs €12. Your ticket has a fixed time for the palace door, and late visitors aren’t let in. The walk from the park gate takes about 30 minutes, so arrive early. Book on the <a href="https://www.parquesdesintra.pt/en/" target="_blank" rel="noopener noreferrer">official website</a>.</p>
 
-<h2>Top Travel Tips</h2>
+<h2>How much does it cost?</h2>
+<p>These are prices for one adult in the city:</p>
+<table>
+  <thead><tr><th>What</th><th>Price</th></tr></thead>
+  <tbody>
+    <tr><td>Jerónimos Monastery</td><td>€18.00</td></tr>
+    <tr><td>São Jorge Castle</td><td>€17.00</td></tr>
+    <tr><td>Belém Tower</td><td>€15.00</td></tr>
+    <tr><td>Metro, bus and tram for 24 hours</td><td>€7.25</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>€57.25</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>Getting around Lisbon</h2>
 <ul>
-  <li><strong>Explore on Foot:</strong> Lisbon is a city best explored on foot, but be prepared for hills! Comfortable shoes are a must.</li>
-  <li><strong>Day Trip to Sintra:</strong> Just a short train ride away, the fairytale town of Sintra with its whimsical palaces (like Pena Palace) is an essential day trip.</li>
-  <li><strong>Enjoy the Miradouros:</strong> Lisbon is famous for its viewpoints (miradouros). Find one, like Miradouro da Senhora do Monte, grab a drink, and watch the sunset over the city.</li>
+  <li><strong>From the airport:</strong> the red metro line goes into the city. A single ticket costs €1.90.</li>
+  <li><strong>24-hour ticket:</strong> €7.25 for the metro, buses and trams, including Tram 28.</li>
+  <li><strong>Shoes:</strong> the stone pavements are steep and get slippery in the rain.</li>
 </ul>
+<p>Ready to plan? <a href="/itinerary-builder?destination=Lisbon">Make your own Lisbon itinerary</a> with Wanderwise AI for your dates, budget and interests, then move or replace any activity.</p>
 `,
   },
   {
     id: 8,
     slug: 'cairo-egypt-gateway-to-ancient-wonders',
-    title: 'Cairo, Egypt: Gateway to Ancient Wonders',
+    title: 'First Time in Cairo: Pyramids, Museums, and Costs',
     author: 'Wanderwise AI',
     date: 'June 28, 2024',
+    updated: 'December 28, 2026',
     imageId: 'blog-post-8',
     imageHint: 'cairo egypt',
     excerpt:
-      'Uncover the mysteries of the pharaohs, from the Pyramids of Giza to the bustling Khan el-Khalili bazaar, in the heart of Egypt.',
+      'A first-time guide to Cairo: the new entrance to the Pyramids, the Grand Egyptian Museum, the royal mummies and old Cairo, with current ticket prices.',
     content: `
-<h2>A Chaotic, Captivating Tapestry of History</h2>
-<p>Cairo is a mega-city, a whirlwind of sights, sounds, and smells that is both exhilarating and overwhelming. As the gateway to the wonders of Ancient Egypt, it's a city where millennia of history are woven into the fabric of modern life.</p>
+<p>Cairo has changed a lot for visitors. The Grand Egyptian Museum is now fully open, the Pyramids have a new entrance, and Tutankhamun’s treasures have moved. Here’s how to plan a first visit.</p>
 
-<h2>Pharaonic Marvels</h2>
+<p><em>We checked the prices and opening times below on 28 December 2026, using official sources where we could. They change often, so follow the links before you book.</em></p>
+
+<h2>Before you go</h2>
 <ul>
-  <li><strong>The Pyramids of Giza and the Sphinx:</strong> The last surviving wonder of the ancient world. Standing at the foot of these monumental tombs is a humbling, once-in-a-lifetime experience. <strong>Tip:</strong> Consider hiring a guide to navigate the site and explain its history.</li>
-  <li><strong>The Grand Egyptian Museum (GEM):</strong> (Check for opening status) Set to be the world's largest archaeological museum, it will house the entire Tutankhamun collection and countless other artifacts. The older Egyptian Museum in Tahrir Square is also a treasure trove.</li>
-  <li><strong>Saqqara & Memphis:</strong> Take a day trip to see the Step Pyramid of Djoser at Saqqara, the world's oldest major stone structure, and the former capital of ancient Egypt, Memphis.</li>
+  <li><strong>Visa:</strong> most visitors need one. A single-entry tourist e-visa costs $30 on the <a href="https://visa2egypt.gov.eg/eVisa/FAQ" target="_blank" rel="noopener noreferrer">official Egyptian website</a>. The fee may change in 2027, and your passport must be valid for at least 6 months after you arrive.</li>
+  <li><strong>Safety advice:</strong> read your government’s travel advice first. For the UK, that’s <a href="https://www.gov.uk/foreign-travel-advice/egypt" target="_blank" rel="noopener noreferrer">GOV.UK</a>.</li>
+  <li><strong>Bring a bank card:</strong> the Pyramids ticket office doesn’t take cash. Keep small notes for tips.</li>
 </ul>
 
-<h2>Islamic and Coptic Cairo</h2>
+<h2>The Pyramids of Giza and the Sphinx</h2>
+<p>The main entrance is now the Great Gate on the Fayoum road, not the old gate near the Sphinx. Some drivers still go to the wrong place, so check before you set off. A ticket costs 700 Egyptian pounds and includes the electric buses between the pyramids. Going inside the Great Pyramid costs 1,500 pounds more.</p>
+<p>Arrive when it opens, at about 7am, when it’s cooler and quieter. The last entry is at about 4pm.</p>
+<p><strong>Camel and horse rides:</strong> agree the full price, including getting off, before you get on. Be careful with “free” photos and gifts, because you’ll often be asked for money afterwards. Buy tickets only at the entrance or on the <a href="https://egymonuments.com/" target="_blank" rel="noopener noreferrer">official website</a>.</p>
+
+<h2>The museums</h2>
 <ul>
-  <li><strong>Khan el-Khalili:</strong> A famous and sprawling bazaar where you can haggle for spices, textiles, lanterns, and souvenirs. It's a chaotic and atmospheric experience.</li>
-  <li><strong>Islamic Cairo:</strong> Explore historic mosques like the Mosque-Madrassa of Sultan Hassan and the Al-Azhar Mosque, some of the finest examples of Islamic architecture in the world.</li>
-  <li><strong>Coptic Cairo:</strong> The heart of Egypt's Christian community, this area is home to the "Hanging Church" and the Coptic Museum.</li>
+  <li><strong>Grand Egyptian Museum:</strong> close to the Pyramids, with all of Tutankhamun’s treasures, including the gold mask. A ticket costs 1,830 pounds and has a fixed time. Allow at least half a day.</li>
+  <li><strong>National Museum of Egyptian Civilization:</strong> this is where you’ll find the royal mummies, including Ramses II. The ticket costs 550 pounds and includes the mummies.</li>
+  <li><strong>Egyptian Museum, Tahrir Square:</strong> the historic museum is still open and full of statues, coffins and jewellery, but Tutankhamun’s treasures aren’t there any more. It costs 550 pounds.</li>
 </ul>
 
-<h2>Top Travel Tips</h2>
+<h2>Saqqara and Memphis</h2>
+<p>Saqqara is home to the Step Pyramid of Djoser, which is older than the Pyramids of Giza. It’s much quieter, and a ticket costs 600 pounds. You can combine it with Memphis, the ancient capital, in one day with a driver.</p>
+
+<h2>Old Cairo</h2>
 <ul>
-  <li><strong>Be Prepared for Traffic:</strong> Cairo's traffic is legendary. Plan your travel times accordingly and consider using ride-sharing apps like Uber or Careem.</li>
-  <li><strong>Haggling is Expected:</strong> In markets like Khan el-Khalili, bargaining is part of the culture. Start at about half the asking price and negotiate with a smile.</li>
-  <li><strong>Dress Conservatively:</strong> When visiting religious sites, it's respectful for both men and women to cover their shoulders and knees. Women may also need a headscarf.</li>
+  <li><strong>Coptic Cairo:</strong> the Hanging Church and the other old churches are free. The Coptic Museum costs 280 pounds.</li>
+  <li><strong>Historic Cairo:</strong> see the Mosque of Sultan Hassan and Al-Azhar Mosque, then walk to the market.</li>
+  <li><strong>Khan el-Khalili:</strong> a huge market for lamps, spices and gifts. Ask the price, offer less, and smile. It’s fine to walk away.</li>
 </ul>
+
+<h2>How much does it cost?</h2>
+<p>These are prices for one adult visiting from abroad. The total is about €60.</p>
+<table>
+  <thead><tr><th>What</th><th>Price</th></tr></thead>
+  <tbody>
+    <tr><td>Grand Egyptian Museum</td><td>1,830 pounds</td></tr>
+    <tr><td>Pyramids of Giza, outside only</td><td>700 pounds</td></tr>
+    <tr><td>Museum of Egyptian Civilization</td><td>550 pounds</td></tr>
+    <tr><td>Egyptian Museum, Tahrir Square</td><td>550 pounds</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>3,630 pounds</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>Good to know</h2>
+<ul>
+  <li><strong>Traffic:</strong> short trips can take a long time. Do Giza and the Grand Egyptian Museum on the same day.</li>
+  <li><strong>Transport:</strong> Uber and Careem show you the price before you travel. The metro is useful for Tahrir Square and Coptic Cairo.</li>
+  <li><strong>Clothes:</strong> cover your shoulders and knees at mosques and churches. Women may need a scarf for their hair in mosques.</li>
+  <li><strong>Ramadan:</strong> expected from about 8 February to 9 March 2027. Many places close earlier.</li>
+</ul>
+<p>Ready to plan? <a href="/itinerary-builder?destination=Cairo">Make your own Cairo itinerary</a> with Wanderwise AI for your dates, budget and interests, then move or replace any activity.</p>
 `,
   },
   {
