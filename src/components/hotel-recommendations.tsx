@@ -1,6 +1,6 @@
 import type { GenerateSmartItineraryOutput } from '@/ai/flows/generate-smart-itineraries';
 
-import ExpediaHotelsLink from '@/components/expedia-hotels-link';
+import { HotelsLink } from '@/components/partner-link';
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
@@ -104,7 +104,7 @@ export default function HotelRecommendations({
           </div>
         )}
 
-        <ExpediaHotelsLink
+        <HotelsLink
           destination={destination}
           startDate={startDate}
           days={days}

@@ -3,9 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
-import ExpediaHotelsLink, {
+import {
   CommissionNote,
-} from '@/components/expedia-hotels-link';
+  HotelsLink,
+  ToursLink,
+} from '@/components/partner-link';
 import { Button } from '@/components/ui/button';
 import type { Metadata } from 'next';
 import { SITE_URL, pageMetadata } from '@/lib/site';
@@ -858,8 +860,8 @@ function stripHtml(html: string) {
   return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** Guides that end with a hotel link. The country keeps Expedia's search exact. */
-const HOTEL_CITIES: Record<string, string> = {
+/** Guides that end with booking links. The country keeps each search exact. */
+const GUIDE_CITIES: Record<string, string> = {
   '2-day-tangier-itinerary-medina-kasbah-and-coast': 'Tangier, Morocco',
   'paris-france-the-ultimate-cultural-getaway': 'Paris, France',
   'a-journey-through-time-in-rome-italy': 'Rome, Italy',
@@ -998,21 +1000,32 @@ export default function BlogPostPage({ params }: Props) {
               >
                 View Paris Hotels on Expedia
               </a>
-              <CommissionNote className="mt-2" />
+              <CommissionNote partner="Expedia" className="mt-2" />
             </div>
           </div>
         )}
 
-        {HOTEL_CITIES[post.slug] && (
+        {GUIDE_CITIES[post.slug] && (
           <div className="mt-8 rounded-2xl border p-6">
             <h2 className="text-2xl font-semibold">
-              Find a hotel in {HOTEL_CITIES[post.slug].split(',')[0]}
+              Find a hotel in {GUIDE_CITIES[post.slug].split(',')[0]}
             </h2>
             <p className="mt-3 text-muted-foreground">
               Compare prices and check what is free on your dates.
             </p>
-            <ExpediaHotelsLink
-              destination={HOTEL_CITIES[post.slug]}
+            <HotelsLink
+              destination={GUIDE_CITIES[post.slug]}
+              className="mt-5"
+            />
+
+            <h2 className="mt-8 border-t pt-8 text-2xl font-semibold">
+              Book tours and tickets
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Compare guided tours and entry tickets before you go.
+            </p>
+            <ToursLink
+              destination={GUIDE_CITIES[post.slug]}
               className="mt-5"
             />
           </div>

@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import HotelRecommendations from '@/components/hotel-recommendations';
+import ToursCard from '@/components/tours-card';
 import TripIntelligence from '@/components/trip-intelligence';
 import TripDays from '@/components/trip-days';
 import TripWeather from '@/components/trip-weather';
@@ -540,6 +541,8 @@ export default function SavedItineraryPage() {
             startDate={data.startDate}
             days={Number(data.duration)}
           />
+
+          <ToursCard destination={data.destination} />
         </aside>
       </div>
 

@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { ExternalLink } from 'lucide-react';
 
 import HotelRecommendations from '@/components/hotel-recommendations';
+import ToursCard from '@/components/tours-card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -140,6 +141,8 @@ export default async function SharedTripPage({ params }: PageProps) {
         destination={destination}
         recommendations={itinerary.hotelRecommendations}
       />
+
+      <ToursCard destination={destination} />
 
       <section className="rounded-2xl bg-slate-950 p-6 text-center text-white sm:p-8">
         <h2 className="text-2xl font-bold">Plan your own trip</h2>

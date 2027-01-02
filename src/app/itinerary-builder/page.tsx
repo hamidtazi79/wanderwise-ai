@@ -10,8 +10,8 @@ import {
 } from 'lucide-react';
 
 import { ItineraryForm } from './itinerary-form';
-import { CommissionNote } from '@/components/expedia-hotels-link';
 import ExpediaWidget from '@/components/ExpediaWidget';
+import { CommissionNote } from '@/components/partner-link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { pageMetadata } from '@/lib/site';
 
@@ -164,7 +164,7 @@ export default function ItineraryBuilderPage() {
                     Compare travel options with our Expedia partner widget.
                   </p>
 
-                  <CommissionNote className="mt-1" />
+                  <CommissionNote partner="Expedia" className="mt-1" />
                 </div>
               </div>
 

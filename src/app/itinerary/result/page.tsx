@@ -28,6 +28,7 @@ import { useToast } from '@/hooks/use-toast';
 import type { GenerateSmartItineraryOutput } from '@/ai/flows/generate-smart-itineraries';
 import { SignupSaveDialog } from '@/components/signup-save-dialog';
 import HotelRecommendations from '@/components/hotel-recommendations';
+import ToursCard from '@/components/tours-card';
 import PremiumTripMap from '@/components/premium-trip-map';
 import TripIntelligence from '@/components/trip-intelligence';
 import TripWeather from '@/components/trip-weather';
@@ -854,6 +855,8 @@ function ItineraryResultContent() {
               startDate={itineraryData.startDate}
               days={Number(itineraryData.duration)}
             />
+
+            <ToursCard destination={itineraryData.destination} />
           </aside>
         </div>
       </main>
