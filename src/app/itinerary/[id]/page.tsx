@@ -537,6 +537,8 @@ export default function SavedItineraryPage() {
           <HotelRecommendations
             destination={data.destination}
             recommendations={parsedTrip?.hotelRecommendations}
+            startDate={data.startDate}
+            days={Number(data.duration)}
           />
         </aside>
       </div>

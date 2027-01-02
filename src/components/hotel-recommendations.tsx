@@ -1,5 +1,6 @@
 import type { GenerateSmartItineraryOutput } from '@/ai/flows/generate-smart-itineraries';
 
+import ExpediaHotelsLink from '@/components/expedia-hotels-link';
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
@@ -15,6 +16,8 @@ type HotelRecommendations =
 type HotelRecommendationsProps = {
   destination: string;
   recommendations?: HotelRecommendations;
+  startDate?: string;
+  days?: number;
 };
 
 function formatUsd(value: number) {
@@ -28,6 +31,8 @@ function formatUsd(value: number) {
 export default function HotelRecommendations({
   destination,
   recommendations,
+  startDate,
+  days,
 }: HotelRecommendationsProps) {
   const hotels = recommendations ?? [];
   const hasRecommendations = hotels.length === 3;
@@ -98,6 +103,12 @@ export default function HotelRecommendations({
             <span className="capitalize">{destination}</span>.
           </div>
         )}
+
+        <ExpediaHotelsLink
+          destination={destination}
+          startDate={startDate}
+          days={days}
+        />
       </CardContent>
     </Card>
   );

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MapPin, Sparkles, Plane } from 'lucide-react';
 
+import ExpediaHotelsLink from '@/components/expedia-hotels-link';
 import { destinations, DestinationSlug } from '@/lib/destinations';
 import { pageMetadata } from '@/lib/site';
 
@@ -148,6 +149,20 @@ export default function DestinationPage({ params }: Props) {
             </span>
           </Link>
         )}
+
+        <div className="mt-12 rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
+          <h2 className="text-2xl font-bold">
+            Find a hotel in {destination.name}
+          </h2>
+          <p className="mt-3 text-slate-300">
+            Compare prices and check what is free on your dates.
+          </p>
+          <ExpediaHotelsLink
+            destination={`${destination.name}, ${destination.country}`}
+            className="mt-5"
+            noteClassName="text-slate-400"
+          />
+        </div>
 
         <div className="mt-12 rounded-3xl border border-slate-800 bg-slate-900/60 p-8 text-center">
           <h2 className="text-3xl font-bold">

@@ -103,6 +103,13 @@ export default function PrivacyPage() {
               </li>
             </ul>
             <p className="text-sm text-slate-300">
+              Some pages link to Expedia. If you open one of these links,
+              Expedia may use its own cookies to see that the visit came from
+              us, and may pay us a commission if you book. The link includes
+              your destination and, if you chose them, your travel dates. It
+              does not include your name or email.
+            </p>
+            <p className="text-sm text-slate-300">
               You can control certain cookies through your browser settings. Some
               features may not work properly if you disable cookies.
             </p>
