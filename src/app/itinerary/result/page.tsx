@@ -42,6 +42,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { isPremiumProfile, TRIP_PASS } from '@/lib/premium';
 
 interface StoredItineraryData {
   destination: string;
@@ -55,6 +56,7 @@ interface StoredItineraryData {
 
 interface UserProfileData {
   subscriptionStatus?: string;
+  subscriptionCurrentPeriodEnd?: string | null;
 }
 
 type ParsedTrip = GenerateSmartItineraryOutput;
@@ -554,7 +556,7 @@ function PremiumUpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
 
         <div className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-3xl font-bold">$9.99/month</p>
+            <p className="text-3xl font-bold">{TRIP_PASS.price} for {TRIP_PASS.days} days</p>
 
             <p className="text-xs text-muted-foreground">
               Start free. Upgrade only when you need more.
@@ -706,11 +708,7 @@ function ItineraryResultContent() {
           ? (profileSnapshot.data() as UserProfileData)
           : undefined;
 
-        const premium =
-          Boolean(profileData?.subscriptionStatus) &&
-          profileData?.subscriptionStatus !== 'free';
-
-        setIsPremium(premium);
+        setIsPremium(isPremiumProfile(profileData));
       } catch (error) {
         console.error('Error loading subscription status:', error);
 

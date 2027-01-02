@@ -3,6 +3,7 @@
 import { getAdminDb, verifyUser } from '@/lib/firebase-admin';
 import { isTripDate } from '@/lib/trip-dates';
 import { getTripWeather, type TripWeather } from '@/lib/weather';
+import { isPremiumProfile } from '@/lib/premium';
 
 type WeatherRequest = {
   latitude: number;
@@ -40,9 +41,8 @@ export async function loadTripWeather(
     const profile = (
       await getAdminDb().collection('users').doc(uid).get()
     ).data();
-    const status = profile?.subscriptionStatus;
 
-    if (!status || status === 'free') {
+    if (!isPremiumProfile(profile)) {
       return { ok: false, reason: 'premium' };
     }
 

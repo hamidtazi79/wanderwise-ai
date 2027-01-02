@@ -41,6 +41,7 @@ import TripDays from '@/components/trip-days';
 import TripWeather from '@/components/trip-weather';
 import ShareTripDialog from '@/components/share-trip-dialog';
 import PremiumTripMap from '@/components/premium-trip-map';
+import { isPremiumProfile, TRIP_PASS } from '@/lib/premium';
 
 type StoredItineraryData = {
   destination: string;
@@ -270,7 +271,7 @@ function PremiumUpgradeCard() {
         </div>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-2xl font-bold">$9.99/month</p>
+          <p className="text-2xl font-bold">{TRIP_PASS.price} for {TRIP_PASS.days} days</p>
           <Button asChild>
             <Link href="/pricing">Upgrade to Premium</Link>
           </Button>
@@ -336,9 +337,7 @@ export default function SavedItineraryPage() {
 
   const { data: userProfile, isLoading: isProfileLoading } =
     useDoc(userProfileRef);
-  const isSubscribed =
-    Boolean(userProfile?.subscriptionStatus) &&
-    userProfile.subscriptionStatus !== 'free';
+  const isSubscribed = isPremiumProfile(userProfile);
 
   const parsedTrip = useMemo(
     () => parseItinerary(itinerary?.generatedItinerary),

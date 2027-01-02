@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { useUser, useFirestore, useMemoFirebase } from '@/firebase/provider';
 import { useDoc } from '@/firebase/firestore/use-doc';
 import { doc } from 'firebase/firestore';
+import { isPremiumProfile } from '@/lib/premium';
 
 declare global {
   interface Window {
@@ -47,8 +48,7 @@ export default function AdSenseSlot({
 
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
-  const subscriptionStatus = userProfile?.subscriptionStatus ?? 'free';
-  const isFreeTier = !user || subscriptionStatus === 'free';
+  const isFreeTier = !user || !isPremiumProfile(userProfile);
   const isAdPage = !ADS_DISABLED_ON_PAGES.includes(pathname);
   const showAd = isFreeTier && isAdPage;
 

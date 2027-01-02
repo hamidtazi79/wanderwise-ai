@@ -64,6 +64,7 @@ import { ToastAction } from '@/components/ui/toast';
 import { cancelMySubscription } from './actions';
 import { applyNewCard, refreshMySubscription } from './plan-actions';
 import { getDestinationImage } from '@/lib/getDestinationImage';
+import { getPlanLabel, getPlanStatus, TRIP_PASS } from '@/lib/premium';
 
 
 function formatTripDate(createdAt?: string) {
@@ -275,7 +276,10 @@ function SubscriptionTab() {
     }
   }, [user, toast]);
 
-  const planName = userProfile?.subscriptionStatus || 'free';
+  const planName = getPlanStatus(userProfile);
+  const hasTripPass = planName === TRIP_PASS.id;
+  const hasEndedPass =
+    planName === 'free' && userProfile?.subscriptionStatus === TRIP_PASS.id;
   const isSubscribed = planName !== 'free';
   const isPaymentDue = planName === 'past_due';
   const isCancellationScheduled = !!userProfile?.subscriptionCancelAtPeriodEnd;
@@ -369,7 +373,7 @@ function SubscriptionTab() {
                 Current Plan
               </p>
               <p className="text-xl font-bold capitalize text-primary">
-                {isPaymentDue ? 'Premium' : planName}
+                {isPaymentDue ? 'Premium' : getPlanLabel(planName)}
               </p>
             </Card>
 
@@ -395,7 +399,7 @@ function SubscriptionTab() {
                     <Calendar className="h-5 w-5 text-muted-foreground" />
                     <div>
                       <p className="text-sm font-medium text-muted-foreground">
-                        Subscription Date
+                        {hasTripPass ? 'Bought On' : 'Subscription Date'}
                       </p>
                       <p className="font-semibold">
                         {format(
@@ -412,7 +416,7 @@ function SubscriptionTab() {
                     <Repeat className="h-5 w-5 text-muted-foreground" />
                     <div>
                       <p className="text-sm font-medium text-muted-foreground">
-                        {isCancellationScheduled
+                        {isCancellationScheduled || hasTripPass
                           ? 'Access Until'
                           : 'Next Renewal Date'}
                       </p>
@@ -429,7 +433,7 @@ function SubscriptionTab() {
           </p>
         )}
 
-        {user && isSubscribed && !isCancellationScheduled && (
+        {user && isSubscribed && !hasTripPass && !isCancellationScheduled && (
           <ChangePlan
             user={user}
             currentPlan={planName}
@@ -438,13 +442,23 @@ function SubscriptionTab() {
           />
         )}
 
-        {user && isSubscribed && !isCancellationScheduled && (
+        {user && isSubscribed && !hasTripPass && !isCancellationScheduled && (
           <UpdateCard user={user} isPaymentDue={isPaymentDue} />
         )}
       </CardContent>
 
       <CardFooter className="border-t pt-6">
-        {isSubscribed ? (
+        {hasTripPass ? (
+          <div className="w-full">
+            <p className="mb-4 text-sm leading-6 text-muted-foreground">
+              Your Trip Pass was one payment. It does not renew, so there is
+              nothing to cancel.
+            </p>
+            <Button asChild variant="outline" className="min-h-11">
+              <Link href="/pricing">Add more days</Link>
+            </Button>
+          </div>
+        ) : isSubscribed ? (
           <div className="w-full">
             <p className="mb-4 text-sm text-muted-foreground">
               {isCancellationScheduled
@@ -496,12 +510,20 @@ function SubscriptionTab() {
             )}
           </div>
         ) : (
-          <Button
-            asChild
-            className="bg-accent text-accent-foreground hover:bg-accent/90"
-          >
-            <Link href="/pricing">Upgrade to Premium</Link>
-          </Button>
+          <div className="w-full">
+            {hasEndedPass && (
+              <p className="mb-4 text-sm leading-6 text-muted-foreground">
+                Your Trip Pass ended on {renewalDate}. Your saved trips are
+                still here.
+              </p>
+            )}
+            <Button
+              asChild
+              className="bg-accent text-accent-foreground hover:bg-accent/90"
+            >
+              <Link href="/pricing">Upgrade to Premium</Link>
+            </Button>
+          </div>
         )}
       </CardFooter>
     </Card>
@@ -533,7 +555,8 @@ function OverviewTab({
     useDoc(userProfileRef);
   const { data: itineraries } = useCollection(itinerariesQuery);
 
-  const isSubscribed = userProfile?.subscriptionStatus !== 'free';
+  const planStatus = getPlanStatus(userProfile);
+  const isSubscribed = planStatus !== 'free';
 
   if (isProfileLoading) {
     return (
@@ -598,9 +621,7 @@ function OverviewTab({
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold capitalize">
-              {userProfile?.subscriptionStatus === 'past_due'
-                ? 'Payment needed'
-                : userProfile?.subscriptionStatus || 'Free'}
+              {getPlanLabel(planStatus)}
             </div>
             <p className="text-xs text-muted-foreground">
               {isSubscribed
@@ -657,9 +678,7 @@ function OverviewTab({
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold capitalize">
-              {userProfile?.subscriptionStatus === 'past_due'
-                ? 'Payment needed'
-                : userProfile?.subscriptionStatus || 'Free'}
+              {getPlanLabel(planStatus)}
             </div>
             <p className="text-xs text-muted-foreground">Current plan</p>
           </CardContent>

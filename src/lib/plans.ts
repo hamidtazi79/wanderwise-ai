@@ -1,15 +1,19 @@
 export type PlanId = 'weekly' | 'monthly' | 'yearly';
 
-/** From shortest to longest, with the prices set in Stripe. */
+/**
+ * From shortest to longest, with the prices set in Stripe. Weekly and monthly
+ * are no longer sold, but people who already have them keep them.
+ */
 export const PLANS: {
   id: PlanId;
   label: string;
   price: string;
   period: string;
+  isSold: boolean;
 }[] = [
-  { id: 'weekly', label: 'Weekly', price: '$3.99', period: '/ week' },
-  { id: 'monthly', label: 'Monthly', price: '$9.99', period: '/ month' },
-  { id: 'yearly', label: 'Yearly', price: '$47.99', period: '/ year' },
+  { id: 'weekly', label: 'Weekly', price: '$3.99', period: '/ week', isSold: false },
+  { id: 'monthly', label: 'Monthly', price: '$9.99', period: '/ month', isSold: false },
+  { id: 'yearly', label: 'Yearly', price: '$47.99', period: '/ year', isSold: true },
 ];
 
 export function isPlanId(value: unknown): value is PlanId {

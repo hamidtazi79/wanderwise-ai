@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useUser } from '@/firebase/provider';
+import { TRIP_PASS } from '@/lib/premium';
 
 const popularDestinations = [
   {
@@ -384,9 +385,9 @@ export default function HomePage() {
                 For travelers who want unlimited planning and advanced tools.
               </p>
 
-              <p className="mt-4 text-3xl font-bold">$9.99</p>
+              <p className="mt-4 text-3xl font-bold">{TRIP_PASS.price}</p>
               <p className="text-xs text-slate-400">
-                per month · or{' '}
+                one payment for {TRIP_PASS.days} days · or{' '}
                 <span className="font-semibold">$47.99/year</span>
               </p>
 

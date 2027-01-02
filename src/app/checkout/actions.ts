@@ -4,14 +4,10 @@ import Stripe from 'stripe';
 import { headers } from 'next/headers';
 
 import { getAdminDb, verifyUser } from '@/lib/firebase-admin';
-
-type Plan = 'weekly' | 'monthly' | 'yearly';
-
-const PRICE_IDS: Record<Plan, string | undefined> = {
-  weekly: process.env.STRIPE_WEEKLY_PRICE_ID,
-  monthly: process.env.STRIPE_MONTHLY_PRICE_ID,
-  yearly: process.env.STRIPE_YEARLY_PRICE_ID,
-};
+import { isPlanId, PLANS } from '@/lib/plans';
+import { getPlanStatus, isPremiumProfile, TRIP_PASS } from '@/lib/premium';
+import { getPriceIds } from '@/lib/stripe-subscriptions';
+import { grantTripPass, isPaidTripPass } from '@/lib/trip-pass';
 
 function getStripe() {
   const secret = process.env.STRIPE_SECRET_KEY;
@@ -26,61 +22,104 @@ function getStripe() {
   });
 }
 
-export async function createSubscriptionCheckoutSession(
-  plan: Plan,
-  userId: string
-): Promise<{ url: string }> {
+type CheckoutResult = { ok: true; url: string } | { ok: false; message: string };
+
+/** Opens Stripe's payment page for a Trip Pass or a yearly plan. */
+export async function createCheckoutSession(
+  plan: string,
+  idToken: string
+): Promise<CheckoutResult> {
   try {
-    const h = await headers();
-    const origin = h.get('origin') || 'https://www.wanderwise.uk';
+    const { uid } = await verifyUser(idToken);
+    const isPass = plan === TRIP_PASS.id;
+    const isSold = PLANS.some(({ id, isSold }) => isSold && id === plan);
 
-    const priceId = PRICE_IDS[plan];
-    if (!priceId) {
-      throw new Error(
-        `Missing PRICE ID for plan "${plan}". Check STRIPE_${plan.toUpperCase()}_PRICE_ID.`
-      );
+    if (!isPass && !isSold) {
+      return {
+        ok: false,
+        message:
+          'This plan is no longer available. Please choose one from the pricing page.',
+      };
     }
 
-    if (!priceId.startsWith('price_')) {
-      throw new Error(
-        `Invalid Price ID for "${plan}". Expected value starting with "price_".`
-      );
+    const profile = (
+      await getAdminDb().collection('users').doc(uid).get()
+    ).data();
+
+    if (isPremiumProfile(profile) && getPlanStatus(profile) !== TRIP_PASS.id) {
+      return {
+        ok: false,
+        message:
+          'You already have a Premium plan. You can manage it in your dashboard, under Billing.',
+      };
     }
 
-    const stripe = getStripe();
-
-    const successUrl = `${origin}/checkout-success?session_id={CHECKOUT_SESSION_ID}`;
-    const cancelUrl = `${origin}/pricing`;
-
-    const session = await stripe.checkout.sessions.create({
-      mode: 'subscription',
+    const origin = (await headers()).get('origin') || 'https://www.wanderwise.uk';
+    const shared = {
       payment_method_types: ['card'],
-      line_items: [{ price: priceId, quantity: 1 }],
-      // Shows an "Add promotion code" box. A card is only skipped when a
-      // code makes the subscription completely free.
+      // Shows an "Add promotion code" box.
       allow_promotion_codes: true,
-      payment_method_collection: 'if_required',
-      client_reference_id: userId,
-      metadata: {
-        plan,
-        userId,
-      },
-      success_url: successUrl,
-      cancel_url: cancelUrl,
-    });
+      client_reference_id: uid,
+      metadata: { plan, userId: uid },
+      success_url: `${origin}/checkout-success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/pricing`,
+    } satisfies Stripe.Checkout.SessionCreateParams;
+
+    const session = await getStripe().checkout.sessions.create(
+      isPass
+        ? {
+            ...shared,
+            mode: 'payment',
+            // The price is set here, so Stripe needs no extra setup.
+            line_items: [
+              {
+                quantity: 1,
+                price_data: {
+                  currency: 'usd',
+                  unit_amount: TRIP_PASS.amount,
+                  product_data: {
+                    name: `Wanderwise Trip Pass (${TRIP_PASS.days} days)`,
+                    description:
+                      'All Premium features. One payment, no renewal.',
+                  },
+                },
+              },
+            ],
+          }
+        : {
+            ...shared,
+            mode: 'subscription',
+            line_items: [{ price: getPriceId(plan), quantity: 1 }],
+            // A card is only skipped when a code makes the plan free.
+            payment_method_collection: 'if_required',
+          }
+    );
 
     if (!session.url) {
       throw new Error('Stripe session created but no URL was returned.');
     }
 
-    return { url: session.url };
-  } catch (err: any) {
-    console.error('Stripe create checkout session failed:', err);
-    throw new Error(err?.message || 'Failed to create Stripe checkout session.');
+    return { ok: true, url: session.url };
+  } catch (error) {
+    console.error('[checkout] Payment page could not open:', error);
+
+    return {
+      ok: false,
+      message:
+        'We could not open the payment page. You have not been charged. Please try again.',
+    };
   }
 }
 
-const PLANS: Plan[] = ['weekly', 'monthly', 'yearly'];
+function getPriceId(plan: string) {
+  const priceId = isPlanId(plan) ? getPriceIds()[plan] : undefined;
+
+  if (!priceId?.startsWith('price_')) {
+    throw new Error(`Missing or invalid Stripe price ID for the ${plan} plan.`);
+  }
+
+  return priceId;
+}
 
 /**
  * Turns on Premium after a real Stripe payment.
@@ -91,7 +130,7 @@ const PLANS: Plan[] = ['weekly', 'monthly', 'yearly'];
 export async function activateSubscription(
   sessionId: string,
   idToken: string
-): Promise<{ success: boolean; message: string }> {
+): Promise<{ success: boolean; message: string; passUntil?: string }> {
   try {
     const { uid } = await verifyUser(idToken);
 
@@ -104,6 +143,14 @@ export async function activateSubscription(
         success: false,
         message:
           'This payment belongs to a different account. Please log in with the account you used to pay.',
+      };
+    }
+
+    if (isPaidTripPass(session)) {
+      return {
+        success: true,
+        message: 'Your Trip Pass is active.',
+        passUntil: await grantTripPass(session, uid),
       };
     }
 
@@ -123,9 +170,9 @@ export async function activateSubscription(
       };
     }
 
-    const plan = PLANS.find((item) => item === session.metadata?.plan);
+    const plan = session.metadata?.plan;
 
-    if (!plan) {
+    if (!isPlanId(plan)) {
       return {
         success: false,
         message: 'We could not find the plan for this payment.',

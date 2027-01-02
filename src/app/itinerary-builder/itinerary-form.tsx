@@ -48,6 +48,7 @@ import { useDoc } from '@/firebase/firestore/use-doc';
 import { useToast } from '@/hooks/use-toast';
 import { trackMetaEvent } from '@/lib/gtag';
 import { addDays, getLocalToday, isTripDate } from '@/lib/trip-dates';
+import { isPremiumProfile } from '@/lib/premium';
 
 const formSchema = z.object({
   destination: z.string().min(2, {
@@ -110,9 +111,7 @@ export function ItineraryForm() {
 
   const { data: userProfile } = useDoc(userProfileRef);
 
-  const isSubscribed =
-    userProfile?.subscriptionStatus !== undefined &&
-    userProfile.subscriptionStatus !== 'free';
+  const isSubscribed = isPremiumProfile(userProfile);
 
   const itinerariesGenerated =
     typeof userProfile?.itinerariesGenerated === 'number'

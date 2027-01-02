@@ -142,6 +142,9 @@ export default function ChangePlan({
   }
 
   const shorter = PLANS.find(({ id }) => id === shorterPlan);
+  const choices = PLANS.filter(({ id, isSold }) => isSold && id !== currentPlan);
+
+  if (!choices.length) return null;
 
   return (
     <section>
@@ -151,7 +154,7 @@ export default function ChangePlan({
       </p>
 
       <ul className="mt-4 divide-y rounded-lg border">
-        {PLANS.filter(({ id }) => id !== currentPlan).map((plan) => (
+        {choices.map((plan) => (
           <li
             key={plan.id}
             className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"

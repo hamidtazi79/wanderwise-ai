@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 
 import { getAdminDb } from '@/lib/firebase-admin';
 import { getProfileFields } from '@/lib/stripe-subscriptions';
+import { grantTripPass, isPaidTripPass } from '@/lib/trip-pass';
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('STRIPE_SECRET_KEY is missing');
@@ -59,6 +60,11 @@ export async function POST(req: Request) {
             : session.customer?.id ?? null;
 
         if (!userId) {
+          break;
+        }
+
+        if (session.mode === 'payment') {
+          if (isPaidTripPass(session)) await grantTripPass(session, userId);
           break;
         }
 

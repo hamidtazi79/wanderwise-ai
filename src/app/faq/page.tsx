@@ -44,7 +44,7 @@ const faqItems = [
   {
     question: 'Can I change or cancel my plan?',
     answer:
-      'Yes. Open your dashboard and choose Billing. If you cancel, you keep Premium until the end of the time you have paid for.',
+      'Yes. Open your dashboard and choose Billing. If you cancel a yearly plan, you keep Premium until the end of the time you have paid for. A Trip Pass ends by itself after 30 days, so there is nothing to cancel.',
   },
 ];
 

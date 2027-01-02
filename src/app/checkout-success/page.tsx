@@ -9,13 +9,14 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { CheckCircle, Loader2, AlertCircle } from 'lucide-react';
+import { format } from 'date-fns';
 import Link from 'next/link';
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { activateSubscription } from '../checkout/actions';
 import { useUser } from '@/firebase/provider';
 
-function SuccessDisplay() {
+function SuccessDisplay({ passUntil }: { passUntil: string | null }) {
   return (
     <Card className="w-full max-w-md text-center">
       <CardHeader>
@@ -26,8 +27,9 @@ function SuccessDisplay() {
           Payment Successful!
         </CardTitle>
         <CardDescription className="pt-2">
-          Welcome to the Wanderwise AI Subscriber Plan. You now have unlimited
-          access to all premium features.
+          {passUntil
+            ? `Your Trip Pass is active until ${format(new Date(passUntil), 'd MMMM yyyy')}. It will not renew, so there is nothing to cancel.`
+            : 'Welcome to Wanderwise Premium. You now have all Premium features.'}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -76,7 +78,7 @@ function ProcessingPayment() {
     <div className="flex flex-col items-center justify-center gap-4 text-center">
       <Loader2 className="h-12 w-12 animate-spin text-primary" />
       <h1 className="text-2xl font-semibold">
-        Finalizing Your Subscription...
+        Confirming Your Payment...
       </h1>
       <p className="text-muted-foreground">
         Please wait while we confirm your payment and update your account.
@@ -94,6 +96,7 @@ function CheckoutSuccessContent() {
     'loading'
   );
   const [errorMessage, setErrorMessage] = useState('');
+  const [passUntil, setPassUntil] = useState<string | null>(null);
 
   useEffect(() => {
     const sessionId = searchParams.get('session_id');
@@ -118,6 +121,7 @@ function CheckoutSuccessContent() {
           throw new Error(result.message);
         }
 
+        setPassUntil(result.passUntil ?? null);
         setStatus('success');
       } catch (e: any) {
         console.error('Subscription update failed:', e);
@@ -140,7 +144,7 @@ function CheckoutSuccessContent() {
     return <ErrorDisplay message={errorMessage} />;
   }
 
-  return <SuccessDisplay />;
+  return <SuccessDisplay passUntil={passUntil} />;
 }
 
 export default function CheckoutSuccessPage() {

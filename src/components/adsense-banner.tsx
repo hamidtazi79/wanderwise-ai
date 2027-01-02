@@ -8,6 +8,7 @@ import { useFirestore } from '@/firebase/provider';
 import { Skeleton } from './ui/skeleton';
 import { Badge } from './ui/badge';
 import { usePathname } from 'next/navigation';
+import { isPremiumProfile } from '@/lib/premium';
 
 const ADS_DISABLED_ON_PAGES = ['/pricing', '/checkout', '/checkout-success'];
 
@@ -23,7 +24,7 @@ export function AdsenseBanner() {
 
   const { data: userProfile, isLoading } = useDoc(userProfileRef);
 
-  const isFreeTier = !user || userProfile?.subscriptionStatus === 'free';
+  const isFreeTier = !user || !isPremiumProfile(userProfile);
   const isAdPage = ADS_DISABLED_ON_PAGES.includes(pathname);
 
   if (isLoading || isUserLoading) {

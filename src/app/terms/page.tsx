@@ -80,9 +80,9 @@ export default function TermsPage() {
               3. Subscriptions &amp; Billing
             </h2>
             <p className="text-sm text-slate-300">
-              Wanderwise AI may offer free and paid subscription plans (for
-              example weekly, monthly, or yearly). When you subscribe to a paid
-              plan:
+              Wanderwise AI offers a free plan, a Trip Pass, and a yearly
+              subscription. Some members are on older weekly or monthly
+              subscriptions. When you buy a paid plan:
             </p>
             <ul className="list-disc space-y-2 pl-6 text-sm text-slate-300">
               <li>
@@ -90,7 +90,11 @@ export default function TermsPage() {
                 (Stripe).
               </li>
               <li>
-                Your subscription will typically renew automatically at the end
+                A Trip Pass is one payment for 30 days of Premium. It starts
+                when you pay, and it does not renew.
+              </li>
+              <li>
+                A subscription will typically renew automatically at the end
                 of each billing period unless you cancel before renewal.
               </li>
               <li>

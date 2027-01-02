@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
+import { format } from 'date-fns';
 import { doc } from 'firebase/firestore';
 import {
   ArrowRight,
@@ -20,6 +21,7 @@ import {
 } from 'lucide-react';
 
 import { PLANS } from '@/lib/plans';
+import { getPlanStatus, TRIP_PASS } from '@/lib/premium';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -41,7 +43,7 @@ import {
 } from '@/firebase/provider';
 import { useDoc } from '@/firebase/firestore/use-doc';
 
-type BillingCycle = 'weekly' | 'monthly' | 'yearly';
+type BillingCycle = 'trip' | 'yearly';
 
 type Plan = {
   id: BillingCycle;
@@ -60,32 +62,21 @@ type ComparisonFeature = {
   premium: ComparisonValue;
 };
 
-function getPrice(plan: BillingCycle) {
-  return PLANS.find(({ id }) => id === plan)?.price ?? '';
-}
-
 const plans: Record<BillingCycle, Plan> = {
-  weekly: {
-    id: 'weekly',
-    label: 'Weekly',
-    price: getPrice('weekly'),
-    period: '/ week',
-    note: 'Best for one short trip',
-  },
-  monthly: {
-    id: 'monthly',
-    label: 'Monthly',
-    price: getPrice('monthly'),
-    period: '/ month',
-    note: 'Best for active planners',
+  trip: {
+    id: 'trip',
+    label: TRIP_PASS.label,
+    price: TRIP_PASS.price,
+    period: `for ${TRIP_PASS.days} days`,
+    note: 'One payment. It never renews.',
   },
   yearly: {
     id: 'yearly',
     label: 'Yearly',
-    price: getPrice('yearly'),
+    price: PLANS.find(({ id }) => id === 'yearly')?.price ?? '',
     period: '/ year',
-    note: 'Best value for frequent travelers',
-    savings: 'Save 60%',
+    note: 'Renews every year.',
+    savings: 'Same as 6 passes',
   },
 };
 
@@ -210,14 +201,19 @@ const faqItems = [
       'Yes. You can generate and preview your first itineraries before deciding whether Premium is useful for you.',
   },
   {
-    question: 'Can I cancel my Premium subscription?',
+    question: 'Will I be charged again after a Trip Pass?',
+    answer:
+      'No. It is one payment for 30 days of Premium. It ends by itself, so there is nothing to cancel. If you buy another pass before it ends, the 30 days are added on.',
+  },
+  {
+    question: 'Can I cancel a yearly plan?',
     answer:
       'Yes. Open your dashboard, choose Billing, then Cancel subscription. You keep Premium until the end of the period you have paid for.',
   },
   {
-    question: 'Can I change from weekly to monthly or yearly?',
+    question: 'I have a weekly or monthly plan. What happens to it?',
     answer:
-      'Yes. Open your dashboard and choose Billing. A longer plan starts straight away, and you pay the price minus the days you have not used. A shorter plan starts when your current one ends.',
+      'Nothing changes. Your plan continues at the same price until you cancel it. You can move to yearly in your dashboard, under Billing.',
   },
   {
     question: 'How do I change my payment card?',
@@ -235,9 +231,9 @@ const faqItems = [
       'No. Travel prices are estimates and may change depending on dates, availability, season, and provider.',
   },
   {
-    question: 'What happens to my saved trips if I cancel?',
+    question: 'What happens to my saved trips when Premium ends?',
     answer:
-      'Your account remains available, but Premium-only access and unlimited features may become restricted when the subscription ends.',
+      'You keep your account and your saved trips. Premium tools, such as the trip map and PDF export, are locked until you have Premium again.',
   },
 ];
 
@@ -302,7 +298,7 @@ function ComparisonCell({ value }: { value: ComparisonValue }) {
 
 function PricingContent() {
   const [billingCycle, setBillingCycle] =
-    useState<BillingCycle>('monthly');
+    useState<BillingCycle>('trip');
 
   const { user } = useUser();
   const firestore = useFirestore();
@@ -320,9 +316,10 @@ function PricingContent() {
     isLoading: isProfileLoading,
   } = useDoc(userProfileRef);
 
-  const isSubscribed =
-    Boolean(userProfile?.subscriptionStatus) &&
-    userProfile?.subscriptionStatus !== 'free';
+  const planStatus = getPlanStatus(userProfile);
+  const hasTripPass = planStatus === TRIP_PASS.id;
+  // A pass holder can still buy more days, or a yearly plan.
+  const isSubscribed = planStatus !== 'free' && !hasTripPass;
 
   const selectedPlan = plans[billingCycle];
 
@@ -534,6 +531,19 @@ function PricingContent() {
                   ))}
                 </RadioGroup>
 
+                {hasTripPass && (
+                  <p className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm leading-6 text-slate-700">
+                    Your Trip Pass is active until{' '}
+                    {format(
+                      new Date(userProfile?.subscriptionCurrentPeriodEnd),
+                      'd MMMM yyyy'
+                    )}
+                    . {billingCycle === 'trip'
+                      ? 'Another pass adds 30 days after that.'
+                      : 'A yearly plan starts today, so you may want to wait until your pass ends.'}
+                  </p>
+                )}
+
                 <div className="my-8 border-t" />
 
                 <p className="mb-5 text-sm font-semibold uppercase tracking-wide text-slate-500">
@@ -590,7 +600,9 @@ function PricingContent() {
                     className="w-full bg-sky-500 text-slate-950 hover:bg-sky-400"
                   >
                     <Link href={`/checkout?plan=${billingCycle}`}>
-                      Upgrade to Premium
+                      {billingCycle === 'trip'
+                        ? 'Get a Trip Pass'
+                        : 'Get the yearly plan'}
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
@@ -772,7 +784,9 @@ function PricingContent() {
                 variant="outline"
               >
                 <Link href={`/checkout?plan=${billingCycle}`}>
-                  Choose Premium
+                  {billingCycle === 'trip'
+                    ? 'Get a Trip Pass'
+                    : 'Get the yearly plan'}
                 </Link>
               </Button>
             )}

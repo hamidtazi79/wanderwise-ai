@@ -33,6 +33,7 @@ import { doc, increment, updateDoc } from 'firebase/firestore';
 import Link from 'next/link';
 
 import { marked } from 'marked';
+import { isPremiumProfile } from '@/lib/premium';
 
 type Message = {
   role: 'user' | 'assistant';
@@ -59,7 +60,7 @@ export function ChatInterface() {
 
   const { data: userProfile } = useDoc(userProfileRef);
 
-  const isSubscribed = userProfile?.subscriptionStatus !== 'free';
+  const isSubscribed = !userProfile || isPremiumProfile(userProfile);
 
   const chatLimit = userProfile?.chatMessagesSent || 0;
 
