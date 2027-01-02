@@ -34,7 +34,7 @@ const faqItems = [
   {
     question: 'Can I change my itinerary?',
     answer:
-      'Yes. Open a saved trip and choose Edit trip to add, change, move, or remove activities. This is free.',
+      'Yes. Open a saved trip and choose Edit trip to add, change, move, or remove activities. This is free. You can also choose Swap this stop, and the AI suggests a different place nearby. Free members get 1 swap for each saved trip, and Premium members get up to 100 a day.',
   },
   {
     question: 'How accurate are the itineraries?',

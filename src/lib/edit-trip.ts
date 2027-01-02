@@ -129,3 +129,14 @@ export function removeActivity(trip: Trip, from: Position, original: Activity) {
 export function restoreActivity(trip: Trip, at: Position, activity: Activity) {
   insert(getList(trip, at), activity, at.index);
 }
+
+/** Puts a different activity in the same place in the day. */
+export function swapActivity(
+  trip: Trip,
+  at: Position,
+  original: Activity,
+  next: Activity
+) {
+  const list = getList(trip, at);
+  list[findIndex(list, original, at.index)] = next;
+}

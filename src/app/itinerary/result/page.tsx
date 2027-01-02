@@ -167,7 +167,13 @@ function TripSummaryCard({
   );
 }
 
-function DayItineraryAccordion({ trip }: { trip: ParsedTrip | null }) {
+function DayItineraryAccordion({
+  trip,
+  onSave,
+}: {
+  trip: ParsedTrip | null;
+  onSave: () => void;
+}) {
   const [openDay, setOpenDay] = useState(1);
 
   if (!trip?.days?.length) {
@@ -192,6 +198,18 @@ function DayItineraryAccordion({ trip }: { trip: ParsedTrip | null }) {
 
         <p className="mt-2 text-sm text-muted-foreground">
           Open each day to see your morning, afternoon, and evening plan.
+        </p>
+
+        <p className="mt-1 text-sm text-muted-foreground">
+          Don&apos;t like a stop?{' '}
+          <button
+            type="button"
+            onClick={onSave}
+            className="py-1 font-medium text-sky-700 underline underline-offset-4"
+          >
+            Save your trip
+          </button>{' '}
+          to swap or edit it.
         </p>
       </div>
 
@@ -775,7 +793,7 @@ function ItineraryResultContent() {
 
         <div className="grid gap-8 lg:grid-cols-[1.35fr_0.85fr]">
           <div className="space-y-8">
-            <DayItineraryAccordion trip={parsedTrip} />
+            <DayItineraryAccordion trip={parsedTrip} onSave={handleSave} />
 
             {!isPremiumLoading && (
               <TripWeather

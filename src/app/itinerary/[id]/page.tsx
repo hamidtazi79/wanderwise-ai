@@ -17,12 +17,18 @@ import {
   Tag,
 } from 'lucide-react';
 
+import { swapTripActivity, type SwapResult } from '@/app/itinerary/swap-actions';
 import { useFirestore, useUser, useMemoFirebase } from '@/firebase/provider';
 import { useDoc } from '@/firebase/firestore/use-doc';
 import type { GenerateSmartItineraryOutput } from '@/ai/flows/generate-smart-itineraries';
 import { useToast } from '@/hooks/use-toast';
 import { downloadItineraryPdf } from '@/lib/export-itinerary-pdf';
-import { TripEditError, type Trip } from '@/lib/edit-trip';
+import {
+  TripEditError,
+  type Activity,
+  type Position,
+  type Trip,
+} from '@/lib/edit-trip';
 import { getDestinationImage } from '@/lib/getDestinationImage';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -51,6 +57,8 @@ type StoredItineraryData = {
   interests: string;
   budget: 'low' | 'medium' | 'high';
   generatedItinerary: string;
+  /** Set by the server after a free member's swap. */
+  freeSwapUsed?: boolean;
 };
 
 function parseItinerary(raw?: string): GenerateSmartItineraryOutput | null {
@@ -386,6 +394,29 @@ export default function SavedItineraryPage() {
     });
   };
 
+  const handleSwap = async (
+    position: Position,
+    activity: Activity
+  ): Promise<SwapResult> => {
+    try {
+      if (!user) throw new Error('Not signed in.');
+
+      return await swapTripActivity(
+        await user.getIdToken(),
+        id,
+        position,
+        activity
+      );
+    } catch (swapError) {
+      console.error('Swap not finished:', swapError);
+      return {
+        ok: false,
+        reason: 'failed',
+        message: 'Please check your connection and try again.',
+      };
+    }
+  };
+
   const handleExport = async () => {
     if (!itinerary || !parsedTrip || isExporting) return;
 
@@ -466,6 +497,16 @@ export default function SavedItineraryPage() {
             destination={data.destination}
             trip={parsedTrip}
             onEdit={handleEdit}
+            onSwap={handleSwap}
+            swaps={
+              isProfileLoading || !userProfile
+                ? undefined
+                : isSubscribed
+                  ? 'unlimited'
+                  : data.freeSwapUsed
+                    ? 'none'
+                    : 'one'
+            }
           />
 
           {!isProfileLoading && (

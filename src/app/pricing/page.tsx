@@ -87,6 +87,7 @@ const freeFeatures = [
   'Day-by-day travel plan',
   'Save up to 2 trips',
   'Edit your saved trips',
+  '1 stop swap per saved trip',
   'Hotel area recommendations',
   'Trip budget estimate',
   'Packing checklist',
@@ -98,6 +99,7 @@ const premiumFeatures = [
   'Unlimited itinerary generation',
   'Unlimited AI Travel Chat',
   'Unlimited saved trips',
+  'Swap any stop for a new idea',
   'Interactive trip map',
   'PDF export of saved trips',
   'Weather for your travel dates',
@@ -123,6 +125,11 @@ const comparisonFeatures: ComparisonFeature[] = [
     name: 'Trip editing',
     free: true,
     premium: true,
+  },
+  {
+    name: 'Swap a stop with AI',
+    free: '1 per trip',
+    premium: 'Up to 100 a day',
   },
   {
     name: 'Google Maps place links',
